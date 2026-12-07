@@ -1,0 +1,39 @@
+---
+// =====================================================================
+// PageHero.astro — Banner superior de las páginas internas
+// Props: eyebrow (texto pequeño), titulo, subtitulo, imagen (URL de fondo).
+// Slot: aquí se colocan los botones del banner (opcional).
+// Animación: el script base del Layout anima #h-eyebrow, #h-title, #h-sub
+//            y #h-ctas, y aplica el efecto parallax a #hero-bg.
+// =====================================================================
+interface Props {
+  eyebrow: string;
+  titulo: string;
+  subtitulo?: string;
+  imagen?: string;
+}
+const { eyebrow, titulo, subtitulo, imagen } = Astro.props;
+---
+
+<!-- ============================================================
+     Start: Page Hero
+============================================================ -->
+<section class="page-hero">
+  <div class="page-hero-bg" id="hero-bg" style={imagen ? `background-image:url('${imagen}')` : undefined}></div>
+  <div class="page-hero-overlay"></div>
+
+  <div class="page-hero-content px-4">
+    <p id="h-eyebrow" class="text-xs font-medium tracking-[0.3em] text-white/65 uppercase mb-4 opacity-0">
+      ✦&ensp;{eyebrow}&ensp;✦
+    </p>
+    <h1 id="h-title" class="text-white text-center mb-4 opacity-0"
+      style="font-family:var(--font-display);font-size:clamp(2.6rem,7vw,4.8rem);font-weight:600;line-height:1.0;">
+      {titulo}
+    </h1>
+    {subtitulo && <p id="h-sub" class="text-white/70 text-sm text-center mb-8 opacity-0">{subtitulo}</p>}
+    <div id="h-ctas" class="flex items-center justify-center gap-4 flex-wrap opacity-0">
+      <slot />
+    </div>
+  </div>
+</section>
+<!-- End: Page Hero -->

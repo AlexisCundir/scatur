@@ -1,0 +1,859 @@
+---
+// =====================================================================
+// index.astro — Página de inicio (/)
+// Qué hace: hero, estadísticas, logos de aliados, servicios, "por qué
+//           elegirnos", destinos frecuentes y testimonios.
+// Header, footer y newsletter los pone el Layout (src/layouts/Layout.astro).
+// Cambios respecto a index.html (observaciones del cliente):
+//   - Se quitó el divisor decorativo entre Servicios y "Por qué elegirnos".
+//   - Carrusel: ahora da la vuelta (al llegar al final vuelve al inicio),
+//     avanza solo despacio y se pausa al pasar el mouse. Siguen los botones.
+//   - "Ver Más" de Boletos y Asistencia llevan a sus páginas nuevas.
+// =====================================================================
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout titulo="Scatur – Experiencias y Destinos">
+  <!-- ============================================================
+         Start: Hero Section
+    ============================================================ -->
+  <section class="hero-section">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content text-center px-4 max-w-3xl mx-auto">
+      <p
+        id="hero-eyebrow"
+        class="text-xs font-medium tracking-[0.3em] text-white/70 uppercase mb-6 opacity-0"
+      >
+        ✦&ensp;Tu próxima aventura comienza aquí&ensp;✦
+      </p>
+
+      <h1
+        id="hero-title"
+        class="text-white mb-8 opacity-0"
+        style="font-family:var(--font-display);font-size:clamp(3.2rem,9vw,6.5rem);line-height:1.0;font-weight:600;letter-spacing:-0.01em;"
+      >
+        <!--
+        Haz Realidad
+        <br />
+        <em style="color:var(--gold);font-style:italic;">Tu Próxima</em>
+        <br />
+        Aventura
+        <img src="/logos/SCATUR.svg" alt="logo de scatur" />
+
+          -->
+        <div class="brand-logo-text">
+          <span class="brand-main">scatur</span>
+          <span class="brand-sub">TOUR OPERATOR</span>
+        </div>
+      </h1>
+
+      <div
+        id="hero-location"
+        class="flex items-center justify-center gap-2 text-white/65 text-xs tracking-widest uppercase mb-10 opacity-0"
+      >
+        <img
+          src="/icons/icono-maps.svg"
+          alt="Icono Ubicacion en Mapa"
+          class="w-3.5 h-3.5 invert opacity-65"
+        />
+        Tiwanaku, Bolivia &ensp;·&ensp; Kalasasaya
+      </div>
+
+      <div
+        id="hero-ctas"
+        class="flex items-center justify-center gap-4 flex-wrap opacity-0"
+      >
+        <a href="https://wa.me/59169846888" target="_blank" class="btn-primary">
+          <img
+            src="/icons/icono-whatsapp.svg"
+            alt="Icono de WhatsApp"
+            class="w-4 h-4 invert"
+          />
+          WhatsApp
+        </a>
+        <a href="/contacto" class="btn-ghost">
+          Contáctanos
+        </a>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-2.5 z-10">
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot active"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <!-- Cambio el color de la flecha con: brightness-0 invert opacity-50 -->
+      <img
+        src="/icons/icono-flecha.svg"
+        alt="Icono de flecha"
+        class="w-4 h-4 brightness-0 invert opacity-50"
+      />
+    </div>
+  </section>
+  <!-- End: Hero Section -->
+
+  <!-- ============================================================
+         Start: Stats Bar
+    ============================================================ -->
+  <div class="stats-bar py-8 px-4">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
+      <div data-aos="fade-up" data-aos-delay="0">
+        <div
+          class="text-3xl font-bold"
+          style="font-family:var(--font-display);"
+        >
+          +500
+        </div>
+        <div class="text-xs text-white/55 uppercase tracking-widest mt-1">
+          Viajeros felices
+        </div>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="100">
+        <div
+          class="text-3xl font-bold"
+          style="font-family:var(--font-display);"
+        >
+          15+
+        </div>
+        <div class="text-xs text-white/55 uppercase tracking-widest mt-1">
+          Destinos
+        </div>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="200">
+        <div
+          class="text-3xl font-bold"
+          style="font-family:var(--font-display);"
+        >
+          8
+        </div>
+        <div class="text-xs text-white/55 uppercase tracking-widest mt-1">
+          Años de experiencia
+        </div>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="300">
+        <div
+          class="text-3xl font-bold"
+          style="font-family:var(--font-display);"
+        >
+          100%
+        </div>
+        <div class="text-xs text-white/55 uppercase tracking-widest mt-1">
+          Satisfacción
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End: Stats Bar -->
+
+  <!-- ============================================================
+         Start: Partners Marquee
+    ============================================================ -->
+  <section class="py-12 px-4 border-b border-gray-100">
+    <p class="text-center text-[11px] uppercase tracking-[0.25em] text-gray-400 mb-8">
+      Empresas que confían en nosotros
+    </p>
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <!-- Repeat items twice for seamless loop -->
+        <template id="partner-items">
+          <div class="partner-logo flex items-center gap-2 shrink-0 w-1/12 h-full p-2">
+            <img src="/logos/AGB.svg" alt="Logo de la AGB" />
+          </div>
+          <div class="partner-logo flex items-center gap-2 shrink-0 w-1/12 h-full p-2">
+            <img src="/logos/CTA.svg" alt="Logo de la CTA" />
+          </div>
+          <div class="partner-logo flex items-center gap-2 shrink-0 w-1/12 h-full p-2">
+            <img src="/logos/DOMOS.svg" alt="Logo de DOMOS" />
+          </div>
+          <div class="partner-logo flex items-center gap-2 shrink-0 w-1/12 h-full p-2">
+            <img src="/logos/MILENIUM.svg" alt="Logo de MILLENIUM" />
+          </div>
+          <div class="partner-logo flex items-center gap-2 shrink-0 w-1/12 h-full p-2">
+            <img src="/logos/TRAVEL.svg" alt="Logo de la TRAVEL" />
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+  <!-- End: Partners Marquee -->
+
+  <!-- ============================================================
+         Start: Services Section
+    ============================================================ -->
+  <section id="servicios" class="py-24 px-4">
+    <div class="max-w-6xl mx-auto">
+      <!-- Titulo: todo lo que necesitas -->
+      <div class="text-center mb-14">
+        <p class="section-label justify-center mb-4" data-aos="fade-up">
+          Nuestros Servicios
+        </p>
+        <h2
+          class="heading-display text-4xl md:text-5xl font-semibold"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+          Todo lo que necesitas
+          <br />
+          <strong class="font-bold">para tu viaje</strong>
+        </h2>
+      </div>
+
+      <div class="relative">
+        <button
+          onclick="scrollCarousel('services',-1)"
+          class="carousel-btn absolute -left-5 top-1/2 -translate-y-1/2 -translate-x-6 z-10 hidden md:flex"
+        >
+          <img
+            src="/icons/icono-flecha.svg"
+            alt="Icono de flecha"
+            class="w-4 h-4 rotate-90 invert"
+          />
+        </button>
+        <div class="overflow-hidden">
+          <div id="services-track" class="carousel-track">
+            <article
+              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="0"
+            >
+              <div class="icon-circle mb-6">
+                <img
+                  src="/icons/icono-big-paquetes.svg"
+                  alt="Icono de Paquetes Turísticos"
+                  class="w-11 h-11"
+                />
+              </div>
+              <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
+                Paquetes Turísticos
+              </h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-6">
+                Experiencias personalizadas desde un día hasta circuitos
+                internacionales.
+              </p>
+              <a href="/paquetes" class="btn-outline-primary">
+                Ver Más →
+              </a>
+            </article>
+
+            <article
+              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <div class="icon-circle mb-6">
+                <img
+                  src="/icons/icono-big-boletos.svg"
+                  alt="Icono de Boletos Aéreos"
+                  class="w-11 h-11"
+                />
+              </div>
+              <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
+                Boletos Aéreos
+              </h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-6">
+                Vuelos nacionales e internacionales a las mejores tarifas del
+                mercado.
+              </p>
+              <a href="/boletos-aereos" class="btn-outline-primary">
+                Ver Más →
+              </a>
+            </article>
+
+            <article
+              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <div class="icon-circle mb-6">
+                <img
+                  src="/icons/icono-big-cruceros.svg"
+                  alt="Icono Cruceros"
+                  class="w-11 h-11"
+                />
+              </div>
+              <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
+                Cruceros
+              </h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-6">
+                Reserva todo tipo de cruceros en el destino que prefieras.
+              </p>
+              <a href="/contacto" class="btn-outline-primary">
+                Ver Más →
+              </a>
+            </article>
+
+            <article
+              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="0"
+            >
+              <div class="icon-circle mb-6">
+                <img
+                  src="/icons/icono-big-asistencia.svg"
+                  alt="Icono Asistencia al Viajero"
+                  class="w-11 h-11"
+                />
+              </div>
+              <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
+                Asistencia al Viajero
+              </h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-6">
+                Cobertura y soporte integral para viajar con total tranquilidad.
+              </p>
+              <a href="/asistencia-viajero" class="btn-outline-primary">
+                Ver Más →
+              </a>
+            </article>
+
+            <article
+              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <div class="icon-circle mb-6">
+                <img
+                  src="/icons/icono-big-visa.svg"
+                  alt="Icono Asesoramiento en Visa"
+                  class="w-11 h-11"
+                />
+              </div>
+              <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
+                Asesoramiento en Visa
+              </h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-6">
+                Te guiamos en el proceso de visas para que no tengas
+                contratiempos.
+              </p>
+              <a href="/contacto" class="btn-outline-primary">
+                Ver Más →
+              </a>
+            </article>
+          </div>
+        </div>
+        <button
+          onclick="scrollCarousel('services',1)"
+          class="carousel-btn cbtn absolute -right-5 top-1/2 -translate-y-1/2 translate-x-6 z-10 hidden md:flex"
+        >
+          <img
+            src="/icons/icono-flecha.svg"
+            alt="Icono de flecha"
+            class="w-4 h-4 -rotate-90 invert"
+          />
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- End: Services Section -->
+
+  <!-- ============================================================
+         Start: Why Choose Us Section
+    ============================================================ -->
+  <section
+    class="py-24 px-4"
+    style="background:linear-gradient(180deg,#f8fafc 0%,white 100%);"
+  >
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="section-label justify-center mb-4" data-aos="fade-up">
+          Por qué elegirnos
+        </p>
+        <h2
+          class="heading-display text-4xl md:text-5xl font-semibold"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+          ¿Por qué reservar
+          <br />
+          <strong class="font-bold">con nosotros?</strong>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 mb-12">
+        <div
+          class="why-item flex flex-col items-center text-center gap-5"
+          data-aos="fade-up"
+          data-aos-delay="0"
+        >
+          <div class="why-icon-wrap">
+            <img
+              src="/icons/icono-calidad.svg"
+              alt="Icono check de calidad"
+              class="w-7 h-7"
+            />
+          </div>
+          <div>
+            <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
+              Calidad
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Garantizamos excelencia en cada detalle de tu viaje.
+            </p>
+          </div>
+        </div>
+        <div
+          class="why-item flex flex-col items-center text-center gap-5"
+          data-aos="fade-up"
+          data-aos-delay="120"
+        >
+          <div class="why-icon-wrap">
+            <img
+              src="/icons/icono-perfil.svg"
+              alt="Icono de perfil"
+              class="w-7 h-7"
+            />
+          </div>
+          <div>
+            <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
+              Servicios Personalizados
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Nos adaptamos a tus necesidades para una experiencia única.
+            </p>
+          </div>
+        </div>
+        <div
+          class="why-item flex flex-col items-center text-center gap-5"
+          data-aos="fade-up"
+          data-aos-delay="240"
+        >
+          <div class="why-icon-wrap">
+            <img
+              src="/icons/icono-calendario.svg"
+              alt="Iocno de calendario"
+              class="w-7 h-7"
+            />
+          </div>
+          <div>
+            <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
+              Flexibilidad
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Cambia, ajusta o reprograma tus planes sin complicaciones.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 max-w-2xl mx-auto">
+        <div
+          class="why-item flex flex-col items-center text-center gap-5"
+          data-aos="fade-up"
+          data-aos-delay="0"
+        >
+          <div class="why-icon-wrap">
+            <img
+              src="/icons/icono-guias.svg"
+              alt="Iocno de guias"
+              class="w-7 h-7"
+            />
+          </div>
+          <div>
+            <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
+              Guías Certificados
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Expertos locales que garantizan experiencias auténticas y seguras.
+            </p>
+          </div>
+        </div>
+        <div
+          class="why-item flex flex-col items-center text-center gap-5"
+          data-aos="fade-up"
+          data-aos-delay="120"
+        >
+          <div class="why-icon-wrap">
+            <img
+              src="/icons/icono-descuento.svg"
+              alt="Icono de descuento"
+              class="w-10 h-10"
+            />
+          </div>
+          <div>
+            <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
+              Descuentos Exclusivos
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Accede a tarifas especiales y ahorra en tus aventuras.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End: Why Choose Us Section -->
+
+  <!-- ============================================================
+         Start: Destinos Frecuentes Section
+    ============================================================ -->
+  <section class="py-24 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="section-label justify-center mb-4" data-aos="fade-up">
+          Explora Bolivia
+        </p>
+        <h2
+          class="heading-display text-4xl md:text-5xl font-semibold"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+          Destinos
+          <br />
+          <strong class="font-bold">Frecuentes</strong>
+        </h2>
+      </div>
+
+      <div class="relative">
+        <button
+          onclick="scrollCarousel('destinations',-1)"
+          class="carousel-btn absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 z-10 hidden md:flex"
+        >
+          <img
+            src="/icons/icono-flecha.svg"
+            alt="Icono de flecha"
+            class="w-4 h-4 rotate-90 invert"
+          />
+        </button>
+        <div class="overflow-hidden">
+          <div id="destinations-track" class="carousel-track">
+            <article
+              class="dest-card min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="0"
+            >
+              <div class="dest-card-img relative">
+                <img
+                  src="https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=600&q=80"
+                  alt="Bolivia"
+                />
+                <span class="badge-destacado">Destacado</span>
+              </div>
+              <div class="p-5">
+                <h3
+                  class="text-base font-extrabold mb-2"
+                  style="color:var(--primary);"
+                >
+                  PROGRAMA BOLIVIA SB001
+                </h3>
+                <p class="text-sm text-gray-500 leading-relaxed">
+                  Explora La Paz, la Cordillera Real, místicas islas y la
+                  impresionante Uyuni.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="dest-card min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <div class="dest-card-img relative">
+                <img
+                  src="https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=600&q=80"
+                  alt="Uyuni"
+                />
+                <span class="badge-destacado">Destacado</span>
+              </div>
+              <div class="p-5">
+                <h3
+                  class="text-base font-extrabold mb-2"
+                  style="color:var(--primary);"
+                >
+                  UYUNI – Programa 3D/2N
+                </h3>
+                <p class="text-sm text-gray-500 leading-relaxed">
+                  Vive la experiencia del Salar en tres días, explorando los
+                  atractivos de Uyuni.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="dest-card min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <div class="dest-card-img relative">
+                <img
+                  src="https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=600&q=80"
+                  alt="Copacabana"
+                />
+                <span class="badge-destacado">Destacado</span>
+              </div>
+              <div class="p-5">
+                <h3
+                  class="text-base font-extrabold mb-2"
+                  style="color:var(--primary);"
+                >
+                  Copacabana (3D/2N)
+                </h3>
+                <p class="text-sm text-gray-500 leading-relaxed">
+                  El lago navegable más alto del mundo, con visitas a las Islas
+                  del Sol y la Luna.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="dest-card min-w-[280px] flex-1"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <div class="dest-card-img relative">
+                <img
+                  src="https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=600&q=80"
+                  alt="Copacabana"
+                />
+                <span class="badge-destacado">Destacado</span>
+              </div>
+              <div class="p-5">
+                <h3
+                  class="text-base font-extrabold mb-2"
+                  style="color:var(--primary);"
+                >
+                  UYUNI – Programa 34/3N
+                </h3>
+                <p class="text-sm text-gray-500 leading-relaxed">
+                  Experiencia de cuatro días explorando el Salar de Uyuni, con
+                  visitas a géiseres y desiertos únicos.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <button
+          onclick="scrollCarousel('destinations',1)"
+          class="carousel-btn cbtn absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 z-10 hidden md:flex"
+        >
+          <img
+            src="/icons/icono-flecha.svg"
+            alt="Icono de flecha"
+            class="w-4 h-4 invert -rotate-90"
+          />
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- End: Destinos Frecuentes Section -->
+
+  <!-- ============================================================
+         Start: Testimonials Section
+    ============================================================ -->
+  <section
+    class="py-24 px-4"
+    style="background:linear-gradient(180deg,#f8fafc 0%,white 100%);"
+  >
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="section-label justify-center mb-4" data-aos="fade-up">
+          Testimonios
+        </p>
+        <h2
+          class="heading-display text-4xl md:text-5xl font-semibold"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+          Experiencias de
+          <br />
+          <strong class="font-bold">Nuestros Viajeros</strong>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="text-amber-400 text-xl mb-4">★★★★★</div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-6 italic">
+            "Empresas turísticas que brindan buen servicio, les recomiendo hacer
+            Zipline."
+          </p>
+          <div class="flex flex-col items-center">
+            <div
+              class="w-11 h-11 rounded-full bg-blue-50 flex items-center justify-center font-bold text-sm mb-2"
+              style="color:var(--primary);"
+            >
+              JE
+            </div>
+            <span class="font-semibold text-sm" style="color:var(--primary);">
+              Jorge Escobar
+            </span>
+            <span class="text-[11px] text-gray-400 uppercase tracking-wide mt-0.5">
+              La Paz, Bolivia
+            </span>
+          </div>
+        </article>
+
+        <article
+          class="testimonial-card"
+          data-aos="fade-up"
+          data-aos-delay="130"
+        >
+          <div class="text-amber-400 text-xl mb-4">★★★★☆</div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-6 italic">
+            "Una experiencia muy alegre, los guías fueron muy amables."
+          </p>
+          <div class="flex flex-col items-center">
+            <div
+              class="w-11 h-11 rounded-full bg-blue-50 flex items-center justify-center font-bold text-sm mb-2"
+              style="color:var(--primary);"
+            >
+              AL
+            </div>
+            <span class="font-semibold text-sm" style="color:var(--primary);">
+              Ana López
+            </span>
+            <span class="text-[11px] text-gray-400 uppercase tracking-wide mt-0.5">
+              Barcelona, España
+            </span>
+          </div>
+        </article>
+
+        <article
+          class="testimonial-card"
+          data-aos="fade-up"
+          data-aos-delay="260"
+        >
+          <div class="text-amber-400 text-xl mb-4">★★★★★</div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-6 italic">
+            "Los paisajes son de ensueño y un servicio excelente. ¡Inolvidable!"
+          </p>
+          <div class="flex flex-col items-center">
+            <div
+              class="w-11 h-11 rounded-full bg-blue-50 flex items-center justify-center font-bold text-sm mb-2"
+              style="color:var(--primary);"
+            >
+              JT
+            </div>
+            <span class="font-semibold text-sm" style="color:var(--primary);">
+              Javier Torres
+            </span>
+            <span class="text-[11px] text-gray-400 uppercase tracking-wide mt-0.5">
+              Buenos Aires, Argentina
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- End: Testimonials Section -->
+
+  <!-- ============================================================
+         Start: Newsletter / CTA Section
+    ============================================================ -->
+
+  <!-- End: Newsletter Section -->
+
+  <script is:inline>
+    // ---- 1) Logos de aliados: se triplica la lista para que el marquee no tenga saltos ----
+    (function () {
+      const tpl = document.getElementById("partner-items");
+      const track = document.querySelector(".marquee-track");
+      track.innerHTML = tpl.innerHTML.repeat(3);
+      tpl.remove();
+    })();
+
+    // ---- 2) Hero: entrada escalonada y parallax del fondo ----
+    gsap
+      .timeline({ delay: 0.3 })
+      .fromTo(
+        "#hero-eyebrow",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+      )
+      .fromTo(
+        "#hero-title",
+        { opacity: 0, y: 44 },
+        { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" },
+        "-=0.35",
+      )
+      .fromTo(
+        "#hero-location",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
+        "-=0.45",
+      )
+      .fromTo(
+        "#hero-ctas",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
+        "-=0.4",
+      );
+
+    gsap.to("#hero-bg", {
+      yPercent: 70,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero-section",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
+
+    // ---- 3) Carruseles (Servicios y Destinos) ----
+    const AVANCE_AUTOMATICO_MS = 6000; // velocidad moderada: 6 s entre tarjetas (0 = desactivar)
+
+    const carousels = {
+      services: {
+        track: document.getElementById("services-track"),
+        index: 0,
+        pausado: false,
+      },
+      destinations: {
+        track: document.getElementById("destinations-track"),
+        index: 0,
+        pausado: false,
+      },
+    };
+
+    // Cuántas tarjetas caben según el ancho de pantalla
+    function getVisible() {
+      return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+    }
+
+    // Mueve el carrusel: dir = -1 (anterior) o 1 (siguiente). Da la vuelta en los extremos.
+    function scrollCarousel(id, dir) {
+      const c = carousels[id];
+      const max = Math.max(0, c.track.children.length - getVisible());
+      c.index += dir;
+      if (c.index > max) c.index = 0; // pasó el final → vuelve al inicio
+      if (c.index < 0) c.index = max; // retrocede desde el inicio → va al final
+      const w = c.track.children[0].getBoundingClientRect().width + 24; // ancho de tarjeta + separación
+      c.track.style.transform = `translateX(-${c.index * w}px)`;
+    }
+
+    // Avance automático (se pausa mientras el mouse/dedo está encima)
+    Object.entries(carousels).forEach(([id, c]) => {
+      const caja = c.track.parentElement.parentElement;
+      ["mouseenter", "focusin", "touchstart"].forEach((ev) =>
+        caja.addEventListener(ev, () => (c.pausado = true), { passive: true }),
+      );
+      ["mouseleave", "focusout", "touchend"].forEach((ev) =>
+        caja.addEventListener(ev, () => (c.pausado = false), { passive: true }),
+      );
+      if (AVANCE_AUTOMATICO_MS > 0)
+        setInterval(() => {
+          if (!c.pausado) scrollCarousel(id, 1);
+        }, AVANCE_AUTOMATICO_MS);
+    });
+
+    // Al cambiar el tamaño de la ventana se reinicia la posición
+    window.addEventListener(
+      "resize",
+      () => {
+        Object.values(carousels).forEach((c) => {
+          c.index = 0;
+          c.track.style.transform = "translateX(0)";
+        });
+      },
+      { passive: true },
+    );
+  </script>
+</Layout>

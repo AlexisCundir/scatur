@@ -1,0 +1,60 @@
+---
+// =====================================================================
+// asistencia-viajero.astro — Página /asistencia-viajero
+// Qué hace: igual que boletos, pero aquí la fecha de IDA y de RETORNO
+//           son SIEMPRE obligatorias (requisito del cliente).
+// Datos pedidos: ciudad de origen y destino, ida y retorno, edad de
+//   los pasajeros, nombre y número de contacto.
+// =====================================================================
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FormularioWhatsApp from '../components/FormularioWhatsApp.astro';
+import type { Campo } from '../components/FormularioWhatsApp.astro';
+
+const campos: Campo[] = [
+  { id: 'nombre', etiqueta: 'Nombre completo', tipo: 'text', requerido: true, placeholder: 'Ingresa tu nombre', completo: true },
+  { id: 'contacto', etiqueta: 'Número de contacto', tipo: 'tel', requerido: true, placeholder: 'Ej: +591 7XXXXXXX', completo: true },
+  { id: 'origen', etiqueta: 'Viajas desde (ciudad)', tipo: 'text', requerido: true, placeholder: 'Ej: La Paz' },
+  { id: 'destino', etiqueta: 'Viajas a (ciudad)', tipo: 'text', requerido: true, placeholder: 'Ej: Barcelona' },
+  { id: 'ida', etiqueta: 'Fecha de ida', tipo: 'date', requerido: true, minHoy: true },
+  { id: 'retorno', etiqueta: 'Fecha de retorno', tipo: 'date', requerido: true, minDesde: 'ida' },
+  { id: 'edades', etiqueta: 'Edad de cada pasajero', tipo: 'text', requerido: true, placeholder: 'Ej: 34, 36, 8', ayuda: 'Si viajan varias personas, sepáralas con comas.', completo: true },
+];
+---
+
+<Layout titulo="Asistencia al Viajero – Scatur" descripcion="Cotiza tu asistencia al viajero con SCATUR. Completa el formulario y te atendemos por WhatsApp.">
+  <PageHero
+    eyebrow="Viaja con tranquilidad"
+    titulo="Asistencia al Viajero"
+    subtitulo="Cotiza tu cobertura y te respondemos por WhatsApp"
+    imagen="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800&q=85"
+  />
+  <Breadcrumb items={[{ texto: 'Servicios' }, { texto: 'Asistencia al Viajero' }]} />
+
+  <section class="py-16 px-5 bg-white">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+
+      <!-- Columna izquierda: qué necesitamos -->
+      <div class="lg:col-span-2" data-aos="fade-right">
+        <p class="section-label mb-4">Qué necesitamos</p>
+        <h2 class="heading-display text-3xl md:text-4xl font-semibold mb-8">
+          Datos para <strong class="font-bold">cotizar</strong>
+        </h2>
+        <div class="space-y-6">
+          <div class="paso-item"><span class="paso-num">1</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">Ciudad de salida, ciudad de destino y las fechas de <strong>ida y retorno</strong>.</p></div>
+          <div class="paso-item"><span class="paso-num">2</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">La edad de cada pasajero.</p></div>
+          <div class="paso-item"><span class="paso-num">3</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">Al enviar, se abre WhatsApp con todo redactado; presiona “Enviar” y un asesor de SCATUR te responde.</p></div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: formulario -->
+      <div class="lg:col-span-3" data-aos="fade-left">
+        <FormularioWhatsApp servicio="Asistencia al Viajero" campos={campos} />
+      </div>
+    </div>
+  </section>
+</Layout>

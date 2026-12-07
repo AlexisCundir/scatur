@@ -1,0 +1,41 @@
+---
+// =====================================================================
+// Newsletter.astro — Sección "¿Listo para tu próxima Aventura?"
+// Qué hace: imagen de fondo + tarjeta de suscripción por email.
+// Dónde se usa: el Layout la pone antes del footer en todas las páginas.
+// Nota: el formulario aún es visual (no guarda correos); falta conectarlo.
+// =====================================================================
+---
+
+<!-- ============================================================
+     Start: Newsletter / CTA Section
+============================================================ -->
+<section class="newsletter-section px-4">
+  <!-- Texto izquierdo (solo escritorio) -->
+  <div class="relative z-10 hidden lg:block max-w-xs ml-16 xl:ml-24 px-4" data-aos="fade-right">
+    <h2 class="text-white text-4xl font-semibold leading-tight mb-3" style="font-family:var(--font-display);">
+      Bolivia te<br /><em style="color:var(--gold);">espera</em>
+    </h2>
+    <p class="text-white/65 text-sm leading-relaxed">
+      El altiplano, los salares y la selva amazónica en un solo destino.
+    </p>
+  </div>
+
+  <!-- Tarjeta de suscripción -->
+  <div class="relative z-10 bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-sm w-full shadow-2xl my-16 mr-4 md:mr-12 xl:mr-24" data-aos="fade-left">
+    <h2 class="text-2xl font-semibold mb-1" style="color:var(--primary);">
+      ¿<strong class="font-bold">Listo</strong> para tu<br />próxima <strong class="font-bold">Aventura?</strong>
+    </h2>
+    <div class="flex mt-6 rounded-full overflow-hidden border border-gray-200 shadow-sm">
+      <input type="email" placeholder="Ingresa tu email" aria-label="Correo electrónico"
+        class="flex-1 px-4 py-3 text-sm outline-none bg-white placeholder-gray-400 min-w-0" />
+      <button class="px-5 py-3 text-white text-sm font-semibold whitespace-nowrap rounded-full hover:opacity-90 transition-opacity" style="background:var(--primary);">
+        Suscríbete
+      </button>
+    </div>
+    <p class="text-xs text-gray-500 mt-4 leading-relaxed">
+      Sé el primero en conocer las novedades, destinos en tendencia y experiencias personalizadas.
+    </p>
+  </div>
+</section>
+<!-- End: Newsletter Section -->

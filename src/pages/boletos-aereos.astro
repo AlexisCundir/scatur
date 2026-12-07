@@ -1,0 +1,63 @@
+---
+// =====================================================================
+// boletos-aereos.astro — Página /boletos-aereos
+// Qué hace: explica el servicio y muestra un formulario que, al enviar,
+//           abre WhatsApp con los datos del vuelo para SCATUR.
+// Datos pedidos (observación del cliente): ciudad de origen y destino,
+//   cantidad de pasajeros, fecha de ida y de retorno, nombre y contacto.
+// =====================================================================
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FormularioWhatsApp from '../components/FormularioWhatsApp.astro';
+import type { Campo } from '../components/FormularioWhatsApp.astro';
+
+// Campos del formulario (se pueden agregar/quitar editando esta lista)
+const campos: Campo[] = [
+  { id: 'nombre', etiqueta: 'Nombre completo', tipo: 'text', requerido: true, placeholder: 'Ingresa tu nombre', completo: true },
+  { id: 'contacto', etiqueta: 'Número de contacto', tipo: 'tel', requerido: true, placeholder: 'Ej: +591 7XXXXXXX', completo: true },
+  { id: 'origen', etiqueta: 'Ciudad de origen', tipo: 'text', requerido: true, placeholder: 'Ej: La Paz' },
+  { id: 'destino', etiqueta: 'Ciudad de destino', tipo: 'text', requerido: true, placeholder: 'Ej: Madrid' },
+  { id: 'pasajeros', etiqueta: 'Cantidad de pasajeros', tipo: 'number', requerido: true, minimo: 1, placeholder: '1' },
+  { id: 'tipo', etiqueta: 'Tipo de viaje', tipo: 'select', requerido: true, opciones: ['Ida y vuelta', 'Solo ida'] },
+  { id: 'ida', etiqueta: 'Fecha de ida', tipo: 'date', requerido: true, minHoy: true },
+  { id: 'retorno', etiqueta: 'Fecha de retorno', tipo: 'date', requerido: true, minDesde: 'ida', soloSi: { campo: 'tipo', valor: 'Ida y vuelta' } },
+  { id: 'comentario', etiqueta: 'Comentarios (opcional)', tipo: 'textarea', placeholder: 'Equipaje, aerolínea preferida, flexibilidad de fechas…' },
+];
+---
+
+<Layout titulo="Boletos Aéreos – Scatur" descripcion="Cotiza tus boletos aéreos nacionales e internacionales con SCATUR. Completa el formulario y te atendemos por WhatsApp.">
+  <PageHero
+    eyebrow="Vuelos nacionales e internacionales"
+    titulo="Boletos Aéreos"
+    subtitulo="Cuéntanos tu viaje y te respondemos por WhatsApp"
+    imagen="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800&q=85"
+  />
+  <Breadcrumb items={[{ texto: 'Servicios' }, { texto: 'Boletos Aéreos' }]} />
+
+  <section class="py-16 px-5 bg-white">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+
+      <!-- Columna izquierda: cómo funciona -->
+      <div class="lg:col-span-2" data-aos="fade-right">
+        <p class="section-label mb-4">Cómo funciona</p>
+        <h2 class="heading-display text-3xl md:text-4xl font-semibold mb-8">
+          Cotiza en <strong class="font-bold">3 pasos</strong>
+        </h2>
+        <div class="space-y-6">
+          <div class="paso-item"><span class="paso-num">1</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">Completa el formulario con los datos de tu vuelo.</p></div>
+          <div class="paso-item"><span class="paso-num">2</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">Se abre WhatsApp con tu solicitud ya redactada; solo presiona “Enviar”.</p></div>
+          <div class="paso-item"><span class="paso-num">3</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">Un asesor de SCATUR te responde con las opciones y tarifas disponibles.</p></div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: formulario -->
+      <div class="lg:col-span-3" data-aos="fade-left">
+        <FormularioWhatsApp servicio="Boletos Aéreos" campos={campos} />
+      </div>
+    </div>
+  </section>
+</Layout>

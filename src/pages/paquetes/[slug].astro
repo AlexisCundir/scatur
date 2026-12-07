@@ -1,0 +1,235 @@
+---
+// =====================================================================
+// paquetes/[slug].astro — Ficha de detalle de UN paquete (/paquetes/sb008)
+// Qué hace: Astro genera una página por cada paquete de src/data/paquetes.ts
+//           (getStaticPaths). Muestra galería, datos generales, "Incluye",
+//           itinerario en línea de tiempo y una barra lateral con botones
+//           de WhatsApp.
+// Si un paquete aún no tiene "incluye" o "itinerario", esas secciones no
+// se dibujan y se invita a consultar por WhatsApp.
+// =====================================================================
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { paquetes, TIPOS, etiquetaDuracion } from '../../data/paquetes';
+import { enlaceWhatsApp } from '../../data/site';
+
+// 1) Rutas a generar: una por paquete
+export function getStaticPaths() {
+  return paquetes.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+// 2) Datos del paquete actual
+const { p } = Astro.props;
+const imagenes = p.imagenes?.length ? p.imagenes : [p.imagen];
+const mensaje = `Hola! Me interesa el paquete: ${p.titulo}. ¿Podrían darme más información y disponibilidad?`;
+const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
+const iconoCheck = '<svg class="w-2.5 h-2.5" fill="none" stroke="#16a34a" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+---
+
+<Layout titulo={`${p.titulo} – Scatur`} descripcion={p.resumen}>
+  <Breadcrumb espacioSuperior items={[{ texto: 'Paquetes Turísticos', href: '/paquetes' }, { texto: p.titulo }]} />
+
+  <section class="py-12 px-5 bg-white">
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-10 items-start">
+
+      <!-- ===================== COLUMNA IZQUIERDA ===================== -->
+      <div class="flex-1 min-w-0">
+
+        <!-- Galería: imagen principal + miniaturas -->
+        <div data-aos="fade-up" id="galeria" data-imagenes={JSON.stringify(imagenes)}>
+          <div class="gallery-main mb-2" id="gallery-main">
+            <img id="main-img" src={imagenes[0]} alt={p.titulo} />
+            <div style="position:absolute;bottom:14px;right:14px;background:rgba(10,14,26,0.55);backdrop-filter:blur(4px);color:white;font-size:11px;font-weight:500;padding:5px 12px;border-radius:9999px;pointer-events:none;">
+              Ampliar
+            </div>
+          </div>
+          {imagenes.length > 1 && (
+            <div class="thumb-strip">
+              {imagenes.map((src, i) => (
+                <div class={`thumb ${i === 0 ? 'active' : ''}`} data-indice={i}>
+                  <img src={src} alt={`${p.titulo} – foto ${i + 1}`} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <!-- Etiquetas de lo que incluye -->
+        {p.incluyeChips && (
+          <div class="flex flex-wrap gap-2.5 mt-7 mb-8" data-aos="fade-up">
+            {p.incluyeChips.map((c) => (
+              <span class="det-chip"><span class="chip-check" set:html={iconoCheck}></span>{c}</span>
+            ))}
+          </div>
+        )}
+
+        <!-- Datos generales (se arman con los datos del paquete) -->
+        <div class="my-8" data-aos="fade-up">
+          <p class="info-heading">Datos Generales</p>
+          <ul class="info-list">
+            <li><b>Duración</b><span>{p.dias} días / {p.noches} noches</span></li>
+            <li><b>Destinos principales</b><span>{p.destinos.join(', ')}</span></li>
+            <li><b>Tipo de viaje</b><span>{TIPOS[p.tipo].label}</span></li>
+          </ul>
+        </div>
+
+        <!-- Incluye -->
+        {p.incluye && (
+          <div class="mb-8" data-aos="fade-up">
+            <p class="info-heading">Incluye</p>
+            <ul class="info-list">
+              {p.incluye.map((it) => <li><b>{it.titulo}</b><span>{it.texto}</span></li>)}
+            </ul>
+          </div>
+        )}
+
+        <!-- Itinerario en línea de tiempo -->
+        {p.itinerario && (
+          <div class="mb-8" data-aos="fade-up">
+            <p class="info-heading">Itinerario</p>
+            <div class="timeline mt-4">
+              {p.itinerario.map((texto, i) => (
+                <div class="timeline-item">
+                  <div class="timeline-dot">{i + 1}</div>
+                  <div class="timeline-body">
+                    <p class="timeline-day">Día {i + 1}</p>
+                    <p class="timeline-text">{texto}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Aviso cuando aún no hay itinerario/detalle cargado -->
+        {!p.itinerario && (
+          <div class="mb-8 p-6 rounded-2xl border" style="border-color:var(--border);background:var(--off-white);" data-aos="fade-up">
+            <p class="text-sm text-gray-600 leading-relaxed mb-4">
+              Te compartimos el itinerario completo, lo que incluye y las fechas disponibles de este paquete.
+            </p>
+            <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener" class="btn-primary">Pedir itinerario por WhatsApp</a>
+          </div>
+        )}
+
+        <!-- Botones para móvil (en escritorio están en la barra lateral) -->
+        <div class="lg:hidden mt-6 mb-10 p-6 rounded-2xl border" style="border-color:var(--border);">
+          <p class="text-center text-sm text-gray-500 mb-4">¿Quieres reservar o saber más?</p>
+          <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener" class="btn-wa-sidebar">WhatsApp</a>
+          <a href="/contacto" class="btn-consult-sidebar block text-center">Consultar por formulario</a>
+        </div>
+      </div>
+
+      <!-- ===================== BARRA LATERAL ===================== -->
+      <div class="w-full lg:w-80 shrink-0" data-aos="fade-left" data-aos-delay="120">
+        <div class="sidebar-wrap">
+          <div class="sidebar-card">
+            <div class="sidebar-header">
+              <p class="sidebar-code">{p.codigo ? `${p.codigo} · ` : ''}{TIPOS[p.tipo].label}</p>
+              <h2 class="sidebar-title">{p.titulo}</h2>
+              <p class="sidebar-sub">{p.resumen}</p>
+            </div>
+
+            <div class="sidebar-stats">
+              <div class="sidebar-stat"><div class="sidebar-stat-num">{p.dias}</div><div class="sidebar-stat-lbl">Días</div></div>
+              <div class="sidebar-stat"><div class="sidebar-stat-num">{p.noches}</div><div class="sidebar-stat-lbl">Noches</div></div>
+              <div class="sidebar-stat"><div class="sidebar-stat-num">{p.destinos.length}</div><div class="sidebar-stat-lbl">Destinos</div></div>
+            </div>
+
+            <div class="sidebar-cta">
+              <p class="sidebar-ask">¿Quieres más detalles o reservar?</p>
+              <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener" class="btn-wa-sidebar">
+                <img src="/icons/icono-whatsapp.svg" alt="" class="w-4 h-4 invert" /> WhatsApp
+              </a>
+              <a href="/contacto" class="btn-consult-sidebar block text-center">Consultar por formulario</a>
+            </div>
+
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-meta">
+              <div class="meta-row"><span class="meta-label">Duración</span><span class="meta-value">{etiquetaDuracion(p)}</span></div>
+              <div class="meta-row"><span class="meta-label">Destinos</span><span class="meta-value">{p.destinos.join(' · ')}</span></div>
+              {p.codigo && <div class="meta-row"><span class="meta-label">Código</span><span class="meta-value">{p.codigo}</span></div>}
+            </div>
+          </div>
+
+          <div class="mt-4 text-center">
+            <a href="/paquetes" class="inline-flex items-center gap-2 text-sm font-medium hover:opacity-70 transition-opacity" style="color:var(--primary);">
+              ← Ver todos los paquetes
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Paquetes relacionados
+  ============================================================ -->
+  <section class="py-16 px-5" style="background:var(--off-white);">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-10" data-aos="fade-right">
+        <p class="section-label mb-3">Explora más</p>
+        <h2 class="heading-display text-3xl md:text-4xl font-semibold">Paquetes <strong class="font-bold">Relacionados</strong></h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {relacionados.map((r, i) => (
+          <a href={`/paquetes/${r.slug}`} class="related-card block" data-aos="fade-up" data-aos-delay={i * 100}>
+            <div style="overflow:hidden;position:relative;">
+              <img src={r.imagen} alt={r.titulo} loading="lazy" />
+              <span style="position:absolute;top:10px;left:10px;background:rgba(10,14,26,.65);color:white;font-size:11px;font-weight:600;padding:3px 10px;border-radius:9999px;">{etiquetaDuracion(r)}</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-sm mb-2" style="color:var(--primary);">{r.titulo}</h3>
+              <p class="text-xs text-gray-500 leading-relaxed">{r.resumen}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Visor de galería a pantalla completa -->
+  <div class="gallery-overlay" id="gallery-overlay">
+    <button class="overlay-close" id="ov-cerrar" aria-label="Cerrar">✕</button>
+    <button class="overlay-prev" id="ov-prev" aria-label="Anterior">‹</button>
+    <img id="overlay-img" src="" alt="" />
+    <button class="overlay-next" id="ov-next" aria-label="Siguiente">›</button>
+  </div>
+</Layout>
+
+<script is:inline>
+  // ---- Galería: miniaturas y visor a pantalla completa ----
+  const galeria = document.getElementById('galeria');
+  const imagenes = JSON.parse(galeria.dataset.imagenes); // viene del catálogo
+  const overlay = document.getElementById('gallery-overlay');
+  let actual = 0;
+
+  // Cambia la imagen principal y marca la miniatura activa
+  function mostrar(i) {
+    actual = (i + imagenes.length) % imagenes.length;
+    document.getElementById('main-img').src = imagenes[actual];
+    document.getElementById('overlay-img').src = imagenes[actual];
+    document.querySelectorAll('.thumb').forEach((t, n) => t.classList.toggle('active', n === actual));
+  }
+
+  document.querySelectorAll('.thumb').forEach((t) => t.addEventListener('click', () => mostrar(Number(t.dataset.indice))));
+
+  const abrir = () => { mostrar(actual); overlay.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  const cerrar = () => { overlay.classList.remove('open'); document.body.style.overflow = ''; };
+
+  document.getElementById('gallery-main').addEventListener('click', abrir);
+  document.getElementById('ov-cerrar').addEventListener('click', cerrar);
+  document.getElementById('ov-prev').addEventListener('click', () => mostrar(actual - 1));
+  document.getElementById('ov-next').addEventListener('click', () => mostrar(actual + 1));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) cerrar(); }); // clic fuera de la foto
+
+  // Teclado: ← → y Esc
+  document.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') mostrar(actual - 1);
+    if (e.key === 'ArrowRight') mostrar(actual + 1);
+    if (e.key === 'Escape') cerrar();
+  });
+
+  // Con una sola foto no hay a dónde navegar
+  if (imagenes.length < 2) document.querySelectorAll('#ov-prev, #ov-next').forEach((b) => (b.style.display = 'none'));
+</script>

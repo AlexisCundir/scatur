@@ -1,0 +1,44 @@
+---
+// =====================================================================
+// Mascota.astro — Mascota flotante de SCATUR (esquina inferior derecha)
+// Qué hace: muestra la imagen de la mascota; al tocarla (o a los 4 s,
+//           una vez por visita) aparece un globo que invita a escribir
+//           por WhatsApp.
+// Imagen: public/mascota/ → nombre configurado en site.ts (mascotaSrc).
+// =====================================================================
+import { site, enlaceWhatsApp } from '../data/site';
+
+const enlace = enlaceWhatsApp('Hola SCATUR, quisiera información para planear un viaje.');
+---
+
+<aside class="mascota" aria-label="Ayuda para planear tu viaje">
+  <div class="mascota-burbuja" id="mascota-burbuja" role="status">
+    <button class="mascota-cerrar" id="mascota-cerrar" aria-label="Cerrar mensaje">×</button>
+    ¡Hola! ¿Planeas un viaje? <a href={enlace} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+  <button class="mascota-btn" id="mascota-btn" aria-label="Mostrar mensaje de la mascota">
+    <img src={site.mascotaSrc} alt="Mascota de SCATUR" />
+  </button>
+</aside>
+
+<script>
+  // 1) Elementos del globo
+  const burbuja = document.getElementById('mascota-burbuja');
+  const boton = document.getElementById('mascota-btn');
+  const cerrar = document.getElementById('mascota-cerrar');
+  const CLAVE = 'scatur-mascota-cerrada';
+
+  // 2) Mostrar/ocultar el globo
+  const mostrar = () => burbuja?.classList.add('visible');
+  const ocultar = () => {
+    burbuja?.classList.remove('visible');
+    sessionStorage.setItem(CLAVE, '1'); // no volver a abrirlo solo durante esta visita
+  };
+
+  // 3) Eventos: tocar la mascota alterna el globo; la × lo cierra
+  boton?.addEventListener('click', () => (burbuja?.classList.contains('visible') ? ocultar() : mostrar()));
+  cerrar?.addEventListener('click', ocultar);
+
+  // 4) Aparece solo una vez, 4 s después de cargar, si no se cerró antes
+  if (!sessionStorage.getItem(CLAVE)) setTimeout(mostrar, 4000);
+</script>

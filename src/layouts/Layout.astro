@@ -1,0 +1,94 @@
+---
+// =====================================================================
+// Layout.astro — Plantilla ÚNICA de todas las páginas de SCATUR
+// Estructura:  <head> → Header → <main><slot/></main> → Newsletter → Footer
+//              + Mascota + script base.
+// Props:  titulo, descripcion, newsletter (true por defecto).
+// Por qué: Header y Footer se escriben UNA sola vez aquí y todas las
+//          páginas los reutilizan (antes estaban copiados en cada HTML).
+// Script base (is:inline, igual que antes): AOS, sombra del navbar,
+//          menú móvil y animación del banner de las páginas internas.
+// =====================================================================
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Mascota from '../components/Mascota.astro';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  newsletter?: boolean;
+}
+const {
+  titulo,
+  descripcion = 'SCATUR: operador turístico en Bolivia. Paquetes turísticos, boletos aéreos, cruceros, asistencia al viajero y asesoramiento en visas.',
+  newsletter = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descripcion} />
+    <title>{titulo}</title>
+    <link rel="icon" type="image/svg+xml" href="/logos/SCATUR.svg" />
+
+    <!-- Fuentes: Cormorant Garamond (títulos) + DM Sans (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Animaciones: AOS (al hacer scroll) y GSAP (hero / parallax) -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <script is:inline src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  </head>
+
+  <body class="bg-white antialiased overflow-x-hidden">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    {newsletter && <Newsletter />}
+    <Footer />
+    <Mascota />
+
+    <!-- Script base común a todas las páginas -->
+    <script is:inline>
+      // 1) Animaciones al hacer scroll
+      AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 2) Sombra del navbar al bajar
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+
+      // 3) Menú móvil: abrir/cerrar
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      // 4) Banner de páginas internas (PageHero): entrada escalonada + parallax
+      const piezasHero = ['#h-eyebrow', '#h-title', '#h-sub', '#h-ctas'].filter((s) => document.querySelector(s));
+      if (piezasHero.length) {
+        const tl = gsap.timeline({ delay: 0.2 });
+        piezasHero.forEach((sel, i) =>
+          tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, i === 0 ? 0 : '-=0.45')
+        );
+        if (document.querySelector('.page-hero')) {
+          gsap.to('#hero-bg', {
+            yPercent: 30, ease: 'none',
+            scrollTrigger: { trigger: '.page-hero', start: 'top top', end: 'bottom top', scrub: true },
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

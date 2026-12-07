@@ -1,0 +1,167 @@
+---
+// =====================================================================
+// FormularioWhatsApp.astro — Formulario que arma un mensaje de WhatsApp
+// Qué hace: el cliente llena los datos; al enviar, se abre WhatsApp hacia
+//           el número de SCATUR con TODO el texto ya escrito. El cliente
+//           solo presiona "Enviar" en WhatsApp (no hay servidor ni base
+//           de datos de por medio).
+// Cómo se usa: se le pasa el nombre del servicio y la lista de campos.
+//              Ver src/pages/boletos-aereos.astro como ejemplo.
+// Campos admiten: requerido, ayuda, completo (ocupa todo el ancho),
+//   soloSi (aparece solo si otro campo tiene cierto valor),
+//   minHoy (no permite fechas pasadas), minDesde (fecha ≥ otro campo).
+// =====================================================================
+import { site } from '../data/site';
+
+export interface Campo {
+  id: string;
+  etiqueta: string;
+  tipo: 'text' | 'tel' | 'number' | 'date' | 'select' | 'textarea';
+  requerido?: boolean;
+  placeholder?: string;
+  opciones?: string[];
+  ayuda?: string;
+  completo?: boolean;
+  soloSi?: { campo: string; valor: string };
+  minHoy?: boolean;
+  minDesde?: string;
+  minimo?: number;
+}
+
+interface Props {
+  servicio: string;
+  campos: Campo[];
+  textoBoton?: string;
+}
+const { servicio, campos, textoBoton = 'Enviar por WhatsApp' } = Astro.props;
+---
+
+<form class="wa-form form-card" data-servicio={servicio} data-numero={site.whatsappNumero} novalidate>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    {campos.map((c) => (
+      <div
+        class={c.completo || c.tipo === 'textarea' ? 'sm:col-span-2' : ''}
+        data-campo={c.id}
+        data-etiqueta={c.etiqueta}
+        data-solo-si-campo={c.soloSi?.campo}
+        data-solo-si-valor={c.soloSi?.valor}
+      >
+        <label class="form-label" for={`f-${c.id}`}>
+          {c.etiqueta}{c.requerido && <span style="color:var(--accent);"> *</span>}
+        </label>
+
+        {c.tipo === 'select' ? (
+          <div class="select-wrap">
+            <select id={`f-${c.id}`} name={c.id} class="form-input" data-requerido={c.requerido ? '1' : undefined}>
+              {c.opciones?.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </div>
+        ) : c.tipo === 'textarea' ? (
+          <textarea id={`f-${c.id}`} name={c.id} class="form-input" placeholder={c.placeholder} data-requerido={c.requerido ? '1' : undefined}></textarea>
+        ) : (
+          <input
+            id={`f-${c.id}`} name={c.id} type={c.tipo} class="form-input" placeholder={c.placeholder}
+            min={c.minimo} data-requerido={c.requerido ? '1' : undefined}
+            data-min-hoy={c.minHoy ? '1' : undefined} data-min-desde={c.minDesde}
+          />
+        )}
+
+        {c.ayuda && <p class="campo-ayuda">{c.ayuda}</p>}
+        <p class="campo-error"></p>
+      </div>
+    ))}
+  </div>
+
+  <button type="submit" class="btn-submit mt-7">{textoBoton}</button>
+  <p class="text-xs text-gray-400 mt-3 text-center">Los campos con * son obligatorios.</p>
+
+  <p class="wa-form-ok" role="status">
+    Se abrió WhatsApp con tu solicitud ya redactada. Solo presiona <strong>Enviar</strong> allí para que nuestro equipo la reciba.
+  </p>
+</form>
+
+<script>
+  // ---------- Utilidades ----------
+  // Fecha de hoy en formato AAAA-MM-DD usando la hora LOCAL del usuario
+  function hoyLocal() {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 10);
+  }
+  // 2026-03-05 → 05/03/2026 (para el mensaje)
+  const formatoFecha = (iso) => iso.split('-').reverse().join('/');
+
+  document.querySelectorAll('form.wa-form').forEach((form) => {
+    const bloques = [...form.querySelectorAll('[data-campo]')];
+    const entrada = (bloque) => bloque.querySelector('input, select, textarea');
+    const porId = (id) => form.querySelector(`[data-campo="${id}"]`);
+
+    // 1) Fechas: no permitir pasado, y que el retorno no sea antes de la ida
+    form.querySelectorAll('[data-min-hoy]').forEach((el) => (el.min = hoyLocal()));
+    form.querySelectorAll('[data-min-desde]').forEach((el) => {
+      const origen = entrada(porId(el.dataset.minDesde));
+      origen.addEventListener('change', () => { el.min = origen.value || hoyLocal(); });
+    });
+
+    // 2) Campos condicionales (ej.: fecha de retorno solo si es "Ida y vuelta")
+    function actualizarVisibilidad() {
+      bloques.forEach((b) => {
+        const campo = b.dataset.soloSiCampo;
+        if (!campo) return;
+        const visible = entrada(porId(campo)).value === b.dataset.soloSiValor;
+        b.hidden = !visible;
+      });
+    }
+    form.addEventListener('change', actualizarVisibilidad);
+    actualizarVisibilidad();
+
+    // 3) Validar un bloque; devuelve true si está bien
+    function validar(b) {
+      const el = entrada(b);
+      const error = b.querySelector('.campo-error');
+      const valor = el.value.trim();
+      let msg = '';
+
+      if (el.dataset.requerido && !valor) msg = 'Este campo es obligatorio.';
+      else if (valor && el.type === 'tel' && valor.replace(/\D/g, '').length < 7) msg = 'Ingresa un número de contacto válido.';
+      else if (valor && el.type === 'number' && el.min && Number(valor) < Number(el.min)) msg = `El mínimo es ${el.min}.`;
+      else if (valor && el.type === 'date' && el.min && valor < el.min) msg = 'Elige una fecha válida (no anterior a la salida).';
+
+      el.classList.toggle('invalido', !!msg);
+      error.textContent = msg;
+      error.classList.toggle('visible', !!msg);
+      return !msg;
+    }
+
+    // Quitar el error apenas el usuario corrige
+    form.addEventListener('input', (e) => {
+      const b = e.target.closest('[data-campo]');
+      if (b && entrada(b).classList.contains('invalido')) validar(b);
+    });
+
+    // 4) Enviar: validar → armar mensaje → abrir WhatsApp
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const visibles = bloques.filter((b) => !b.hidden);
+      const todoOk = visibles.map(validar).every(Boolean); // .map valida TODOS (no se detiene en el primero)
+      if (!todoOk) {
+        const primero = visibles.find((b) => entrada(b).classList.contains('invalido'));
+        entrada(primero).focus();
+        return;
+      }
+
+      // Mensaje: una línea por campo con valor
+      const lineas = [`Hola SCATUR, quisiera cotizar: *${form.dataset.servicio}*`, ''];
+      visibles.forEach((b) => {
+        const el = entrada(b);
+        const valor = el.value.trim();
+        if (valor) lineas.push(`• *${b.dataset.etiqueta}:* ${el.type === 'date' ? formatoFecha(valor) : valor}`);
+      });
+
+      const url = `https://wa.me/${form.dataset.numero}?text=${encodeURIComponent(lineas.join('\n'))}`;
+      // Si el navegador bloquea la ventana nueva, se abre en la misma pestaña
+      if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
+      form.querySelector('.wa-form-ok').classList.add('visible');
+    });
+  });
+</script>

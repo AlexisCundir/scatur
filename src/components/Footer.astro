@@ -1,0 +1,106 @@
+---
+// =====================================================================
+// Footer.astro — Pie de página (idéntico al del index original)
+// Qué hace: contacto, lista de servicios, logo y redes sociales.
+// Datos: teléfono, correo, mapa y redes salen de src/data/site.ts
+//        (así se ajustan los links de redes en un solo archivo).
+// =====================================================================
+import { site, servicios, enlaceWhatsApp } from '../data/site';
+
+const anio = new Date().getFullYear(); // año del copyright, se actualiza solo
+
+// Redes: icono + enlace + texto accesible
+const redes = [
+  { nombre: 'WhatsApp', icono: '/icons/icono-whatsapp.svg', href: enlaceWhatsApp() },
+  { nombre: 'Facebook', icono: '/icons/icono-facebook.svg', href: site.redes.facebook },
+  { nombre: 'Instagram', icono: '/icons/icono-instagram.svg', href: site.redes.instagram },
+  { nombre: 'TikTok', icono: '/icons/icono-tiktok.svg', href: site.redes.tiktok },
+];
+---
+
+<!-- ============================================================
+     Start: Footer
+============================================================ -->
+<footer class="text-white px-4 pt-16 pb-8">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-white/15">
+
+    <!-- Contáctanos -->
+    <div data-aos="fade-up" data-aos-delay="0">
+      <h4 class="font-bold text-[11px] uppercase tracking-[0.2em] mb-6 text-white/45">Contáctanos</h4>
+      <ul class="space-y-4 text-sm">
+        <li>
+          <a href={site.mapaUrl} target="_blank" rel="noopener" class="group flex items-center gap-3 text-white/75 hover:text-white transition-colors">
+            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+              <img src="/icons/icono-maps.svg" alt="Icono Ubicacion en Mapa" class="w-3.5 h-3.5 invert opacity-65 group-hover:opacity-100 transition-opacity" />
+            </div>
+            Ver en Mapa
+          </a>
+        </li>
+        <li>
+          <a href={`tel:+${site.whatsappNumero}`} class="group flex items-center gap-3 text-white/75 hover:text-white transition-colors">
+            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+              <img src="/icons/icono-telefono.svg" alt="Icono de telefono" class="w-3.5 h-3.5 invert opacity-65 group-hover:opacity-100 transition-opacity" />
+            </div>
+            {site.telefonoVisible}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`} class="group flex items-center gap-3 text-white/75 hover:text-white transition-colors">
+            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+              <img src="/icons/icono-mail.svg" alt="Icono de mensaje" class="w-3.5 h-3.5 invert opacity-65 group-hover:opacity-100 transition-opacity" />
+            </div>
+            {site.email}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Servicios -->
+    <div data-aos="fade-up" data-aos-delay="100">
+      <h4 class="font-bold text-[11px] uppercase tracking-[0.2em] mb-6 text-white/45">Servicios</h4>
+      <ul class="space-y-3 text-sm">
+        {servicios.map((s) => (
+          <li>
+            <div class="group footer-link">
+              <img src="/icons/icono-flecha.svg" alt="Icono de flecha" class="w-3.5 h-3.5 inline-block invert opacity-65 group-hover:opacity-100 transition-opacity -rotate-90" />
+              <a href={s.href}>{s.nombre}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Marca -->
+    <div class="flex flex-col items-center md:items-end gap-5" data-aos="fade-up" data-aos-delay="200">
+      <div class="flex flex-col items-center text-right">
+        <div class="w-40 h-12 bg-white opacity-65"
+          style="mask-image: url('/logos/SCATUR.svg'); mask-repeat: no-repeat; mask-size: 100% 120%; mask-position: top;"></div>
+        <div class="text-[10px] font-light tracking-[0.25em] text-white/45 uppercase mt-0.5">Experiencias y Destinos</div>
+      </div>
+      <div class="flex flex-col items-center md:items-end gap-1.5">
+        <div class="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center text-white font-bold text-xs">BO</div>
+        <span class="font-semibold tracking-widest text-sm">BOLIVIA</span>
+        <span class="text-[11px] text-white/45 italic">corazón del sur</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra inferior -->
+  <div class="max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+    <div class="flex items-center gap-3">
+      {redes.map((r) => (
+        <a href={r.href} target="_blank" rel="noopener" aria-label={r.nombre}
+          class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/15 transition-colors">
+          <img src={r.icono} alt={`Icono de ${r.nombre}`} class="w-4 h-4 invert" />
+        </a>
+      ))}
+    </div>
+    <p class="text-xs text-white/35 text-center sm:text-right">
+      Copyright © {anio} &nbsp;·&nbsp;
+      <a href="#" class="hover:text-white/70 transition-colors">Términos y Condiciones</a>
+      &nbsp;·&nbsp;
+      <a href="#" class="hover:text-white/70 transition-colors">Políticas y Privacidad</a>
+    </p>
+  </div>
+</footer>
+<!-- End: Footer -->

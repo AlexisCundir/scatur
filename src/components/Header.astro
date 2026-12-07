@@ -1,0 +1,89 @@
+---
+// =====================================================================
+// Header.astro — Barra de navegación (idéntica a la del index original)
+// Qué hace: dibuja el logo, el menú Servicios (desplegable), Contáctanos,
+//           Sobre Nosotros y el selector de idioma. Es el ÚNICO header
+//           del sitio: lo usa el Layout, así todas las páginas lo comparten.
+// Datos: los servicios e idiomas vienen de src/data/site.ts.
+// Extra: resalta el enlace de la página donde estás (Astro.url.pathname).
+// =====================================================================
+import { servicios, idiomas } from '../data/site';
+
+// 1) Ruta actual sin "/" final, para comparar (ej: "/paquetes/sb008" → "/paquetes/sb008")
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+// 2) ¿Estoy dentro de una de las páginas de servicios?
+const enServicios = servicios.some((s) => s.href !== '/contacto' && ruta.startsWith(s.href));
+
+// 3) Clases de un enlace normal según si es la página activa
+const claseLink = (href: string) =>
+  `px-4 py-2.5 rounded-full transition-colors ${ruta === href ? 'bg-gray-100 font-semibold' : 'hover:bg-gray-100'}`;
+---
+
+<!-- ============================================================
+     Start: Navbar
+============================================================ -->
+<header class="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
+  <nav id="navbar" class="navbar-pill max-w-6xl mx-auto px-6 py-2.5 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 shrink-0">
+      <img src="/logos/SCATUR.svg" alt="logo de scatur" height="87" width="100" />
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="hidden md:flex items-center gap-0.5 text-sm font-medium" style="color:var(--primary);">
+
+      <!-- Menú desplegable Servicios -->
+      <li class="dropdown">
+        <button class={`flex items-center gap-1.5 px-4 py-2.5 rounded-full transition-colors ${enServicios ? 'bg-gray-100 font-semibold' : 'hover:bg-gray-100'}`}>
+          Servicios
+          <img src="/icons/icono-flecha.svg" alt="Icono de flecha" class="w-3.5 h-3.5" />
+        </button>
+        <div class="dropdown-menu">
+          {servicios.map((s) => (
+            <a href={s.href} class="flex items-center gap-3 px-5 py-3.5 text-sm hover:bg-blue-50 transition-colors group" style="color:var(--primary);">
+              <img src={s.icono} alt={`Icono ${s.nombre}`} class="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity" />
+              {s.nombre}
+            </a>
+          ))}
+        </div>
+      </li>
+
+      <li><a href="/contacto" class={claseLink('/contacto')}>Contáctanos</a></li>
+      <li><a href="/nosotros" class={claseLink('/nosotros')}>Sobre Nosotros</a></li>
+
+      <!-- Selector de idioma (opciones EN/PT/FR se activan al traducir) -->
+      <li class="dropdown ml-1">
+        <button class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-200 hover:bg-gray-100 transition-colors">
+          <img src="/icons/icono-planeta.svg" alt="Icono de planeta para seleccionar idioma" class="w-4 h-4" />
+          Español
+          <img src="/icons/icono-flecha.svg" alt="Icono de flecha" class="w-3 h-3" />
+        </button>
+        <div class="dropdown-menu">
+          {idiomas.map((i) =>
+            i.activo ? (
+              <a href="/" class="block px-5 py-3.5 text-sm font-semibold hover:bg-gray-50 transition-colors" style="color:var(--primary);">{i.nombre}</a>
+            ) : (
+              <span class="idioma-pronto">{i.nombre}<small>Pronto</small></span>
+            )
+          )}
+        </div>
+      </li>
+    </ul>
+
+    <!-- Botón menú para móvil -->
+    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full hover:bg-gray-100 transition-colors" style="color:var(--primary);" aria-label="Abrir menú">
+      <img src="/icons/icono-menu.svg" alt="Icono Menu" class="w-5 h-5" />
+    </button>
+  </nav>
+
+  <!-- Menú móvil -->
+  <div id="mobile-menu" class="md:hidden navbar-pill w-fit ml-auto mt-2 px-6 py-5 flex flex-col items-end gap-4 text-sm font-medium rounded-3xl hidden" style="color:var(--primary);">
+    {servicios.map((s) => <a href={s.href} class="hover:opacity-70 transition-opacity">{s.nombre}</a>)}
+    <hr class="w-full border-gray-200" />
+    <a href="/contacto" class="hover:opacity-70 transition-opacity">Contáctanos</a>
+    <a href="/nosotros" class="hover:opacity-70 transition-opacity">Sobre Nosotros</a>
+  </div>
+</header>
+<!-- End: Navbar -->

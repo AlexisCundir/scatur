@@ -1,0 +1,28 @@
+/* =====================================================================
+   global.css — Punto de entrada de TODOS los estilos del sitio
+   Orden:
+     1) Tailwind CSS 4.
+     2) Nuestros CSS, dentro de @layer components: así las clases de
+        Tailwind (hidden, md:flex, mb-4…) siguen ganando sobre ellos,
+        igual que pasaba con el CDN.
+     3) Colores de marca para usar clases como bg-primary / text-gold.
+   ===================================================================== */
+@import "tailwindcss";
+@import "./scatur.css" layer(components);
+@import "./extras.css" layer(components);
+@import "./paquetes.css" layer(components);
+@import "./paquete-detalle.css" layer(components);
+
+@theme {
+  --color-primary: #1a3a5c;
+  --color-accent: #e63946;
+  --color-gold: #c9a84c;
+}
+
+/* Tailwind 4 usa "currentColor" como color de borde por defecto; con esto
+   se mantiene el gris claro que tenían tus páginas con Tailwind 3 (CDN). */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}

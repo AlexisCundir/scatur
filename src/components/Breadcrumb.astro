@@ -1,0 +1,25 @@
+---
+// =====================================================================
+// Breadcrumb.astro — Migas de pan: "Inicio / Sección / Página actual"
+// Props: items = lista de { texto, href? }. El último es la página actual
+//        (sin href). espacioSuperior=true añade margen bajo el header fijo
+//        cuando la página NO tiene banner (hero) arriba.
+// =====================================================================
+interface Props {
+  items: { texto: string; href?: string }[];
+  espacioSuperior?: boolean;
+}
+const { items, espacioSuperior = false } = Astro.props;
+---
+
+<div class="breadcrumb" style={espacioSuperior ? 'padding-top:100px;' : undefined}>
+  <div class="max-w-6xl mx-auto px-5 flex items-center gap-2 flex-wrap">
+    <a href="/">Inicio</a>
+    {items.map((it) => (
+      <>
+        <span class="text-gray-300">/</span>
+        {it.href ? <a href={it.href}>{it.texto}</a> : <span style="color:var(--primary);font-weight:500;">{it.texto}</span>}
+      </>
+    ))}
+  </div>
+</div>
