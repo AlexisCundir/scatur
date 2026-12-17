@@ -12,6 +12,7 @@
 // =====================================================================
 import Layout from "../layouts/Layout.astro";
 import { site } from "../data/site";
+import Icon from "../components/Icon.astro";
 ---
 
 <Layout titulo="Scatur – Experiencias y Destinos">
@@ -55,11 +56,7 @@ import { site } from "../data/site";
         id="hero-location"
         class="flex items-center justify-center gap-2 text-white/65 text-xs tracking-widest uppercase mb-10 opacity-0"
       >
-        <img
-          src="/icons/icono-maps.svg"
-          alt="Icono Ubicacion en Mapa"
-          class="w-3.5 h-3.5 invert opacity-65"
-        />
+        <Icon name="pin" class="w-3.5 h-3.5 text-white opacity-65" />
         Tiwanaku, Bolivia &ensp;·&ensp; Kalasasaya
       </div>
 
@@ -72,11 +69,7 @@ import { site } from "../data/site";
           target="_blank"
           class="btn-primary"
         >
-          <img
-            src="/icons/icono-whatsapp.svg"
-            alt="Icono de WhatsApp"
-            class="w-4 h-4 invert"
-          />
+          <Icon name="whatsapp" class="w-4 h-4 text-white" />
           WhatsApp
         </a>
         <a href="/contacto" class="btn-ghost">
@@ -98,10 +91,9 @@ import { site } from "../data/site";
     <div class="scroll-indicator">
       <span>Scroll</span>
       <!-- Cambio el color de la flecha con: brightness-0 invert opacity-50 -->
-      <img
-        src="/icons/icono-flecha.svg"
-        alt="Icono de flecha"
-        class="w-4 h-4 brightness-0 invert opacity-50"
+      <Icon
+        name="chevron-right"
+        class="w-4 h-4 rotate-90 text-white opacity-50"
       />
     </div>
   </section>
@@ -218,24 +210,19 @@ import { site } from "../data/site";
           onclick="scrollCarousel('services',-1)"
           class="carousel-btn absolute -left-5 top-1/2 -translate-y-1/2 -translate-x-6 z-10 hidden md:flex"
         >
-          <img
-            src="/icons/icono-flecha.svg"
-            alt="Icono de flecha"
-            class="w-4 h-4 rotate-90 invert"
-          />
+          <Icon name="chevron-right" class="w-4 h-4 rotate-180 text-white" />
         </button>
         <div class="overflow-hidden">
           <div id="services-track" class="carousel-track">
             <article
-              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              class="service-card p-8 flex flex-col items-center text-center min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="0"
             >
               <div class="icon-circle mb-6">
-                <img
-                  src="/icons/icono-big-paquetes.svg"
-                  alt="Icono de Paquetes Turísticos"
-                  class="w-11 h-11"
+                <Icon
+                  name="package"
+                  class="w-11 h-11 text-primary stroke-[1.5]"
                 />
               </div>
               <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
@@ -251,15 +238,14 @@ import { site } from "../data/site";
             </article>
 
             <article
-              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              class="service-card p-8 flex flex-col items-center text-center min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="100"
             >
               <div class="icon-circle mb-6">
-                <img
-                  src="/icons/icono-big-boletos.svg"
-                  alt="Icono de Boletos Aéreos"
-                  class="w-11 h-11"
+                <Icon
+                  name="plane"
+                  class="w-11 h-11 text-primary stroke-[1.5]"
                 />
               </div>
               <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
@@ -275,16 +261,12 @@ import { site } from "../data/site";
             </article>
 
             <article
-              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              class="service-card p-8 flex flex-col items-center text-center min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="200"
             >
               <div class="icon-circle mb-6">
-                <img
-                  src="/icons/icono-big-cruceros.svg"
-                  alt="Icono Cruceros"
-                  class="w-11 h-11"
-                />
+                <Icon name="ship" class="w-11 h-11 text-primary stroke-[1.5]" />
               </div>
               <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
                 Cruceros
@@ -298,15 +280,14 @@ import { site } from "../data/site";
             </article>
 
             <article
-              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              class="service-card p-8 flex flex-col items-center text-center min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="0"
             >
               <div class="icon-circle mb-6">
-                <img
-                  src="/icons/icono-big-asistencia.svg"
-                  alt="Icono Asistencia al Viajero"
-                  class="w-11 h-11"
+                <Icon
+                  name="shield"
+                  class="w-11 h-11 text-primary stroke-[1.5]"
                 />
               </div>
               <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
@@ -321,15 +302,14 @@ import { site } from "../data/site";
             </article>
 
             <article
-              class="service-card p-8 flex flex-col items-center text-center min-w-[280px] flex-1"
+              class="service-card p-8 flex flex-col items-center text-center min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="100"
             >
               <div class="icon-circle mb-6">
-                <img
-                  src="/icons/icono-big-visa.svg"
-                  alt="Icono Asesoramiento en Visa"
-                  class="w-11 h-11"
+                <Icon
+                  name="credit-card"
+                  class="w-11 h-11 text-primary stroke-[1.5]"
                 />
               </div>
               <h3 class="text-lg font-bold mb-3" style="color:var(--primary);">
@@ -349,11 +329,7 @@ import { site } from "../data/site";
           onclick="scrollCarousel('services',1)"
           class="carousel-btn cbtn absolute -right-5 top-1/2 -translate-y-1/2 translate-x-6 z-10 hidden md:flex"
         >
-          <img
-            src="/icons/icono-flecha.svg"
-            alt="Icono de flecha"
-            class="w-4 h-4 -rotate-90 invert"
-          />
+          <Icon name="chevron-right" class="w-4 h-4 text-white" />
         </button>
       </div>
     </div>
@@ -390,11 +366,7 @@ import { site } from "../data/site";
           data-aos-delay="0"
         >
           <div class="why-icon-wrap">
-            <img
-              src="/icons/icono-calidad.svg"
-              alt="Icono check de calidad"
-              class="w-7 h-7"
-            />
+            <Icon name="check-circle" class="w-7 h-7 text-white" />
           </div>
           <div>
             <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
@@ -411,11 +383,7 @@ import { site } from "../data/site";
           data-aos-delay="120"
         >
           <div class="why-icon-wrap">
-            <img
-              src="/icons/icono-perfil.svg"
-              alt="Icono de perfil"
-              class="w-7 h-7"
-            />
+            <Icon name="user" class="w-7 h-7 text-white" />
           </div>
           <div>
             <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
@@ -432,11 +400,7 @@ import { site } from "../data/site";
           data-aos-delay="240"
         >
           <div class="why-icon-wrap">
-            <img
-              src="/icons/icono-calendario.svg"
-              alt="Iocno de calendario"
-              class="w-7 h-7"
-            />
+            <Icon name="calendar" class="w-7 h-7 text-white" />
           </div>
           <div>
             <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
@@ -455,11 +419,7 @@ import { site } from "../data/site";
           data-aos-delay="0"
         >
           <div class="why-icon-wrap">
-            <img
-              src="/icons/icono-guias.svg"
-              alt="Iocno de guias"
-              class="w-7 h-7"
-            />
+            <Icon name="layers" class="w-7 h-7 text-white" />
           </div>
           <div>
             <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
@@ -476,11 +436,7 @@ import { site } from "../data/site";
           data-aos-delay="120"
         >
           <div class="why-icon-wrap">
-            <img
-              src="/icons/icono-descuento.svg"
-              alt="Icono de descuento"
-              class="w-10 h-10"
-            />
+            <Icon name="discount" class="w-10 h-10 text-white" />
           </div>
           <div>
             <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
@@ -521,16 +477,12 @@ import { site } from "../data/site";
           onclick="scrollCarousel('destinations',-1)"
           class="carousel-btn absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 z-10 hidden md:flex"
         >
-          <img
-            src="/icons/icono-flecha.svg"
-            alt="Icono de flecha"
-            class="w-4 h-4 rotate-90 invert"
-          />
+          <Icon name="chevron-right" class="w-4 h-4 rotate-180 text-white" />
         </button>
         <div class="overflow-hidden">
           <div id="destinations-track" class="carousel-track">
             <article
-              class="dest-card min-w-[280px] flex-1"
+              class="dest-card min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="0"
             >
@@ -556,7 +508,7 @@ import { site } from "../data/site";
             </article>
 
             <article
-              class="dest-card min-w-[280px] flex-1"
+              class="dest-card min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="100"
             >
@@ -582,7 +534,7 @@ import { site } from "../data/site";
             </article>
 
             <article
-              class="dest-card min-w-[280px] flex-1"
+              class="dest-card min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="200"
             >
@@ -608,7 +560,7 @@ import { site } from "../data/site";
             </article>
 
             <article
-              class="dest-card min-w-[280px] flex-1"
+              class="dest-card min-w-70 flex-1"
               data-aos="fade-up"
               data-aos-delay="200"
             >
@@ -638,11 +590,7 @@ import { site } from "../data/site";
           onclick="scrollCarousel('destinations',1)"
           class="carousel-btn cbtn absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 z-10 hidden md:flex"
         >
-          <img
-            src="/icons/icono-flecha.svg"
-            alt="Icono de flecha"
-            class="w-4 h-4 invert -rotate-90"
-          />
+          <Icon name="chevron-right" class="w-4 h-4 text-white" />
         </button>
       </div>
     </div>

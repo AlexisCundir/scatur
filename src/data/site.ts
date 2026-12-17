@@ -4,6 +4,7 @@
 //           de servicios. Header, Footer, formularios y mascota los leen
 //           de aquí, así que para cambiar un dato basta editarlo AQUÍ.
 // =====================================================================
+import type { IconName } from '../assets/icons/index';
 
 export const site = {
   nombre: 'SCATUR',
@@ -37,12 +38,12 @@ export function enlaceWhatsApp(mensaje = ''): string {
 
 // Servicios del menú "Servicios" (Header) y de la lista del Footer.
 // Cruceros y Visa aún no tienen página propia: por ahora van a /contacto.
-export const servicios = [
-  { nombre: 'Paquetes Turísticos', href: '/paquetes', icono: '/icons/icono-paquetes.svg' },
-  { nombre: 'Boletos Aéreos', href: '/boletos-aereos', icono: '/icons/icono-boletos.svg' },
-  { nombre: 'Cruceros', href: '/contacto', icono: '/icons/icono-cruceros.svg' },
-  { nombre: 'Asistencia al Viajero', href: '/asistencia-viajero', icono: '/icons/icono-asistencia.svg' },
-  { nombre: 'Asesoramiento en Visa', href: '/contacto', icono: '/icons/icono-visa.svg' },
+export const servicios: { nombre: string; href: string; icono: IconName }[] = [
+  { nombre: 'Paquetes Turísticos', href: '/paquetes', icono: 'package' },
+  { nombre: 'Boletos Aéreos', href: '/boletos-aereos', icono: 'plane' },
+  { nombre: 'Cruceros', href: '/contacto', icono: 'ship' },
+  { nombre: 'Asistencia al Viajero', href: '/asistencia-viajero', icono: 'shield' },
+  { nombre: 'Asesoramiento en Visa', href: '/contacto', icono: 'credit-card' },
 ];
 
 // Idiomas del selector. Solo "es" está activo; el resto se habilita al traducir.

@@ -8,26 +8,29 @@
 import Layout from "../layouts/Layout.astro";
 import { site, enlaceWhatsApp } from "../data/site";
 
+import Icon from "../components/Icon.astro";
+import type { IconName } from "../assets/icons/index";
+
 // Redes: icono + enlace + texto accesible
-const redes = [
+const redes: { nombre: string; icono: IconName; href: string }[] = [
   {
     nombre: "WhatsApp",
-    icono: "/icons/icono-whatsapp.svg",
+    icono: "whatsapp",
     href: enlaceWhatsApp(),
   },
   {
     nombre: "Facebook",
-    icono: "/icons/icono-facebook.svg",
+    icono: "facebook",
     href: site.redes.facebook,
   },
   {
     nombre: "Instagram",
-    icono: "/icons/icono-instagram.svg",
+    icono: "instagram",
     href: site.redes.instagram,
   },
   {
     nombre: "TikTok",
-    icono: "/icons/icono-tiktok.svg",
+    icono: "tiktok",
     href: site.redes.tiktok,
   },
 ];
@@ -78,11 +81,7 @@ const redes = [
             class="contact-info-card group"
           >
             <div class="contact-icon-wrap">
-              <img
-                src="/icons/icono-telefono.svg"
-                alt="Icono de telefono"
-                class="w-5 h-5"
-              />
+              <Icon name="phone" class="w-5 h-5 text-(--primary)" />
             </div>
             <div>
               <p
@@ -97,11 +96,7 @@ const redes = [
 
           <div class="contact-info-card">
             <div class="contact-icon-wrap">
-              <img
-                src="/icons/icono-maps.svg"
-                alt="Icono Ubicacion en Mapa"
-                class="w-5 h-5"
-              />
+              <Icon name="pin" class="w-5 h-5 text-(--primary)" />
             </div>
             <div>
               <p
@@ -118,12 +113,9 @@ const redes = [
 
           <a href={`mailto:${site.email}`} class="contact-info-card group">
             <div class="contact-icon-wrap">
-              <img
-                src="/icons/icono-mail.svg"
-                alt="Icono de mensaje"
-                class="w-5 h-5"
-              />
+              <Icon name="mail" class="w-5 h-5 text-(--primary)" />
             </div>
+
             <div>
               <p
                 class="font-semibold text-sm mb-0.5"
@@ -145,11 +137,7 @@ const redes = [
                 aria-label={r.nombre}
                 class="social-circle"
               >
-                <img
-                  src={r.icono}
-                  alt={`Icono de ${r.nombre}`}
-                  class="w-5 h-5 invert"
-                />
+                <Icon name={r.icono} class="w-5 h-5 text-white" />
               </a>
             ))}
           </div>
@@ -251,19 +239,7 @@ const redes = [
             <!-- Form success state (hidden by default) -->
             <div id="form-success" class="form-success">
               <div class="check-circle">
-                <svg
-                  class="w-8 h-8 text-green-600"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
+                <Icon name="check" class="w-8 h-8 text-green-600" />
               </div>
               <h3 class="font-bold text-lg" style="color:var(--primary);">
                 ¡Mensaje enviado!
@@ -323,14 +299,7 @@ const redes = [
           class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-medium"
           style="border-color:var(--border);color:var(--primary);"
         >
-          <svg
-            class="w-4 h-4 shrink-0"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-            style="color:var(--accent);"
-          >
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-          </svg>
+          <Icon name="pin" class="w-4 h-4 shrink-0 text-(--accent)" />
           Zona Central, calle Tarija #238, entre Linares y Murillo — La Paz,
           Bolivia
         </div>
