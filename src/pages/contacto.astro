@@ -6,34 +6,11 @@
 // Migrado desde contacto.html. El script del formulario va al final.
 // =====================================================================
 import Layout from "../layouts/Layout.astro";
-import { site, enlaceWhatsApp } from "../data/site";
+import { site, enlaceWhatsApp, redesSociales } from "../data/site";
+import Breadcrumb from "../components/Breadcrumb.astro";
 
 import Icon from "../components/Icon.astro";
 import type { IconName } from "../assets/icons/index";
-
-// Redes: icono + enlace + texto accesible
-const redes: { nombre: string; icono: IconName; href: string }[] = [
-  {
-    nombre: "WhatsApp",
-    icono: "whatsapp",
-    href: enlaceWhatsApp(),
-  },
-  {
-    nombre: "Facebook",
-    icono: "facebook",
-    href: site.redes.facebook,
-  },
-  {
-    nombre: "Instagram",
-    icono: "instagram",
-    href: site.redes.instagram,
-  },
-  {
-    nombre: "TikTok",
-    icono: "tiktok",
-    href: site.redes.tiktok,
-  },
-];
 ---
 
 <Layout
@@ -43,13 +20,7 @@ const redes: { nombre: string; icono: IconName; href: string }[] = [
   <!-- ============================================================
          Start: Breadcrumb
     ============================================================ -->
-  <div class="breadcrumb" style="padding-top: 100px;">
-    <div class="max-w-6xl mx-auto px-5 flex items-center gap-2">
-      <a href="/">Inicio</a>
-      <span class="text-gray-300">/</span>
-      <span style="color:var(--primary);font-weight:500;">Contáctanos</span>
-    </div>
-  </div>
+  <Breadcrumb espacioSuperior items={[{ texto: "Contáctanos" }]} />
   <!-- End: Breadcrumb -->
 
   <!-- ============================================================
@@ -129,7 +100,7 @@ const redes: { nombre: string; icono: IconName; href: string }[] = [
 
           <!-- Social icons -->
           <div class="flex items-center gap-3 pt-2">
-            {redes.map((r) => (
+            {redesSociales.map((r) => (
               <a
                 href={r.href}
                 target="_blank"

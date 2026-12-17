@@ -5,35 +5,11 @@
 // Datos: teléfono, correo, mapa y redes salen de src/data/site.ts
 //        (así se ajustan los links de redes en un solo archivo).
 // =====================================================================
-import { site, servicios, enlaceWhatsApp } from "../data/site";
+import { site, servicios, enlaceWhatsApp, redesSociales } from "../data/site";
 import Icon from "./Icon.astro";
 import type { IconName } from "../assets/icons/index";
 
 const anio = new Date().getFullYear(); // año del copyright, se actualiza solo
-
-// Redes: icono + enlace + texto accesible
-const redes: { nombre: string; icono: IconName; href: string }[] = [
-  {
-    nombre: "WhatsApp",
-    icono: "whatsapp",
-    href: enlaceWhatsApp(),
-  },
-  {
-    nombre: "Facebook",
-    icono: "facebook",
-    href: site.redes.facebook,
-  },
-  {
-    nombre: "Instagram",
-    icono: "instagram",
-    href: site.redes.instagram,
-  },
-  {
-    nombre: "TikTok",
-    icono: "tiktok",
-    href: site.redes.tiktok,
-  },
-];
 ---
 
 <!-- ============================================================
@@ -142,7 +118,7 @@ const redes: { nombre: string; icono: IconName; href: string }[] = [
   <!-- Barra inferior -->
   <div class="max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-5">
     <div class="flex items-center gap-3">
-      {redes.map((r) => (
+      {redesSociales.map((r) => (
         <a
           href={r.href}
           target="_blank"

@@ -7,6 +7,9 @@
 // Migrado desde nosotros.html (el contenido no cambió).
 // =====================================================================
 import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+
 import { site } from "../data/site";
 
 import Icon from "../components/Icon.astro";
@@ -19,57 +22,31 @@ import Icon from "../components/Icon.astro";
   <!-- ============================================================
          Start: Page Hero
     ============================================================ -->
-  <section class="page-hero">
-    <div class="page-hero-bg" id="hero-bg"></div>
-    <div class="page-hero-overlay"></div>
-
-    <div class="page-hero-content px-4 py-40">
-      <p
-        id="h-eyebrow"
-        class="text-xs font-medium tracking-[0.3em] text-white/65 uppercase mb-4 opacity-0"
-      >
-        ✦&ensp;Conoce nuestro equipo&ensp;✦
-      </p>
-      <h1
-        id="h-title"
-        class="text-white text-center mb-4 opacity-0"
-        style="font-family:var(--font-display);font-size:clamp(2.8rem,7vw,5rem);font-weight:600;line-height:1.0;"
-      >
-        Sobre Nosotros
-      </h1>
-      <p id="h-sub" class="text-white/70 text-sm text-center mb-8 opacity-0">
-        Conecta con nuestros operadores
-      </p>
-      <div
-        id="h-ctas"
-        class="flex items-center justify-center gap-4 flex-wrap opacity-0"
-      >
-        <a
-          href=`https://wa.me/${site.whatsappNumero}`
-          target="_blank"
-          class="btn-primary"
-        >
-          <Icon name="whatsapp" class="w-4 h-4" />
-          WhatsApp
-        </a>
-        <a href="/contacto" class="btn-ghost">
-          Contáctanos
-        </a>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="Conoce nuestro equipo"
+    titulo="Sobre Nosotros"
+    subtitulo="Conecta con nuestros operadores"
+    alto
+  >
+    <a
+      href={`https://wa.me{site.whatsappNumero}`}
+      target="_blank"
+      rel="noopener"
+      class="btn-primary"
+    >
+      <Icon name="whatsapp" class="w-4 h-4" />
+      WhatsApp
+    </a>
+    <a href="/contacto" class="btn-ghost">
+      Contáctanos
+    </a>
+  </PageHero>
   <!-- End: Page Hero -->
 
   <!-- ============================================================
          Start: Breadcrumb
     ============================================================ -->
-  <div class="breadcrumb">
-    <div class="max-w-6xl mx-auto px-5 flex items-center gap-2">
-      <a href="/">Inicio</a>
-      <span class="text-gray-300">/</span>
-      <span style="color:var(--primary);font-weight:500;">Sobre Nosotros</span>
-    </div>
-  </div>
+  <Breadcrumb items={[{ texto: "Sobre Nosotros" }]} />
   <!-- End: Breadcrumb -->
 
   <!-- ============================================================

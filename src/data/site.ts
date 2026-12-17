@@ -53,3 +53,11 @@ export const idiomas = [
   { codigo: 'pt', nombre: 'Português', activo: false },
   { codigo: 'fr', nombre: 'Français', activo: false },
 ];
+
+// Redes: icono + enlace + texto accesible
+export const redesSociales: { nombre: string; icono: IconName; href: string }[] = [
+  { nombre: 'WhatsApp', icono: 'whatsapp', href: enlaceWhatsApp() },
+  { nombre: 'Facebook', icono: 'facebook', href: site.redes.facebook },
+  { nombre: 'Instagram', icono: 'instagram', href: site.redes.instagram },
+  { nombre: 'TikTok', icono: 'tiktok', href: site.redes.tiktok },
+];
