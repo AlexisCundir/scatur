@@ -9,8 +9,8 @@ export const site = {
   nombre: 'SCATUR',
 
   // Número de WhatsApp SIN "+" ni espacios (formato que pide wa.me)
-  whatsappNumero: '59169846888',
-  telefonoVisible: '+591 69846888',
+  whatsappNumero: '59163162160',
+  telefonoVisible: '+591 63162160',
   email: 'scatur.bolivian@gmail.com',
   direccion: 'Zona Central, calle Tarija #238, entre Linares y Murillo, La Paz',
 
@@ -20,9 +20,9 @@ export const site = {
   // TODO(SCATUR): reemplazar por las URLs REALES de las redes (observación del cliente).
   // Los que dicen "PENDIENTE" son marcadores: no son las cuentas oficiales.
   redes: {
-    facebook: 'https://www.facebook.com/PENDIENTE-scatur',
-    instagram: 'https://www.instagram.com/PENDIENTE-scatur',
-    tiktok: 'https://www.tiktok.com/@PENDIENTE-scatur',
+    facebook: 'https://www.facebook.com/scaturbolivia',
+    instagram: 'https://www.instagram.com/scatur.bolivian',
+    tiktok: 'https://www.tiktok.com/@scaturoficial',
   },
 
   // Imagen de la mascota (se coloca en /public/mascota/). Cambiar el nombre si el archivo es otro.

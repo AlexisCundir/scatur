@@ -11,6 +11,7 @@
 //   - "Ver Más" de Boletos y Asistencia llevan a sus páginas nuevas.
 // =====================================================================
 import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
 ---
 
 <Layout titulo="Scatur – Experiencias y Destinos">
@@ -66,7 +67,11 @@ import Layout from "../layouts/Layout.astro";
         id="hero-ctas"
         class="flex items-center justify-center gap-4 flex-wrap opacity-0"
       >
-        <a href="https://wa.me/59169846888" target="_blank" class="btn-primary">
+        <a
+          href=`https://wa.me/${site.whatsappNumero}`
+          target="_blank"
+          class="btn-primary"
+        >
           <img
             src="/icons/icono-whatsapp.svg"
             alt="Icono de WhatsApp"
