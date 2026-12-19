@@ -2,29 +2,39 @@
 // pilares.ts — Tarjetas con icono + título + texto
 //   porQueElegirnos  → sección "¿Por qué reservar con nosotros?" (inicio)
 //   pilaresNosotros  → sección "Lo que nos define" (nosotros)
-// Los iconos son nombres de src/assets/icons/index.ts.
+// `icono` = nombre de src/assets/icons/index.ts (monocromo).
+// `imagen` = icono de colores de /public/iconos/; si existe, se usa en lugar de `icono`.
 // =====================================================================
 import type { Pilar } from '@/data/types';
 
 export const porQueElegirnos: Pilar[] = [
-  { icono: 'check-circle', titulo: 'Calidad', descripcion: 'Garantizamos excelencia en cada detalle de tu viaje.' },
+  {
+    icono: 'check-circle',
+    imagen: 'otros.svg', // PROVISIONAL: no hay un icono de "calidad"; pedir uno a diseño
+    titulo: 'Calidad',
+    descripcion: 'Garantizamos excelencia en cada detalle de tu viaje.',
+  },
   {
     icono: 'user',
+    imagen: 'publico-general.svg',
     titulo: 'Servicios Personalizados',
     descripcion: 'Nos adaptamos a tus necesidades para una experiencia única.',
   },
   {
     icono: 'calendar',
+    imagen: 'software.svg',
     titulo: 'Flexibilidad',
     descripcion: 'Cambia, ajusta o reprograma tus planes sin complicaciones.',
   },
   {
     icono: 'layers',
+    imagen: 'guia-turistica.svg',
     titulo: 'Guías Certificados',
     descripcion: 'Expertos locales que garantizan experiencias auténticas y seguras.',
   },
   {
     icono: 'discount',
+    imagen: 'fondos-de-promocion-turistica.svg',
     titulo: 'Descuentos Exclusivos',
     descripcion: 'Accede a tarifas especiales y ahorra en tus aventuras.',
     claseIcono: 'w-10 h-10',

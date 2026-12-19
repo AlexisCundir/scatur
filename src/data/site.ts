@@ -44,6 +44,7 @@ export interface Servicio {
   icono: IconName;
   /** Texto corto de la tarjeta de inicio. */
   descripcion: string;
+  imagen?: string;
 }
 
 export const servicios: Servicio[] = [
@@ -52,30 +53,35 @@ export const servicios: Servicio[] = [
     href: '/paquetes',
     icono: 'package',
     descripcion: 'Experiencias personalizadas desde un día hasta circuitos internacionales.',
+    imagen: 'agencia-de-viajes-y-turismo.svg',
   },
   {
     nombre: 'Boletos Aéreos',
     href: '/boletos-aereos',
     icono: 'plane',
     descripcion: 'Vuelos nacionales e internacionales a las mejores tarifas del mercado.',
+    imagen: 'companias-aereas.svg',
   },
   {
     nombre: 'Cruceros',
     href: '/contacto',
     icono: 'ship',
     descripcion: 'Reserva todo tipo de cruceros en el destino que prefieras.',
+    imagen: 'crucero.svg',
   },
   {
     nombre: 'Asistencia al Viajero',
     href: '/asistencia-viajero',
     icono: 'shield',
     descripcion: 'Cobertura y soporte integral para viajar con total tranquilidad.',
+    imagen: 'seguro-de-asistencia-al-viajero.svg',
   },
   {
     nombre: 'Asesoramiento en Visa',
     href: '/contacto',
     icono: 'credit-card',
     descripcion: 'Te guiamos en el proceso de visas para que no tengas contratiempos.',
+    imagen: 'embajadas.svg',
   },
 ];
 

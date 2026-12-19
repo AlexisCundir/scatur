@@ -2,7 +2,8 @@
 // =====================================================================
 // FeatureCard.astro — Tarjeta con icono, título y texto (un "pilar")
 // Variantes:
-//   why   → icono blanco sobre círculo azul, centrado (¿Por qué elegirnos?)
+//   why   → icono blanco sobre círculo azul, centrado (¿Por qué elegirnos?);
+//           si el pilar trae `imagen` (icono de colores), se muestra sin círculo
 //   value → icono azul sobre fondo claro, en tarjeta (Pilares de Nosotros)
 // Props: pilar (ver src/data/pilares.ts), variante, delay (ms)
 // =====================================================================
@@ -24,9 +25,21 @@ const claseIcono = pilar.claseIcono ?? 'w-7 h-7';
     data-reveal="up"
     data-reveal-delay={delay}
   >
-    <div class="why-icon-wrap">
-      <Icon name={pilar.icono} class={`${claseIcono} text-white`} />
-    </div>
+    {pilar.imagen ? (
+      /* Icono de colores: se muestra solo, sin el círculo azul (taparía el azul del dibujo) */
+      <img
+        src={`/iconos/${pilar.imagen}`}
+        alt=""
+        width="96"
+        height="96"
+        loading="lazy"
+        class="w-24 h-24 transition-transform duration-300 hover:scale-110"
+      />
+    ) : (
+      <div class="why-icon-wrap">
+        <Icon name={pilar.icono} class={`${claseIcono} text-white`} />
+      </div>
+    )}
     <div>
       <h3 class="font-bold text-base mb-2 text-primary">{pilar.titulo}</h3>
       <p class="text-sm text-gray-500 leading-relaxed">{pilar.descripcion}</p>

@@ -24,6 +24,11 @@ export interface Pilar {
   descripcion: string;
   /** Clases del icono si no es el tamaño por defecto (w-7 h-7). */
   claseIcono?: string;
+  /**
+   * Icono de colores a todo color (archivo de /public/iconos/, ej. "hoteles.svg").
+   * Si se indica, reemplaza al `icono` monocromo y se muestra sin círculo de fondo.
+   */
+  imagen?: string;
 }
 
 /** Tarjeta de destino frecuente (carrusel de inicio). */
