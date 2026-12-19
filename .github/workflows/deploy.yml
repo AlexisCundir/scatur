@@ -2,9 +2,7 @@ name: Deploy a GitHub Pages
 
 on:
   push:
-    # Mientras el sitio nuevo vive en migrate-to-astro se despliega desde ahí.
-    # Cuando lo fusiones a main, deja solo [main].
-    branches: [main, migrate-to-astro]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
