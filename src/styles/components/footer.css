@@ -1,0 +1,21 @@
+/* =====================================================================
+   footer.css — Pie de página
+   Enlaces y redes del footer.
+   ===================================================================== */
+
+/* ---------- FOOTER para todos ---------- */
+footer {
+    background: linear-gradient(160deg, var(--footer-from), var(--footer-to));
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.75);
+    transition: color .2s, transform .2s;
+    display: inline-block;
+}
+
+.footer-link:hover {
+    color: white;
+    transform: translateX(3px);
+}
+

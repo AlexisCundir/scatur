@@ -1,0 +1,73 @@
+/* =====================================================================
+   page-hero.css — Banners de páginas internas
+   Page hero corto y sección "wave" de Nosotros.
+   ===================================================================== */
+
+/* ---------- PAGE HERO — short banner style ---------- */
+.page-hero {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.page-hero-bg {
+    position: absolute;
+    inset: -10% -5%;
+    background:
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800&q=85') center/cover no-repeat;
+    will-change: transform;
+}
+
+.page-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(15, 37, 64, 0.75) 0%,
+            rgba(15, 37, 64, 0.55) 100%);
+}
+
+.page-hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+/* ---------- WAVE SECTION — dark blue bg with SVG waves ---------- */
+.wave-section {
+    position: relative;
+    background: linear-gradient(180deg, #0d2b4e 0%, #164678 40%, #1a5490 70%, #0d2b4e 100%);
+    overflow: hidden;
+}
+
+/* Wave texture overlay */
+.wave-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 60%, rgba(26, 84, 144, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(13, 43, 78, 0.6) 0%, transparent 55%);
+    pointer-events: none;
+}
+
+/* Content block inside wave section */
+.content-block {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    gap: 0;
+}
+
+/* Left vertical accent line */
+.content-block::before {
+    content: '';
+    width: 3px;
+    min-width: 3px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1));
+    border-radius: 2px;
+    margin-right: 40px;
+    flex-shrink: 0;
+}

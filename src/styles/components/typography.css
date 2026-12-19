@@ -1,0 +1,22 @@
+/* =====================================================================
+   typography.css — Tipografía
+   Etiquetas y titulares de sección; la familia viene de tokens.css.
+   ===================================================================== */
+
+/* ---------- SECTION LABELS & HEADINGS para todos ---------- */
+.section-label {
+    font-family: var(--font-secondary);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.heading-display {
+    font-family: var(--font-primary);
+    color: var(--primary);
+    line-height: 1.08;
+}

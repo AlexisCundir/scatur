@@ -1,0 +1,24 @@
+/* =====================================================================
+   newsletter.css — Sección newsletter
+   Fondo con imagen y tarjeta de suscripción.
+   ===================================================================== */
+
+/* ---------- NEWSLETTER para todos ---------- */
+.newsletter-section {
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1600&q=80') center/cover no-repeat fixed;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.newsletter-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right,
+            rgba(10, 25, 50, 0.82) 0%,
+            rgba(10, 25, 50, 0.35) 60%,
+            transparent 100%);
+}

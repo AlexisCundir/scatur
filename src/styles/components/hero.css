@@ -1,0 +1,101 @@
+/* =====================================================================
+   hero.css — Hero de inicio
+   Fondo, overlays, indicador de scroll y logo con máscara SVG.
+   ===================================================================== */
+
+/* ---------- Hero ---------- */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=1800&q=85') center/cover no-repeat;
+    transform: scale(1.08);
+    will-change: transform;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(15, 37, 64, 0.55) 0%,
+            rgba(15, 37, 64, 0.20) 45%,
+            rgba(15, 37, 64, 0.65) 100%);
+}
+
+.hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+/* Scroll indicator bounce */
+.scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: scrollBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(8px);
+    }
+}
+
+/* Hero slider dots */
+.hero-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: background .3s, width .3s;
+}
+
+.hero-dot.active {
+    background: white;
+    width: 22px;
+}
+
+/* ---------- Logo Svg Con Mask En Hero Section ---------- */
+.brand-logo-svg {
+    width: clamp(16rem, 42vw, 31rem);
+    aspect-ratio: 2 / 1;
+    /* Proporción de w-40 h-12 (160/48 = 3.33) */
+    margin: 0 auto;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+}

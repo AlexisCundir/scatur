@@ -1,0 +1,44 @@
+/* =====================================================================
+   tokens.css — ÚNICA fuente de verdad de colores y tipografías
+   - `@theme static` crea las utilidades de Tailwind (bg-primary,
+     text-gold, font-primary, font-secondary…) y deja siempre disponibles
+     las variables --color-* / --font-* para usarlas en CSS normal.
+   - `:root` define alias cortos (--primary, --gold…) que usan los .css
+     de components/ y la sintaxis Tailwind v4 `text-(--primary)`.
+
+   CAMBIAR TIPOGRAFÍAS (cuando diseño las entregue):
+     1) Editar --font-primary y --font-secondary aquí abajo.
+     2) Añadir el <link> de las fuentes en el <head> de layouts/Layout.astro.
+   ===================================================================== */
+@theme static {
+  /* Colores de marca */
+  --color-primary: #1a3a5c;
+  --color-primary-dark: #0f2540;
+  --color-accent: #e63946;
+  --color-gold: #c9a84c;
+  --color-line: #e2e8f0;
+  --color-card-bg: #f0f4f8;
+  --color-off-white: #f8fafc;
+  --color-muted: #6b7280;
+
+  /* Tipografías semánticas
+     primary   = títulos y encabezados
+     secondary = cuerpo, párrafos y UI */
+  --font-primary: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+  --font-secondary: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+}
+
+:root {
+  --primary: var(--color-primary);
+  --primary-dark: var(--color-primary-dark);
+  --accent: var(--color-accent);
+  --gold: var(--color-gold);
+  --border: var(--color-line);
+  --card-bg: var(--color-card-bg);
+  --off-white: var(--color-off-white);
+  --muted: var(--color-muted);
+
+  /* Degradado del footer */
+  --footer-from: #0f2540;
+  --footer-to: #1e4a7a;
+}

@@ -1,0 +1,57 @@
+/* =====================================================================
+   ui.css — Piezas de interfaz sueltas
+   Divisor, barra de estadísticas y migas de pan.
+   ===================================================================== */
+
+/* ---------- DIVIDER para todos ---------- */
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+/* ---------- Stats Bar ---------- */
+.stats-bar {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+/* ---------- BREADCRUMB (tambien en pagina nosotros) ---------- */
+.breadcrumb {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.breadcrumb a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Bloque "cómo funciona" (páginas de boletos / asistencia) ---------- */
+.paso-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.paso-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(26, 58, 92, 0.3);
+}
+
+/* ---------- Fondo degradado suave de sección (gris muy claro → blanco) ---------- */
+.section-fade {
+    background: linear-gradient(180deg, var(--off-white) 0%, white 100%);
+}

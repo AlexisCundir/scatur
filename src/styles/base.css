@@ -1,0 +1,43 @@
+/* =====================================================================
+   base.css — Reglas globales de elementos HTML (sin clases)
+   Va en @layer base para que cualquier utilidad de Tailwind lo pise.
+   ===================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    font-family: var(--font-secondary);
+  }
+
+  body {
+    font-family: var(--font-secondary);
+  }
+
+  /* Títulos con la tipografía primaria; el resto del texto usa la secundaria */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+  }
+
+  /* Controles de formulario: heredan la tipografía secundaria */
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  /* Tailwind 4 usa "currentColor" como borde por defecto; esto mantiene
+     el gris claro que tenían las páginas con Tailwind 3 (CDN). */
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  /* Barra de scroll */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+  /* Animaciones de entrada (src/scripts/animations.ts).
+     Ocultos solo si hay JavaScript (la clase `js` la pone el <head> del Layout). */
+  .js [data-reveal] {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+}

@@ -1,0 +1,44 @@
+/* =====================================================================
+   buttons.css — Botones
+   .btn-primary, .btn-ghost, .btn-outline-primary…
+   ===================================================================== */
+
+/* ---------- BUTTONS para todos ---------- */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background .25s, transform .2s, box-shadow .25s;
+    box-shadow: 0 4px 20px rgba(26, 58, 92, 0.35);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(26, 58, 92, 0.45);
+}
+
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    padding: 12px 28px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background .25s, border-color .25s, transform .2s;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+    transform: translateY(-2px);
+}

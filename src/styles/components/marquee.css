@@ -1,0 +1,62 @@
+/* =====================================================================
+   marquee.css — Marquee de aliados
+   Cinta infinita de logos.
+   ===================================================================== */
+
+/* ---------- MARQUEE (partners) ---------- */
+.marquee-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 80px;
+    z-index: 2;
+}
+
+.marquee-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, white, transparent);
+}
+
+.marquee-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, white, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    gap: 52px;
+    align-items: center;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-60.5%);
+    }
+}
+
+.partner-logo {
+    filter: grayscale(40%) opacity(0.72);
+    transition: filter .35s, transform .35s;
+}
+
+.partner-logo:hover {
+    filter: grayscale(0%) opacity(1);
+    transform: scale(1.07);
+}
