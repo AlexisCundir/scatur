@@ -2,18 +2,18 @@
 // =====================================================================
 // Layout.astro — Plantilla ÚNICA de todas las páginas de SCATUR
 // Estructura:  <head> → Header → <main><slot/></main> → Newsletter → Footer
-//              + Mascota + script base.
+//              + Mascota + scripts.
 // Props:  titulo, descripcion, newsletter (true por defecto).
-// Por qué: Header y Footer se escriben UNA sola vez aquí y todas las
-//          páginas los reutilizan (antes estaban copiados en cada HTML).
-// Script base (is:inline, igual que antes): AOS, sombra del navbar,
-//          menú móvil y animación del banner de las páginas internas.
+// JavaScript: un solo <script> que carga src/scripts/main.ts
+//             (animaciones GSAP, navbar, menú móvil, carruseles, mascota).
+// Fuentes: las familias se definen en src/styles/tokens.css. Si el equipo de
+//          diseño entrega fuentes nuevas, añade aquí su <link> (marcado abajo).
 // =====================================================================
-import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Newsletter from '../components/Newsletter.astro';
-import Mascota from '../components/Mascota.astro';
+import '@/styles/global.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Newsletter from '@/components/layout/Newsletter.astro';
+import Mascota from '@/components/Mascota.astro';
 
 interface Props {
   titulo: string;
@@ -36,19 +36,14 @@ const {
     <title>{titulo}</title>
     <link rel="icon" type="image/svg+xml" href="/logos/SCATUR.svg" />
 
-    <!-- Fuentes: Cormorant Garamond (títulos) + DM Sans (texto) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- FUENTES: hoy se usa Century Gothic (tipografía del sistema, sin descarga).
+         Cuando haya fuentes nuevas, pega aquí su <link> y cambia
+         --font-primary / --font-secondary en src/styles/tokens.css. -->
 
-    <!-- Animaciones: AOS (al hacer scroll) y GSAP (hero / parallax) -->
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
-    <script is:inline src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <!-- Marca que hay JavaScript: los elementos [data-reveal] se ocultan solo si hay JS -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
 
   <body class="bg-white antialiased overflow-x-hidden">
@@ -60,35 +55,9 @@ const {
     <Footer />
     <Mascota />
 
-    <!-- Script base común a todas las páginas -->
-    <script is:inline>
-      // 1) Animaciones al hacer scroll
-      AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
-      gsap.registerPlugin(ScrollTrigger);
-
-      // 2) Sombra del navbar al bajar
-      const navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
-
-      // 3) Menú móvil: abrir/cerrar
-      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
-      });
-
-      // 4) Banner de páginas internas (PageHero): entrada escalonada + parallax
-      const piezasHero = ['#h-eyebrow', '#h-title', '#h-sub', '#h-ctas'].filter((s) => document.querySelector(s));
-      if (piezasHero.length) {
-        const tl = gsap.timeline({ delay: 0.2 });
-        piezasHero.forEach((sel, i) =>
-          tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, i === 0 ? 0 : '-=0.45')
-        );
-        if (document.querySelector('.page-hero')) {
-          gsap.to('#hero-bg', {
-            yPercent: 30, ease: 'none',
-            scrollTrigger: { trigger: '.page-hero', start: 'top top', end: 'bottom top', scrub: true },
-          });
-        }
-      }
+    <!-- Script común a todas las páginas (Astro lo empaqueta con GSAP) -->
+    <script>
+      import '@/scripts/main';
     </script>
   </body>
 </html>

@@ -5,12 +5,11 @@
 //           a ningún lado) y mapa de Google Maps.
 // Migrado desde contacto.html. El script del formulario va al final.
 // =====================================================================
-import Layout from "../layouts/Layout.astro";
-import { site, enlaceWhatsApp, redesSociales } from "../data/site";
-import Breadcrumb from "../components/Breadcrumb.astro";
+import Layout from "@/layouts/Layout.astro";
+import { site, redesSociales } from "@/data/site";
+import Breadcrumb from "@/components/layout/Breadcrumb.astro";
 
-import Icon from "../components/Icon.astro";
-import type { IconName } from "../assets/icons/index";
+import Icon from "@/components/Icon.astro";
 ---
 
 <Layout
@@ -29,7 +28,7 @@ import type { IconName } from "../assets/icons/index";
   <section class="py-20 px-5 bg-white">
     <div class="max-w-6xl mx-auto">
       <!-- Section header -->
-      <div class="mb-16 text-center" data-aos="fade-up">
+      <div class="mb-16 text-center" data-reveal="up">
         <p class="section-label justify-center mb-4">Estamos aquí para ti</p>
         <h1 class="heading-display text-4xl md:text-5xl font-semibold">
           Hablemos de tu
@@ -43,8 +42,8 @@ import type { IconName } from "../assets/icons/index";
         <!-- ---- Left column: Contact info ---- -->
         <div
           class="flex-1 flex flex-col justify-center gap-6 pr-0 lg:pr-16 pb-12 lg:pb-0"
-          data-aos="fade-right"
-          data-aos-delay="80"
+          data-reveal="from-left"
+          data-reveal-delay="80"
         >
           <!-- Info cards -->
           <a
@@ -56,8 +55,8 @@ import type { IconName } from "../assets/icons/index";
             </div>
             <div>
               <p
-                class="font-semibold text-sm mb-0.5"
-                style="color:var(--primary);"
+                class="text-primary font-semibold text-sm mb-0.5"
+               
               >
                 Llámanos
               </p>
@@ -71,8 +70,8 @@ import type { IconName } from "../assets/icons/index";
             </div>
             <div>
               <p
-                class="font-semibold text-sm mb-0.5"
-                style="color:var(--primary);"
+                class="text-primary font-semibold text-sm mb-0.5"
+               
               >
                 Ubicación
               </p>
@@ -89,8 +88,8 @@ import type { IconName } from "../assets/icons/index";
 
             <div>
               <p
-                class="font-semibold text-sm mb-0.5"
-                style="color:var(--primary);"
+                class="text-primary font-semibold text-sm mb-0.5"
+               
               >
                 Déjanos un mensaje
               </p>
@@ -123,8 +122,8 @@ import type { IconName } from "../assets/icons/index";
         <!-- ---- Right column: Contact form ---- -->
         <div
           class="flex-1 flex flex-col justify-center pl-0 lg:pl-16"
-          data-aos="fade-left"
-          data-aos-delay="80"
+          data-reveal="from-right"
+          data-reveal-delay="80"
         >
           <div class="form-card">
             <!-- Form main state -->
@@ -200,7 +199,6 @@ import type { IconName } from "../assets/icons/index";
                   type="button"
                   class="btn-submit"
                   id="submit-btn"
-                  onclick="handleSubmit()"
                 >
                   Enviar
                 </button>
@@ -212,7 +210,7 @@ import type { IconName } from "../assets/icons/index";
               <div class="check-circle">
                 <Icon name="check" class="w-8 h-8 text-green-600" />
               </div>
-              <h3 class="font-bold text-lg" style="color:var(--primary);">
+              <h3 class="text-primary font-bold text-lg">
                 ¡Mensaje enviado!
               </h3>
               <p class="text-sm text-gray-500 leading-relaxed max-w-xs">
@@ -220,9 +218,9 @@ import type { IconName } from "../assets/icons/index";
                 posible.
               </p>
               <button
-                onclick="resetForm()"
-                class="text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-70"
-                style="color:var(--primary);"
+                data-contacto-reset
+                class="text-primary text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-70"
+               
               >
                 Enviar otro mensaje
               </button>
@@ -240,7 +238,7 @@ import type { IconName } from "../assets/icons/index";
     ============================================================ -->
   <section class="py-16 px-5 bg-white border-t border-gray-100">
     <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-10" data-aos="fade-up">
+      <div class="text-center mb-10" data-reveal="up">
         <h2 class="heading-display text-3xl md:text-4xl font-semibold">
           Encuéntranos en
           <br />
@@ -248,7 +246,7 @@ import type { IconName } from "../assets/icons/index";
         </h2>
       </div>
 
-      <div class="map-wrap" data-aos="fade-up" data-aos-delay="80">
+      <div class="map-wrap" data-reveal="up" data-reveal-delay="80">
         <!-- Google Maps embed — Zona Central, calle Tarija #238, La Paz -->
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d15302.202001615002!2d-68.137155!3d-16.498283!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDI5JzUzLjgiUyA2OMKwMDgnMTMuOCJX!5e0!3m2!1ses!2sus!4v1776788734380!5m2!1ses!2sus"
@@ -263,12 +261,12 @@ import type { IconName } from "../assets/icons/index";
       <!-- Address pill below map -->
       <div
         class="flex justify-center mt-6"
-        data-aos="fade-up"
-        data-aos-delay="120"
+        data-reveal="up"
+        data-reveal-delay="120"
       >
         <div
-          class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-medium"
-          style="border-color:var(--border);color:var(--primary);"
+          class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border text-sm font-medium text-primary"
+          style="border-color:var(--border);"
         >
           <Icon name="pin" class="w-4 h-4 shrink-0 text-(--accent)" />
           Zona Central, calle Tarija #238, entre Linares y Murillo — La Paz,
@@ -285,76 +283,8 @@ import type { IconName } from "../assets/icons/index";
 
   <!-- End: Newsletter CTA -->
 
-  <script is:inline>
-    // ---- Form submit simulation ----
-    function handleSubmit() {
-      const nombre = document.getElementById("nombre").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const mensaje = document.getElementById("mensaje").value.trim();
-
-      // Basic validation — highlight empty required fields
-      let valid = true;
-      [
-        { el: document.getElementById("nombre"), val: nombre },
-        { el: document.getElementById("email"), val: email },
-        { el: document.getElementById("mensaje"), val: mensaje },
-      ].forEach(({ el, val }) => {
-        if (!val) {
-          el.style.borderColor = "var(--accent)";
-          el.style.boxShadow = "0 0 0 3px rgba(230,57,70,0.1)";
-          valid = false;
-          // Remove error on input
-          el.addEventListener(
-            "input",
-            () => {
-              el.style.borderColor = "";
-              el.style.boxShadow = "";
-            },
-            { once: true },
-          );
-        }
-      });
-
-      if (!valid) return;
-
-      // Animate button loading state
-      const btn = document.getElementById("submit-btn");
-      btn.textContent = "Enviando...";
-      btn.style.opacity = "0.7";
-      btn.disabled = true;
-
-      // Simulate async send (replace with real fetch/FormSubmit/EmailJS)
-      setTimeout(() => {
-        document.getElementById("form-main").classList.add("hide");
-        document.getElementById("form-success").classList.add("show");
-      }, 1200);
-    }
-
-    function resetForm() {
-      document.getElementById("nombre").value = "";
-      document.getElementById("email").value = "";
-      document.getElementById("mensaje").value = "";
-      document.getElementById("ubicacion").value = "";
-      const btn = document.getElementById("submit-btn");
-      btn.textContent = "Enviar";
-      btn.style.opacity = "";
-      btn.disabled = false;
-      document.getElementById("form-main").classList.remove("hide");
-      document.getElementById("form-success").classList.remove("show");
-    }
-
-    // ---- Allow Enter key in text inputs to move to next field ----
-    document
-      .querySelectorAll(".form-input:not(textarea):not(select)")
-      .forEach((input, i, arr) => {
-        input.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            const next = arr[i + 1];
-            if (next) next.focus();
-            else handleSubmit();
-          }
-        });
-      });
+  <script>
+    import { initContactoForm } from "@/scripts/contacto";
+    initContactoForm();
   </script>
 </Layout>

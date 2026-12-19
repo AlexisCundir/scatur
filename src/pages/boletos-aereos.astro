@@ -6,11 +6,11 @@
 // Datos pedidos (observación del cliente): ciudad de origen y destino,
 //   cantidad de pasajeros, fecha de ida y de retorno, nombre y contacto.
 // =====================================================================
-import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
-import Breadcrumb from "../components/Breadcrumb.astro";
-import FormularioWhatsApp from "../components/FormularioWhatsApp.astro";
-import type { Campo } from "../components/FormularioWhatsApp.astro";
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/layout/PageHero.astro";
+import Breadcrumb from "@/components/layout/Breadcrumb.astro";
+import FormularioWhatsApp from "@/components/FormularioWhatsApp.astro";
+import type { Campo } from "@/components/FormularioWhatsApp.astro";
 
 // Campos del formulario (se pueden agregar/quitar editando esta lista)
 const campos: Campo[] = [
@@ -99,7 +99,7 @@ const campos: Campo[] = [
   <section class="py-16 px-5 bg-white">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
       <!-- Columna izquierda: cómo funciona -->
-      <div class="lg:col-span-2" data-aos="fade-right">
+      <div class="lg:col-span-2" data-reveal="from-left">
         <p class="section-label mb-4">Cómo funciona</p>
         <h2 class="heading-display text-3xl md:text-4xl font-semibold mb-8">
           Cotiza en <strong class="font-bold">3 pasos</strong>
@@ -129,7 +129,7 @@ const campos: Campo[] = [
       </div>
 
       <!-- Columna derecha: formulario -->
-      <div class="lg:col-span-3" data-aos="fade-left">
+      <div class="lg:col-span-3" data-reveal="from-right">
         <FormularioWhatsApp servicio="Boletos Aéreos" campos={campos} />
       </div>
     </div>

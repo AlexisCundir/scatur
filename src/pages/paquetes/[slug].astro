@@ -8,12 +8,12 @@
 // Si un paquete aún no tiene "incluye" o "itinerario", esas secciones no
 // se dibujan y se invita a consultar por WhatsApp.
 // =====================================================================
-import Layout from "../../layouts/Layout.astro";
-import Breadcrumb from "../../components/Breadcrumb.astro";
-import { paquetes, TIPOS, etiquetaDuracion } from "../../data/paquetes";
-import { enlaceWhatsApp } from "../../data/site";
+import Layout from "@/layouts/Layout.astro";
+import Breadcrumb from "@/components/layout/Breadcrumb.astro";
+import { paquetes, TIPOS, etiquetaDuracion } from "@/data/paquetes";
+import { enlaceWhatsApp } from "@/data/site";
 
-import Icon from "../../components/Icon.astro";
+import Icon from "@/components/Icon.astro";
 
 // 1) Rutas a generar: una por paquete
 export function getStaticPaths() {
@@ -42,7 +42,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
       <div class="flex-1 min-w-0">
         <!-- Galería: imagen principal + miniaturas -->
         <div
-          data-aos="fade-up"
+          data-reveal="up"
           id="galeria"
           data-imagenes={JSON.stringify(imagenes)}
         >
@@ -65,7 +65,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
 
         <!-- Etiquetas de lo que incluye -->
         {p.incluyeChips && (
-          <div class="flex flex-wrap gap-2.5 mt-7 mb-8" data-aos="fade-up">
+          <div class="flex flex-wrap gap-2.5 mt-7 mb-8" data-reveal="up">
             {p.incluyeChips.map((c) => (
               <span class="det-chip">
                 <span class="chip-check">
@@ -81,7 +81,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
         )}
 
         <!-- Datos generales (se arman con los datos del paquete) -->
-        <div class="my-8" data-aos="fade-up">
+        <div class="my-8" data-reveal="up">
           <p class="info-heading">Datos Generales</p>
           <ul class="info-list">
             <li>
@@ -103,7 +103,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
 
         <!-- Incluye -->
         {p.incluye && (
-          <div class="mb-8" data-aos="fade-up">
+          <div class="mb-8" data-reveal="up">
             <p class="info-heading">Incluye</p>
             <ul class="info-list">
               {p.incluye.map((it) => (
@@ -118,7 +118,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
 
         <!-- Itinerario en línea de tiempo -->
         {p.itinerario && (
-          <div class="mb-8" data-aos="fade-up">
+          <div class="mb-8" data-reveal="up">
             <p class="info-heading">Itinerario</p>
             <div class="timeline mt-4">
               {p.itinerario.map((texto, i) => (
@@ -139,7 +139,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
           <div
             class="mb-8 p-6 rounded-2xl border"
             style="border-color:var(--border);background:var(--off-white);"
-            data-aos="fade-up"
+            data-reveal="up"
           >
             <p class="text-sm text-gray-600 leading-relaxed mb-4">
               Te compartimos el itinerario completo, lo que incluye y las fechas
@@ -181,8 +181,8 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
       <!-- ===================== BARRA LATERAL ===================== -->
       <div
         class="w-full lg:w-80 shrink-0"
-        data-aos="fade-left"
-        data-aos-delay="120"
+        data-reveal="from-right"
+        data-reveal-delay="120"
       >
         <div class="sidebar-wrap">
           <div class="sidebar-card">
@@ -247,8 +247,8 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
           <div class="mt-4 text-center">
             <a
               href="/paquetes"
-              class="inline-flex items-center gap-2 text-sm font-medium hover:opacity-70 transition-opacity"
-              style="color:var(--primary);"
+              class="text-primary inline-flex items-center gap-2 text-sm font-medium hover:opacity-70 transition-opacity"
+             
             >
               ← Ver todos los paquetes
             </a>
@@ -263,7 +263,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
   ============================================================ -->
   <section class="py-16 px-5" style="background:var(--off-white);">
     <div class="max-w-6xl mx-auto">
-      <div class="mb-10" data-aos="fade-right">
+      <div class="mb-10" data-reveal="from-left">
         <p class="section-label mb-3">Explora más</p>
         <h2 class="heading-display text-3xl md:text-4xl font-semibold">
           Paquetes <strong class="font-bold">Relacionados</strong>
@@ -274,8 +274,8 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
           <a
             href={`/paquetes/${r.slug}`}
             class="related-card block"
-            data-aos="fade-up"
-            data-aos-delay={i * 100}
+            data-reveal="up"
+            data-reveal-delay={i * 100}
           >
             <div style="overflow:hidden;position:relative;">
               <img src={r.imagen} alt={r.titulo} loading="lazy" />
@@ -284,7 +284,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
               </span>
             </div>
             <div class="p-5">
-              <h3 class="font-bold text-sm mb-2" style="color:var(--primary);">
+              <h3 class="text-primary font-bold text-sm mb-2">
                 {r.titulo}
               </h3>
               <p class="text-xs text-gray-500 leading-relaxed">{r.resumen}</p>
@@ -310,62 +310,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
   </div>
 </Layout>
 
-<script is:inline>
-  // ---- Galería: miniaturas y visor a pantalla completa ----
-  const galeria = document.getElementById("galeria");
-  const imagenes = JSON.parse(galeria.dataset.imagenes); // viene del catálogo
-  const overlay = document.getElementById("gallery-overlay");
-  let actual = 0;
-
-  // Cambia la imagen principal y marca la miniatura activa
-  function mostrar(i) {
-    actual = (i + imagenes.length) % imagenes.length;
-    document.getElementById("main-img").src = imagenes[actual];
-    document.getElementById("overlay-img").src = imagenes[actual];
-    document
-      .querySelectorAll(".thumb")
-      .forEach((t, n) => t.classList.toggle("active", n === actual));
-  }
-
-  document
-    .querySelectorAll(".thumb")
-    .forEach((t) =>
-      t.addEventListener("click", () => mostrar(Number(t.dataset.indice))),
-    );
-
-  const abrir = () => {
-    mostrar(actual);
-    overlay.classList.add("open");
-    document.body.style.overflow = "hidden";
-  };
-  const cerrar = () => {
-    overlay.classList.remove("open");
-    document.body.style.overflow = "";
-  };
-
-  document.getElementById("gallery-main").addEventListener("click", abrir);
-  document.getElementById("ov-cerrar").addEventListener("click", cerrar);
-  document
-    .getElementById("ov-prev")
-    .addEventListener("click", () => mostrar(actual - 1));
-  document
-    .getElementById("ov-next")
-    .addEventListener("click", () => mostrar(actual + 1));
-  overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) cerrar();
-  }); // clic fuera de la foto
-
-  // Teclado: ← → y Esc
-  document.addEventListener("keydown", (e) => {
-    if (!overlay.classList.contains("open")) return;
-    if (e.key === "ArrowLeft") mostrar(actual - 1);
-    if (e.key === "ArrowRight") mostrar(actual + 1);
-    if (e.key === "Escape") cerrar();
-  });
-
-  // Con una sola foto no hay a dónde navegar
-  if (imagenes.length < 2)
-    document
-      .querySelectorAll("#ov-prev, #ov-next")
-      .forEach((b) => (b.style.display = "none"));
+<script>
+  import { initGaleria } from "@/scripts/galeria";
+  initGaleria();
 </script>

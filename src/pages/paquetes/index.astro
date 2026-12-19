@@ -7,10 +7,10 @@
 // Flujo de datos: paquetes.ts → (este archivo) → HTML con data-attributes
 //                 → el script del final oculta/muestra fichas al filtrar.
 // =====================================================================
-import Layout from "../../layouts/Layout.astro";
-import PageHero from "../../components/PageHero.astro";
-import Breadcrumb from "../../components/Breadcrumb.astro";
-import Icon from "../../components/Icon.astro";
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/layout/PageHero.astro";
+import Breadcrumb from "@/components/layout/Breadcrumb.astro";
+import Icon from "@/components/Icon.astro";
 
 import {
   paquetes,
@@ -19,8 +19,8 @@ import {
   etiquetaDuracion,
   grupoDuracion,
   idDestino,
-} from "../../data/paquetes";
-import { enlaceWhatsApp } from "../../data/site";
+} from "@/data/paquetes";
+import { enlaceWhatsApp } from "@/data/site";
 
 // 1) Opciones de filtro calculadas desde los datos (sin repetir)
 const duraciones = ["1dia", "1-3dias", "3mas"].filter((d) =>
@@ -136,8 +136,8 @@ const destinos = [...new Set(paquetes.flatMap((p) => p.destinos))];
             <Icon name="search" class="w-7 h-7 text-(--muted)" />
           </div>
           <h3
-            class="font-semibold text-base mb-1"
-            style="color:var(--primary);"
+            class="text-primary font-semibold text-base mb-1"
+           
           >
             Sin resultados
           </h3>
@@ -146,8 +146,8 @@ const destinos = [...new Set(paquetes.flatMap((p) => p.destinos))];
           </p>
           <button
             onclick="clearFilters()"
-            class="text-sm font-medium underline underline-offset-4"
-            style="color:var(--primary);"
+            class="text-primary text-sm font-medium underline underline-offset-4"
+           
           >
             Limpiar filtros
           </button>
@@ -160,8 +160,8 @@ const destinos = [...new Set(paquetes.flatMap((p) => p.destinos))];
             data-duracion={grupoDuracion(p)}
             data-tipo={p.tipo}
             data-destinos={p.destinos.map(idDestino).join(",")}
-            data-aos="fade-up"
-            data-aos-delay={(i % 3) * 80}
+            data-reveal="up"
+            data-reveal-delay={(i % 3) * 80}
           >
             <div class="pkg-card-img">
               <img src={p.imagen} alt={p.titulo} loading="lazy" />

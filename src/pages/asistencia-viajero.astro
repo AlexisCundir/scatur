@@ -6,11 +6,11 @@
 // Datos pedidos: ciudad de origen y destino, ida y retorno, edad de
 //   los pasajeros, nombre y número de contacto.
 // =====================================================================
-import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
-import Breadcrumb from "../components/Breadcrumb.astro";
-import FormularioWhatsApp from "../components/FormularioWhatsApp.astro";
-import type { Campo } from "../components/FormularioWhatsApp.astro";
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/layout/PageHero.astro";
+import Breadcrumb from "@/components/layout/Breadcrumb.astro";
+import FormularioWhatsApp from "@/components/FormularioWhatsApp.astro";
+import type { Campo } from "@/components/FormularioWhatsApp.astro";
 
 const campos: Campo[] = [
   {
@@ -87,7 +87,7 @@ const campos: Campo[] = [
   <section class="py-16 px-5 bg-white">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
       <!-- Columna izquierda: qué necesitamos -->
-      <div class="lg:col-span-2" data-aos="fade-right">
+      <div class="lg:col-span-2" data-reveal="from-left">
         <p class="section-label mb-4">Qué necesitamos</p>
         <h2 class="heading-display text-3xl md:text-4xl font-semibold mb-8">
           Datos para <strong class="font-bold">cotizar</strong>
@@ -117,7 +117,7 @@ const campos: Campo[] = [
       </div>
 
       <!-- Columna derecha: formulario -->
-      <div class="lg:col-span-3" data-aos="fade-left">
+      <div class="lg:col-span-3" data-reveal="from-right">
         <FormularioWhatsApp servicio="Asistencia al Viajero" campos={campos} />
       </div>
     </div>
