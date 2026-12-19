@@ -1,0 +1,34 @@
+---
+// =====================================================================
+// TestimonialCard.astro — Opinión de un viajero con estrellas e iniciales
+// Props: testimonio (ver src/data/testimonios.ts), delay (ms)
+// =====================================================================
+import type { Testimonio } from '@/data/types';
+
+interface Props {
+  testimonio: Testimonio;
+  delay?: number;
+}
+const { testimonio, delay = 0 } = Astro.props;
+
+const estrellas = '★'.repeat(testimonio.estrellas) + '☆'.repeat(5 - testimonio.estrellas);
+// "Jorge Escobar" → "JE"
+const iniciales = testimonio.nombre
+  .split(' ')
+  .map((palabra) => palabra[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<article class="testimonial-card" data-reveal="up" data-reveal-delay={delay}>
+  <div class="text-amber-400 text-xl mb-4" aria-label={`${testimonio.estrellas} de 5 estrellas`}>{estrellas}</div>
+  <p class="text-sm text-gray-600 leading-relaxed mb-6 italic">"{testimonio.texto}"</p>
+  <div class="flex flex-col items-center">
+    <div class="w-11 h-11 rounded-full bg-blue-50 flex items-center justify-center font-bold text-sm mb-2 text-primary">
+      {iniciales}
+    </div>
+    <span class="font-semibold text-sm text-primary">{testimonio.nombre}</span>
+    <span class="text-[11px] text-gray-400 uppercase tracking-wide mt-0.5">{testimonio.lugar}</span>
+  </div>
+</article>

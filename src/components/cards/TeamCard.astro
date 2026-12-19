@@ -1,0 +1,27 @@
+---
+// =====================================================================
+// TeamCard.astro — Tarjeta de un integrante del equipo
+// Props: miembro (ver src/data/equipo.ts), delay (ms)
+// =====================================================================
+import type { MiembroEquipo } from '@/data/types';
+
+interface Props {
+  miembro: MiembroEquipo;
+  delay?: number;
+}
+const { miembro, delay = 0 } = Astro.props;
+---
+
+<article class="team-card bg-white" data-reveal="up" data-reveal-delay={delay}>
+  <div class="team-card-img">
+    <img src={miembro.foto} alt={`${miembro.nombre}, ${miembro.cargo}`} />
+  </div>
+  <div class="p-6">
+    <div class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-3 bg-card-bg text-primary">
+      {miembro.cargo}
+    </div>
+    <h3 class="font-bold text-base mb-1 text-primary">{miembro.nombre}</h3>
+    <p class="text-xs text-gray-400 mb-3">{miembro.ubicacion}</p>
+    <p class="text-sm text-gray-500 leading-relaxed">{miembro.descripcion}</p>
+  </div>
+</article>

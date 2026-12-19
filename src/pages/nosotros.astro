@@ -1,410 +1,73 @@
 ---
 // =====================================================================
 // nosotros.astro — Página /nosotros ("Sobre Nosotros")
-// Qué hace: contenido propio de la página (banner, quiénes somos, misión,
-//           visión, pilares, equipo). Header, footer y newsletter los
-//           pone el Layout automáticamente.
-// Migrado desde nosotros.html (el contenido no cambió).
+// Solo COMPONE secciones. El contenido se edita en:
+//   textos (quiénes somos, misión…) → data/nosotros.ts
+//   pilares → data/pilares.ts   cifras → data/estadisticas.ts   equipo → data/equipo.ts
+// Header, footer y newsletter los pone el Layout.
 // =====================================================================
-import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
-import Breadcrumb from "../components/Breadcrumb.astro";
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/layout/PageHero.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import ContentBlock from '@/components/sections/ContentBlock.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import StatsBar from '@/components/ui/StatsBar.astro';
+import FeatureCard from '@/components/cards/FeatureCard.astro';
+import TeamCard from '@/components/cards/TeamCard.astro';
+import Icon from '@/components/Icon.astro';
 
-import { site } from "../data/site";
-
-import Icon from "../components/Icon.astro";
+import { enlaceWhatsApp } from '@/data/site';
+import { bloquesNosotros } from '@/data/nosotros';
+import { pilaresNosotros } from '@/data/pilares';
+import { estadisticasNosotros } from '@/data/estadisticas';
+import { equipo } from '@/data/equipo';
 ---
 
 <Layout
   titulo="Sobre Nosotros – Scatur"
   descripcion="Conoce a SCATUR: empresa de viajes y turismo fundada en 2004 en La Paz, Bolivia."
 >
-  <!-- ============================================================
-         Start: Page Hero
-    ============================================================ -->
   <PageHero
     eyebrow="Conoce nuestro equipo"
     titulo="Sobre Nosotros"
     subtitulo="Conecta con nuestros operadores"
     alto
   >
-    <a
-      href={`https://wa.me{site.whatsappNumero}`}
-      target="_blank"
-      rel="noopener"
-      class="btn-primary"
-    >
+    <a href={enlaceWhatsApp()} target="_blank" rel="noopener" class="btn-primary">
       <Icon name="whatsapp" class="w-4 h-4" />
       WhatsApp
     </a>
-    <a href="/contacto" class="btn-ghost">
-      Contáctanos
-    </a>
+    <a href="/contacto" class="btn-ghost">Contáctanos</a>
   </PageHero>
-  <!-- End: Page Hero -->
 
-  <!-- ============================================================
-         Start: Breadcrumb
-    ============================================================ -->
-  <Breadcrumb items={[{ texto: "Sobre Nosotros" }]} />
-  <!-- End: Breadcrumb -->
+  <Breadcrumb items={[{ texto: 'Sobre Nosotros' }]} />
 
-  <!-- ============================================================
-         Start: Wave Section — Quiénes somos + Misión + Visión + Qué ofrecemos
-    ============================================================ -->
+  <!-- Quiénes somos · Misión · Visión · Qué ofrecemos -->
   <section class="wave-section">
-    <!-- Content -->
     <div class="max-w-4xl mx-auto px-6 md:px-12 py-24 relative z-10 space-y-24">
-      <!-- Block: Quiénes somos -->
-      <div class="content-block" data-aos="fade-up">
-        <div>
-          <h2
-            class="text-white mb-5"
-            style="font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);font-weight:600;line-height:1.1;"
-          >
-            ¿Quiénes somos?
-          </h2>
-          <p class="text-white/75 text-sm leading-relaxed max-w-xl">
-            Fundada en el 2004 en la ciudad de La Paz, SCATUR es una empresa de
-            viajes y turismo comprometida con el servicio de alta calidad para
-            nuestros clientes. Con una amplia experiencia en el rubro, SCATUR se
-            distingue por su enfoque en la excelencia y en la atención
-            personalizada.
-          </p>
-        </div>
-      </div>
-
-      <!-- Block: Nuestra Misión -->
-      <div class="content-block" data-aos="fade-up" data-aos-delay="60">
-        <div>
-          <h2
-            class="text-white mb-5"
-            style="font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);font-weight:600;line-height:1.1;"
-          >
-            Nuestra Misión
-          </h2>
-          <p class="text-white/75 text-sm leading-relaxed max-w-xl">
-            En SCATUR, nuestro propósito es brindar servicios turísticos de
-            excelencia que no solo respondan a las necesidades de nuestros
-            clientes, sino que también contribuyan al desarrollo de Bolivia. Nos
-            esforzamos en mantener altos estándares de calidad, innovación y
-            eficiencia, y en garantizar la sostenibilidad en cada uno de
-            nuestros destinos nacionales e internacionales.
-          </p>
-        </div>
-      </div>
-
-      <!-- Block: Nuestra Visión -->
-      <div class="content-block" data-aos="fade-up" data-aos-delay="60">
-        <div>
-          <h2
-            class="text-white mb-5"
-            style="font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);font-weight:600;line-height:1.1;"
-          >
-            Nuestra Visión
-          </h2>
-          <p class="text-white/75 text-sm leading-relaxed max-w-xl">
-            Nuestro objetivo es consolidarnos como una empresa turística
-            competitiva y eficiente en el mercado nacional e internacional. En
-            el largo plazo, aspiramos a ser pioneros en el sector turístico,
-            colaborando a través de diversos proyectos en el desarrollo de las
-            comunidades locales, y contribuyendo al crecimiento del turismo
-            sostenible.
-          </p>
-        </div>
-      </div>
-
-      <!-- Block: Qué ofrecemos -->
-      <div class="content-block" data-aos="fade-up" data-aos-delay="60">
-        <div>
-          <h2
-            class="text-white mb-5"
-            style="font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);font-weight:600;line-height:1.1;"
-          >
-            ¿Qué ofrecemos?
-          </h2>
-          <p class="text-white/75 text-sm leading-relaxed max-w-xl">
-            Como operadores directos en el destino Bolivia y en otros destinos
-            globales, nos especializamos en brindar servicios de boletaje
-            nacional e internacional, asesoramiento en visas, cruceros, seguros
-            de asistencia al viajero, y paquetes turísticos que incluyen
-            destinos dentro de Bolivia. Nuestro compromiso se basa en ofrecer
-            experiencias únicas e inolvidables, ajustadas a cada cliente.
-          </p>
-        </div>
-      </div>
+      {bloquesNosotros.map((bloque, i) => <ContentBlock bloque={bloque} delay={i === 0 ? 0 : 60} />)}
     </div>
   </section>
-  <!-- End: Wave Section -->
 
-  <!-- ============================================================
-         Start: Values / Pillars Section
-    ============================================================ -->
+  <!-- Pilares -->
   <section class="py-24 px-5 bg-white">
     <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-14">
-        <p class="section-label justify-center mb-4" data-aos="fade-up">
-          Nuestros Pilares
-        </p>
-        <h2
-          class="heading-display text-4xl md:text-5xl font-semibold"
-          data-aos="fade-up"
-          data-aos-delay="80"
-        >
-          Lo que nos <strong class="font-bold">define</strong>
-        </h2>
-      </div>
-
+      <SectionHeader etiqueta="Nuestros Pilares" titulo="Lo que nos" destacado="define" salto={false} />
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="value-card" data-aos="fade-up" data-aos-delay="0">
-          <div class="value-icon">
-            <Icon name="check-circle" class="w-7 h-7 text-(--primary)" />
-          </div>
-          <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
-            Excelencia
-          </h3>
-          <p class="text-sm text-gray-500 leading-relaxed">
-            Nos comprometemos a superar las expectativas en cada detalle del
-            viaje.
-          </p>
-        </div>
-
-        <div class="value-card" data-aos="fade-up" data-aos-delay="80">
-          <div class="value-icon">
-            <Icon name="globe" class="w-7 h-7 text-(--primary)" />
-          </div>
-          <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
-            Alcance Global
-          </h3>
-          <p class="text-sm text-gray-500 leading-relaxed">
-            Conectamos a Bolivia con el mundo a través de destinos nacionales e
-            internacionales.
-          </p>
-        </div>
-
-        <div class="value-card" data-aos="fade-up" data-aos-delay="160">
-          <div class="value-icon">
-            <Icon name="users" class="w-7 h-7 text-(--primary)" />
-          </div>
-          <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
-            Servicio Personalizado
-          </h3>
-          <p class="text-sm text-gray-500 leading-relaxed">
-            Cada cliente es único. Diseñamos experiencias adaptadas a sus
-            necesidades.
-          </p>
-        </div>
-
-        <div class="value-card" data-aos="fade-up" data-aos-delay="0">
-          <div class="value-icon">
-            <Icon name="shield" class="w-7 h-7 text-(--primary)" />
-          </div>
-          <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
-            Confianza & Seguridad
-          </h3>
-          <p class="text-sm text-gray-500 leading-relaxed">
-            Más de 20 años de trayectoria respaldan cada servicio que brindamos.
-          </p>
-        </div>
-
-        <div class="value-card" data-aos="fade-up" data-aos-delay="80">
-          <div class="value-icon">
-            <Icon name="home" class="w-7 h-7 text-(--primary)" />
-          </div>
-          <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
-            Raíces Bolivianas
-          </h3>
-          <p class="text-sm text-gray-500 leading-relaxed">
-            Orgullosamente locales, con conocimiento profundo de cada rincón del
-            país.
-          </p>
-        </div>
-
-        <div class="value-card" data-aos="fade-up" data-aos-delay="160">
-          <div class="value-icon">
-            <Icon name="history-forward" class="w-7 h-7 text-(--primary)" />
-          </div>
-          <h3 class="font-bold text-base mb-2" style="color:var(--primary);">
-            Turismo Sostenible
-          </h3>
-          <p class="text-sm text-gray-500 leading-relaxed">
-            Contribuimos al desarrollo de comunidades locales y al cuidado del
-            medio ambiente.
-          </p>
-        </div>
+        {pilaresNosotros.map((pilar, i) => <FeatureCard pilar={pilar} variante="value" delay={(i % 3) * 80} />)}
       </div>
     </div>
   </section>
-  <!-- End: Values Section -->
 
-  <!-- ============================================================
-         Start: Stats Bar
-    ============================================================ -->
-  <div style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));padding:28px 20px;">
-    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
-      <div data-aos="fade-up" data-aos-delay="0">
-        <div
-          class="text-3xl font-bold mb-1"
-          style="font-family:var(--font-display);"
-        >
-          2004
-        </div>
-        <div class="text-xs text-white/55 uppercase tracking-widest">
-          Fundada en
-        </div>
-      </div>
-      <div data-aos="fade-up" data-aos-delay="100">
-        <div
-          class="text-3xl font-bold mb-1"
-          style="font-family:var(--font-display);"
-        >
-          +500
-        </div>
-        <div class="text-xs text-white/55 uppercase tracking-widest">
-          Viajeros felices
-        </div>
-      </div>
-      <div data-aos="fade-up" data-aos-delay="200">
-        <div
-          class="text-3xl font-bold mb-1"
-          style="font-family:var(--font-display);"
-        >
-          15+
-        </div>
-        <div class="text-xs text-white/55 uppercase tracking-widest">
-          Destinos
-        </div>
-      </div>
-      <div data-aos="fade-up" data-aos-delay="300">
-        <div
-          class="text-3xl font-bold mb-1"
-          style="font-family:var(--font-display);"
-        >
-          100%
-        </div>
-        <div class="text-xs text-white/55 uppercase tracking-widest">
-          Satisfacción
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- End: Stats Bar -->
+  <StatsBar stats={estadisticasNosotros} />
 
-  <!-- ============================================================
-         Start: Team Section
-    ============================================================ -->
-  <section class="py-24 px-5" style="background:var(--off-white);">
+  <!-- Equipo -->
+  <section class="py-24 px-5 bg-off-white">
     <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-14">
-        <p class="section-label justify-center mb-4" data-aos="fade-up">
-          Nuestro Equipo
-        </p>
-        <h2
-          class="heading-display text-4xl md:text-5xl font-semibold"
-          data-aos="fade-up"
-          data-aos-delay="80"
-        >
-          Las personas detrás
-          <br />
-          <strong class="font-bold">de cada aventura</strong>
-        </h2>
-      </div>
-
+      <SectionHeader etiqueta="Nuestro Equipo" titulo="Las personas detrás" destacado="de cada aventura" />
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        <article
-          class="team-card bg-white"
-          data-aos="fade-up"
-          data-aos-delay="0"
-        >
-          <div class="team-card-img">
-            <img
-              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80"
-              alt="Director"
-            />
-          </div>
-          <div class="p-6">
-            <div
-              class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-3"
-              style="background:var(--card-bg);color:var(--primary);"
-            >
-              Director
-            </div>
-            <h3 class="font-bold text-base mb-1" style="color:var(--primary);">
-              Carlos Mamani
-            </h3>
-            <p class="text-xs text-gray-400 mb-3">La Paz, Bolivia</p>
-            <p class="text-sm text-gray-500 leading-relaxed">
-              Fundador y visionario de SCATUR. Con más de 20 años en turismo
-              boliviano.
-            </p>
-          </div>
-        </article>
-
-        <article
-          class="team-card bg-white"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          <div class="team-card-img">
-            <img
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80"
-              alt="Operaciones"
-            />
-          </div>
-          <div class="p-6">
-            <div
-              class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-3"
-              style="background:var(--card-bg);color:var(--primary);"
-            >
-              Operaciones
-            </div>
-            <h3 class="font-bold text-base mb-1" style="color:var(--primary);">
-              María Quispe
-            </h3>
-            <p class="text-xs text-gray-400 mb-3">La Paz, Bolivia</p>
-            <p class="text-sm text-gray-500 leading-relaxed">
-              Especialista en logística y coordinación de paquetes turísticos
-              nacionales.
-            </p>
-          </div>
-        </article>
-
-        <article
-          class="team-card bg-white"
-          data-aos="fade-up"
-          data-aos-delay="200"
-        >
-          <div class="team-card-img">
-            <img
-              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80"
-              alt="Guía"
-            />
-          </div>
-          <div class="p-6">
-            <div
-              class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-3"
-              style="background:var(--card-bg);color:var(--primary);"
-            >
-              Guía Senior
-            </div>
-            <h3 class="font-bold text-base mb-1" style="color:var(--primary);">
-              Jorge Flores
-            </h3>
-            <p class="text-xs text-gray-400 mb-3">La Paz, Bolivia</p>
-            <p class="text-sm text-gray-500 leading-relaxed">
-              Guía certificado con especialización en Uyuni, Tiwanaku y el Lago
-              Titicaca.
-            </p>
-          </div>
-        </article>
+        {equipo.map((miembro, i) => <TeamCard miembro={miembro} delay={i * 100} />)}
       </div>
     </div>
   </section>
-  <!-- End: Team Section -->
-
-  <!-- ============================================================
-         Start: Newsletter CTA (idéntico al index v2)
-    ============================================================ -->
-
-  <!-- End: Newsletter CTA -->
 </Layout>

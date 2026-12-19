@@ -1,0 +1,24 @@
+---
+// =====================================================================
+// DestinationCard.astro — Tarjeta de destino con foto e insignia
+// Props: destino (ver src/data/destinos.ts), delay (ms)
+// =====================================================================
+import type { DestinoFrecuente } from '@/data/types';
+
+interface Props {
+  destino: DestinoFrecuente;
+  delay?: number;
+}
+const { destino, delay = 0 } = Astro.props;
+---
+
+<article class="dest-card min-w-70 flex-1" data-reveal="up" data-reveal-delay={delay}>
+  <div class="dest-card-img relative">
+    <img src={destino.imagen} alt={destino.alt} />
+    {destino.insignia && <span class="badge-destacado">{destino.insignia}</span>}
+  </div>
+  <div class="p-5">
+    <h3 class="text-base font-extrabold mb-2 text-primary">{destino.titulo}</h3>
+    <p class="text-sm text-gray-500 leading-relaxed">{destino.descripcion}</p>
+  </div>
+</article>

@@ -1,0 +1,51 @@
+---
+// =====================================================================
+// Carousel.astro — Carrusel genérico: pista + botones anterior/siguiente
+// Las tarjetas se pasan por el <slot />. La lógica está en src/scripts/carousel.ts
+// y se activa sola por los atributos data-carousel*.
+// Props:
+//   autoplay        ms entre avances automáticos (0 = desactivado). Por defecto 6000.
+//   botonesAfuera   true = botones 20 px más separados de las tarjetas.
+// Uso:
+//   <Carousel>{items.map((i) => <MiTarjeta ... />)}</Carousel>
+// =====================================================================
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  autoplay?: number;
+  botonesAfuera?: boolean;
+}
+const { autoplay = 6000, botonesAfuera = false } = Astro.props;
+---
+
+<div class="relative" data-carousel data-autoplay={autoplay}>
+  <button
+    type="button"
+    data-carousel-prev
+    aria-label="Anterior"
+    class:list={[
+      'carousel-btn absolute top-1/2 -translate-y-1/2 -translate-x-6 z-10 hidden md:flex',
+      botonesAfuera ? '-left-5' : 'left-0',
+    ]}
+  >
+    <Icon name="chevron-right" class="w-4 h-4 rotate-180 text-white" />
+  </button>
+
+  <div class="overflow-hidden">
+    <div class="carousel-track" data-carousel-track>
+      <slot />
+    </div>
+  </div>
+
+  <button
+    type="button"
+    data-carousel-next
+    aria-label="Siguiente"
+    class:list={[
+      'carousel-btn cbtn absolute top-1/2 -translate-y-1/2 translate-x-6 z-10 hidden md:flex',
+      botonesAfuera ? '-right-5' : 'right-0',
+    ]}
+  >
+    <Icon name="chevron-right" class="w-4 h-4 text-white" />
+  </button>
+</div>

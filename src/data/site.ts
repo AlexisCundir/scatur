@@ -4,7 +4,7 @@
 //           de servicios. Header, Footer, formularios y mascota los leen
 //           de aquí, así que para cambiar un dato basta editarlo AQUÍ.
 // =====================================================================
-import type { IconName } from '../assets/icons/index';
+import type { IconName } from "@/assets/icons/index";
 
 export const site = {
   nombre: 'SCATUR',
@@ -36,14 +36,47 @@ export function enlaceWhatsApp(mensaje = ''): string {
   return mensaje ? `${base}?text=${encodeURIComponent(mensaje)}` : base;
 }
 
-// Servicios del menú "Servicios" (Header) y de la lista del Footer.
+// Servicios: menú "Servicios" (Header), lista del Footer y tarjetas del carrusel de inicio.
 // Cruceros y Visa aún no tienen página propia: por ahora van a /contacto.
-export const servicios: { nombre: string; href: string; icono: IconName }[] = [
-  { nombre: 'Paquetes Turísticos', href: '/paquetes', icono: 'package' },
-  { nombre: 'Boletos Aéreos', href: '/boletos-aereos', icono: 'plane' },
-  { nombre: 'Cruceros', href: '/contacto', icono: 'ship' },
-  { nombre: 'Asistencia al Viajero', href: '/asistencia-viajero', icono: 'shield' },
-  { nombre: 'Asesoramiento en Visa', href: '/contacto', icono: 'credit-card' },
+export interface Servicio {
+  nombre: string;
+  href: string;
+  icono: IconName;
+  /** Texto corto de la tarjeta de inicio. */
+  descripcion: string;
+}
+
+export const servicios: Servicio[] = [
+  {
+    nombre: 'Paquetes Turísticos',
+    href: '/paquetes',
+    icono: 'package',
+    descripcion: 'Experiencias personalizadas desde un día hasta circuitos internacionales.',
+  },
+  {
+    nombre: 'Boletos Aéreos',
+    href: '/boletos-aereos',
+    icono: 'plane',
+    descripcion: 'Vuelos nacionales e internacionales a las mejores tarifas del mercado.',
+  },
+  {
+    nombre: 'Cruceros',
+    href: '/contacto',
+    icono: 'ship',
+    descripcion: 'Reserva todo tipo de cruceros en el destino que prefieras.',
+  },
+  {
+    nombre: 'Asistencia al Viajero',
+    href: '/asistencia-viajero',
+    icono: 'shield',
+    descripcion: 'Cobertura y soporte integral para viajar con total tranquilidad.',
+  },
+  {
+    nombre: 'Asesoramiento en Visa',
+    href: '/contacto',
+    icono: 'credit-card',
+    descripcion: 'Te guiamos en el proceso de visas para que no tengas contratiempos.',
+  },
 ];
 
 // Idiomas del selector. Solo "es" está activo; el resto se habilita al traducir.

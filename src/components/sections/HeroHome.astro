@@ -1,0 +1,66 @@
+---
+// =====================================================================
+// HeroHome.astro — Banner principal de la página de inicio
+// Animación: src/scripts/animations.ts (data-hero-item = entrada escalonada,
+//            data-parallax = el fondo se mueve más lento al bajar).
+// =====================================================================
+import Icon from '@/components/Icon.astro';
+import { enlaceWhatsApp } from '@/data/site';
+---
+
+<section class="hero-section">
+  <div class="hero-bg" data-parallax="70"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content text-center px-4 max-w-3xl mx-auto">
+    <p
+      data-hero-item
+      data-hero-y="16"
+      class="text-xs font-medium tracking-[0.3em] text-white/70 uppercase mb-6 opacity-0"
+    >
+      ✦&ensp;Tu próxima aventura comienza aquí&ensp;✦
+    </p>
+
+    <h1 data-hero-item data-hero-y="44" class="mb-8 opacity-0">
+      <span class="sr-only">Scatur – Tour Operator</span>
+      <div
+        class="bg-white brand-logo-svg"
+        style="mask-image: url('/logos/SCATUR.svg'); -webkit-mask-image: url('/logos/SCATUR.svg');"
+      >
+      </div>
+    </h1>
+
+    <div
+      data-hero-item
+      data-hero-y="18"
+      class="flex items-center justify-center gap-2 text-white/65 text-xs tracking-widest uppercase mb-10 opacity-0"
+    >
+      <Icon name="pin" class="w-3.5 h-3.5 text-white opacity-65" />
+      Tiwanaku, Bolivia &ensp;·&ensp; Kalasasaya
+    </div>
+
+    <div data-hero-item data-hero-y="18" class="flex items-center justify-center gap-4 flex-wrap opacity-0">
+      <a href={enlaceWhatsApp()} target="_blank" rel="noopener" class="btn-primary">
+        <Icon name="whatsapp" class="w-4 h-4 text-white" />
+        WhatsApp
+      </a>
+      <a href="/contacto" class="btn-ghost">Contáctanos</a>
+    </div>
+  </div>
+
+  <!-- Puntos decorativos -->
+  <div class="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-2.5 z-10" aria-hidden="true">
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot active"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+  </div>
+
+  <!-- Indicación de scroll -->
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <Icon name="chevron-right" class="w-4 h-4 rotate-90 text-white opacity-50" />
+  </div>
+</section>

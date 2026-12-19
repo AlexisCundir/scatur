@@ -1,0 +1,33 @@
+---
+// =====================================================================
+// SectionHeader.astro — Encabezado centrado de sección
+//   [ ETIQUETA PEQUEÑA ]
+//   Título normal  +  <strong>parte destacada</strong>
+// Props:
+//   etiqueta   texto pequeño dorado de arriba
+//   titulo     primera parte del título (peso normal)
+//   destacado  segunda parte, en negrita
+//   salto      true (por defecto) = el destacado va en otra línea
+//   class      clases extra, normalmente el margen inferior (por defecto mb-14)
+// Animación: aparece con data-reveal (ver src/scripts/animations.ts).
+// =====================================================================
+interface Props {
+  etiqueta: string;
+  titulo: string;
+  destacado: string;
+  salto?: boolean;
+  class?: string;
+}
+const { etiqueta, titulo, destacado, salto = true, class: clase = 'mb-14' } = Astro.props;
+---
+
+<div class:list={['text-center', clase]}>
+  <p class="section-label justify-center mb-4" data-reveal="up">{etiqueta}</p>
+  <h2
+    class="heading-display text-4xl md:text-5xl font-semibold"
+    data-reveal="up"
+    data-reveal-delay="80"
+  >
+    {titulo}{salto ? <br /> : ' '}<strong class="font-bold">{destacado}</strong>
+  </h2>
+</div>

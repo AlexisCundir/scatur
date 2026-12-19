@@ -1,0 +1,43 @@
+---
+// =====================================================================
+// FeatureCard.astro — Tarjeta con icono, título y texto (un "pilar")
+// Variantes:
+//   why   → icono blanco sobre círculo azul, centrado (¿Por qué elegirnos?)
+//   value → icono azul sobre fondo claro, en tarjeta (Pilares de Nosotros)
+// Props: pilar (ver src/data/pilares.ts), variante, delay (ms)
+// =====================================================================
+import Icon from '@/components/Icon.astro';
+import type { Pilar } from '@/data/types';
+
+interface Props {
+  pilar: Pilar;
+  variante?: 'why' | 'value';
+  delay?: number;
+}
+const { pilar, variante = 'why', delay = 0 } = Astro.props;
+const claseIcono = pilar.claseIcono ?? 'w-7 h-7';
+---
+
+{variante === 'why' ? (
+  <div
+    class="why-item flex flex-col items-center text-center gap-5"
+    data-reveal="up"
+    data-reveal-delay={delay}
+  >
+    <div class="why-icon-wrap">
+      <Icon name={pilar.icono} class={`${claseIcono} text-white`} />
+    </div>
+    <div>
+      <h3 class="font-bold text-base mb-2 text-primary">{pilar.titulo}</h3>
+      <p class="text-sm text-gray-500 leading-relaxed">{pilar.descripcion}</p>
+    </div>
+  </div>
+) : (
+  <div class="value-card" data-reveal="up" data-reveal-delay={delay}>
+    <div class="value-icon">
+      <Icon name={pilar.icono} class={`${claseIcono} text-primary`} />
+    </div>
+    <h3 class="font-bold text-base mb-2 text-primary">{pilar.titulo}</h3>
+    <p class="text-sm text-gray-500 leading-relaxed">{pilar.descripcion}</p>
+  </div>
+)}

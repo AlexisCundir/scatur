@@ -1,0 +1,23 @@
+---
+// =====================================================================
+// StatsBar.astro — Barra azul con cifras (+500 viajeros, 15+ destinos…)
+// Props: stats = arreglo de { valor, etiqueta } (ver src/data/estadisticas.ts)
+// =====================================================================
+import type { Estadistica } from '@/data/types';
+
+interface Props {
+  stats: Estadistica[];
+}
+const { stats } = Astro.props;
+---
+
+<div class="stats-bar py-8 px-4">
+  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
+    {stats.map((s, i) => (
+      <div data-reveal="up" data-reveal-delay={i * 100}>
+        <div class="font-primary text-3xl font-bold">{s.valor}</div>
+        <div class="text-xs text-white/55 uppercase tracking-widest mt-1">{s.etiqueta}</div>
+      </div>
+    ))}
+  </div>
+</div>

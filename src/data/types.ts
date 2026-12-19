@@ -1,0 +1,61 @@
+// =====================================================================
+// types.ts — Interfaces compartidas por los archivos de datos y por los
+//            componentes que los muestran. Un solo lugar para los "moldes".
+// =====================================================================
+import type { IconName } from '@/assets/icons/index';
+
+/** Cifra destacada de la barra de estadísticas (ej. "+500" / "Viajeros felices"). */
+export interface Estadistica {
+  valor: string;
+  etiqueta: string;
+}
+
+/** Empresa aliada que aparece en el marquee de logos. */
+export interface Aliado {
+  nombre: string;
+  /** Ruta del logo dentro de /public (ej. "/logos/AGB.svg"). */
+  logo: string;
+}
+
+/** Tarjeta con icono, título y texto (sirve para "Por qué elegirnos" y "Pilares"). */
+export interface Pilar {
+  icono: IconName;
+  titulo: string;
+  descripcion: string;
+  /** Clases del icono si no es el tamaño por defecto (w-7 h-7). */
+  claseIcono?: string;
+}
+
+/** Tarjeta de destino frecuente (carrusel de inicio). */
+export interface DestinoFrecuente {
+  titulo: string;
+  descripcion: string;
+  imagen: string;
+  alt: string;
+  /** Texto de la insignia sobre la foto. Omitir para no mostrarla. */
+  insignia?: string;
+}
+
+/** Opinión de un viajero. */
+export interface Testimonio {
+  nombre: string;
+  lugar: string;
+  texto: string;
+  /** Estrellas llenas, de 1 a 5. */
+  estrellas: 1 | 2 | 3 | 4 | 5;
+}
+
+/** Integrante del equipo (página Nosotros). */
+export interface MiembroEquipo {
+  nombre: string;
+  cargo: string;
+  ubicacion: string;
+  descripcion: string;
+  foto: string;
+}
+
+/** Bloque de texto de la sección oscura de Nosotros (¿Quiénes somos?, Misión…). */
+export interface BloqueTexto {
+  titulo: string;
+  texto: string;
+}

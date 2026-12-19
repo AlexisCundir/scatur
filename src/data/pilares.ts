@@ -1,0 +1,65 @@
+// =====================================================================
+// pilares.ts — Tarjetas con icono + título + texto
+//   porQueElegirnos  → sección "¿Por qué reservar con nosotros?" (inicio)
+//   pilaresNosotros  → sección "Lo que nos define" (nosotros)
+// Los iconos son nombres de src/assets/icons/index.ts.
+// =====================================================================
+import type { Pilar } from '@/data/types';
+
+export const porQueElegirnos: Pilar[] = [
+  { icono: 'check-circle', titulo: 'Calidad', descripcion: 'Garantizamos excelencia en cada detalle de tu viaje.' },
+  {
+    icono: 'user',
+    titulo: 'Servicios Personalizados',
+    descripcion: 'Nos adaptamos a tus necesidades para una experiencia única.',
+  },
+  {
+    icono: 'calendar',
+    titulo: 'Flexibilidad',
+    descripcion: 'Cambia, ajusta o reprograma tus planes sin complicaciones.',
+  },
+  {
+    icono: 'layers',
+    titulo: 'Guías Certificados',
+    descripcion: 'Expertos locales que garantizan experiencias auténticas y seguras.',
+  },
+  {
+    icono: 'discount',
+    titulo: 'Descuentos Exclusivos',
+    descripcion: 'Accede a tarifas especiales y ahorra en tus aventuras.',
+    claseIcono: 'w-10 h-10',
+  },
+];
+
+export const pilaresNosotros: Pilar[] = [
+  {
+    icono: 'check-circle',
+    titulo: 'Excelencia',
+    descripcion: 'Nos comprometemos a superar las expectativas en cada detalle del viaje.',
+  },
+  {
+    icono: 'globe',
+    titulo: 'Alcance Global',
+    descripcion: 'Conectamos a Bolivia con el mundo a través de destinos nacionales e internacionales.',
+  },
+  {
+    icono: 'users',
+    titulo: 'Servicio Personalizado',
+    descripcion: 'Cada cliente es único. Diseñamos experiencias adaptadas a sus necesidades.',
+  },
+  {
+    icono: 'shield',
+    titulo: 'Confianza & Seguridad',
+    descripcion: 'Más de 20 años de trayectoria respaldan cada servicio que brindamos.',
+  },
+  {
+    icono: 'home',
+    titulo: 'Raíces Bolivianas',
+    descripcion: 'Orgullosamente locales, con conocimiento profundo de cada rincón del país.',
+  },
+  {
+    icono: 'history-forward',
+    titulo: 'Turismo Sostenible',
+    descripcion: 'Contribuimos al desarrollo de comunidades locales y al cuidado del medio ambiente.',
+  },
+];
