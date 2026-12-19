@@ -9,6 +9,7 @@
 // =====================================================================
 import Icon from '@/components/Icon.astro';
 import type { Pilar } from '@/data/types';
+import { url } from '@/utils/url';
 
 interface Props {
   pilar: Pilar;
@@ -28,7 +29,7 @@ const claseIcono = pilar.claseIcono ?? 'w-7 h-7';
     {pilar.imagen ? (
       /* Icono de colores: se muestra solo, sin el círculo azul (taparía el azul del dibujo) */
       <img
-        src={`/iconos/${pilar.imagen}`}
+        src={url(`/iconos/${pilar.imagen}`)}
         alt=""
         width="96"
         height="96"

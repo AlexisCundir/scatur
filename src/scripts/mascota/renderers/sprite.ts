@@ -8,6 +8,7 @@
  */
 import { gsap } from '@/scripts/gsap';
 import { mascotaConfig } from '@/data/mascota';
+import { url } from '@/utils/url';
 import type { Direccion, MascotaEstado, MascotaRenderer } from '../types';
 
 export class RendererSprite implements MascotaRenderer {
@@ -17,12 +18,12 @@ export class RendererSprite implements MascotaRenderer {
     this.img = contenedor.querySelector('img');
     // Precarga todas las poses para que el cambio de estado no parpadee
     Object.values(mascotaConfig.spritesPorEstado).forEach((src) => {
-      if (src) new Image().src = src;
+      if (src) new Image().src = url(src);
     });
   }
 
   setEstado(estado: MascotaEstado): void {
-    const src = mascotaConfig.spritesPorEstado[estado] ?? mascotaConfig.imagen;
+    const src = url(mascotaConfig.spritesPorEstado[estado] ?? mascotaConfig.imagen);
     if (this.img && !this.img.src.endsWith(src)) this.img.src = src;
   }
 

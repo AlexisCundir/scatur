@@ -9,9 +9,10 @@
 // =====================================================================
 import { servicios, idiomas } from "@/data/site";
 import Icon from "@/components/Icon.astro";
+import { url, sinBase } from "@/utils/url";
 
 // 1) Ruta actual sin "/" final, para comparar (ej: "/paquetes/sb008" → "/paquetes/sb008")
-const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const ruta = sinBase(Astro.url.pathname).replace(/\/$/, "") || "/";
 
 // 2) ¿Estoy dentro de una de las páginas de servicios?
 const enServicios = servicios.some(
@@ -32,9 +33,9 @@ const claseLink = (href: string) =>
     class="navbar-pill max-w-6xl mx-auto px-6 py-2.5 flex items-center justify-between"
   >
     <!-- Logo -->
-    <a href="/" class="flex items-center gap-2 shrink-0">
+    <a href={url("/")} class="flex items-center gap-2 shrink-0">
       <img
-        src="/logos/SCATUR.svg"
+        src={url("/logos/SCATUR.svg")}
         alt="logo de scatur"
         height="87"
         width="100"
@@ -57,7 +58,7 @@ const claseLink = (href: string) =>
         <div class="dropdown-menu">
           {servicios.map((s) => (
             <a
-              href={s.href}
+              href={url(s.href)}
               class="text-primary flex items-center gap-3 px-5 py-3.5 text-sm hover:bg-blue-50 transition-colors group"
              
             >
@@ -72,12 +73,12 @@ const claseLink = (href: string) =>
       </li>
 
       <li>
-        <a href="/contacto" class={claseLink("/contacto")}>
+        <a href={url("/contacto")} class={claseLink("/contacto")}>
           Contáctanos
         </a>
       </li>
       <li>
-        <a href="/nosotros" class={claseLink("/nosotros")}>
+        <a href={url("/nosotros")} class={claseLink("/nosotros")}>
           Sobre Nosotros
         </a>
       </li>
@@ -93,7 +94,7 @@ const claseLink = (href: string) =>
           {idiomas.map((i) =>
             i.activo ? (
               <a
-                href="/"
+                href={url("/")}
                 class="text-primary block px-5 py-3.5 text-sm font-semibold hover:bg-gray-50 transition-colors"
                
               >
@@ -128,15 +129,15 @@ const claseLink = (href: string) =>
    
   >
     {servicios.map((s) => (
-      <a href={s.href} class="hover:opacity-70 transition-opacity">
+      <a href={url(s.href)} class="hover:opacity-70 transition-opacity">
         {s.nombre}
       </a>
     ))}
     <hr class="w-full border-gray-200" />
-    <a href="/contacto" class="hover:opacity-70 transition-opacity">
+    <a href={url("/contacto")} class="hover:opacity-70 transition-opacity">
       Contáctanos
     </a>
-    <a href="/nosotros" class="hover:opacity-70 transition-opacity">
+    <a href={url("/nosotros")} class="hover:opacity-70 transition-opacity">
       Sobre Nosotros
     </a>
   </div>

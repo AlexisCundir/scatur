@@ -5,6 +5,7 @@
 // =====================================================================
 import Icon from '@/components/Icon.astro';
 import type { Servicio } from '@/data/site';
+import { url } from '@/utils/url';
 
 interface Props {
   servicio: Servicio;
@@ -20,12 +21,12 @@ const { servicio, delay = 0 } = Astro.props;
 >
   <div class="icon-circle mb-6">
     {servicio.imagen ? (
-      <img src={`/iconos/${servicio.imagen}`} alt="" width="88" height="88" loading="lazy" class="w-[88px] h-[88px]" />
+      <img src={url(`/iconos/${servicio.imagen}`)} alt="" width="88" height="88" loading="lazy" class="w-[88px] h-[88px]" />
     ) : (
       <Icon name={servicio.icono} class="w-11 h-11 text-primary stroke-[1.5]" />
     )}
   </div>
   <h3 class="text-lg font-bold mb-3 text-primary">{servicio.nombre}</h3>
   <p class="text-sm text-gray-500 leading-relaxed mb-6">{servicio.descripcion}</p>
-  <a href={servicio.href} class="btn-outline-primary">Ver Más →</a>
+  <a href={url(servicio.href)} class="btn-outline-primary">Ver Más →</a>
 </article>

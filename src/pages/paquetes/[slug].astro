@@ -14,6 +14,7 @@ import { paquetes, TIPOS, etiquetaDuracion } from "@/data/paquetes";
 import { enlaceWhatsApp } from "@/data/site";
 
 import Icon from "@/components/Icon.astro";
+import { url } from "@/utils/url";
 
 // 1) Rutas a generar: una por paquete
 export function getStaticPaths() {
@@ -172,7 +173,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
           >
             <Icon name="whatsapp" class="w-4 h-4" /> WhatsApp
           </a>
-          <a href="/contacto" class="btn-consult-sidebar block text-center">
+          <a href={url("/contacto")} class="btn-consult-sidebar block text-center">
             Consultar por formulario
           </a>
         </div>
@@ -220,7 +221,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
               >
                 <Icon name="whatsapp" class="w-4 h-4" /> WhatsApp
               </a>
-              <a href="/contacto" class="btn-consult-sidebar block text-center">
+              <a href={url("/contacto")} class="btn-consult-sidebar block text-center">
                 Consultar por formulario
               </a>
             </div>
@@ -246,7 +247,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
 
           <div class="mt-4 text-center">
             <a
-              href="/paquetes"
+              href={url("/paquetes")}
               class="text-primary inline-flex items-center gap-2 text-sm font-medium hover:opacity-70 transition-opacity"
              
             >
@@ -272,7 +273,7 @@ const relacionados = paquetes.filter((x) => x.slug !== p.slug).slice(0, 3);
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {relacionados.map((r, i) => (
           <a
-            href={`/paquetes/${r.slug}`}
+            href={url(`/paquetes/${r.slug}`)}
             class="related-card block"
             data-reveal="up"
             data-reveal-delay={i * 100}

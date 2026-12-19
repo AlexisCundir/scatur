@@ -14,6 +14,7 @@ import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import Newsletter from '@/components/layout/Newsletter.astro';
 import Mascota from '@/components/Mascota.astro';
+import { url } from '@/utils/url';
 
 interface Props {
   titulo: string;
@@ -34,7 +35,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={descripcion} />
     <title>{titulo}</title>
-    <link rel="icon" type="image/svg+xml" href="/logos/SCATUR.svg" />
+    <link rel="icon" type="image/svg+xml" href={url("/logos/SCATUR.svg")} />
 
     <!-- FUENTES: hoy se usa Century Gothic (tipografía del sistema, sin descarga).
          Cuando haya fuentes nuevas, pega aquí su <link> y cambia

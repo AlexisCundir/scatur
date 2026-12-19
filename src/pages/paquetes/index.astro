@@ -11,6 +11,7 @@ import Layout from "@/layouts/Layout.astro";
 import PageHero from "@/components/layout/PageHero.astro";
 import Breadcrumb from "@/components/layout/Breadcrumb.astro";
 import Icon from "@/components/Icon.astro";
+import { url } from "@/utils/url";
 
 import {
   paquetes,
@@ -192,7 +193,7 @@ const destinos = [...new Set(paquetes.flatMap((p) => p.destinos))];
                 </div>
               )}
               <div class="pkg-card-footer">
-                <a href={`/paquetes/${p.slug}`} class="btn-ver-mas">
+                <a href={url(`/paquetes/${p.slug}`)} class="btn-ver-mas">
                   Ver más
                   <Icon name="chevron-right" class="w-3.5 h-3.5" />
                 </a>

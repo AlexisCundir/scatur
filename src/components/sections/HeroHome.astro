@@ -6,6 +6,7 @@
 // =====================================================================
 import Icon from '@/components/Icon.astro';
 import { enlaceWhatsApp } from '@/data/site';
+import { url } from '@/utils/url';
 ---
 
 <section class="hero-section">
@@ -26,7 +27,7 @@ import { enlaceWhatsApp } from '@/data/site';
       <span class="sr-only">Scatur – Tour Operator</span>
       <div
         class="bg-white brand-logo-svg"
-        style="mask-image: url('/logos/SCATUR.svg'); -webkit-mask-image: url('/logos/SCATUR.svg');"
+        style={`mask-image: url('${url('/logos/SCATUR.svg')}'); -webkit-mask-image: url('${url('/logos/SCATUR.svg')}');`}
       >
       </div>
     </h1>
@@ -45,7 +46,7 @@ import { enlaceWhatsApp } from '@/data/site';
         <Icon name="whatsapp" class="w-4 h-4 text-white" />
         WhatsApp
       </a>
-      <a href="/contacto" class="btn-ghost">Contáctanos</a>
+      <a href={url("/contacto")} class="btn-ghost">Contáctanos</a>
     </div>
   </div>
 

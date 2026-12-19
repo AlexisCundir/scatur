@@ -9,6 +9,7 @@
  */
 import { gsap } from '@/scripts/gsap';
 import { dialogosParaRuta, mascotaConfig, type Dialogo } from '@/data/mascota';
+import { sinBase } from '@/utils/url';
 
 export class Globo {
   private readonly texto: HTMLElement;
@@ -80,8 +81,9 @@ export class Globo {
 
 /** Elige un mensaje de la ruta actual distinto del último que se dijo. */
 export function elegirDialogo(pathname: string, ultimo: Dialogo | null): Dialogo {
-  const opciones = dialogosParaRuta(pathname).filter((d) => d !== ultimo);
-  return gsap.utils.random(opciones.length ? opciones : dialogosParaRuta(pathname));
+  const ruta = sinBase(pathname);
+  const opciones = dialogosParaRuta(ruta).filter((d) => d !== ultimo);
+  return gsap.utils.random(opciones.length ? opciones : dialogosParaRuta(ruta));
 }
 
 /**

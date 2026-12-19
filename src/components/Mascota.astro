@@ -13,6 +13,7 @@
 // Imagen: public/mascota/ → ruta en data/site.ts (mascotaSrc).
 // =====================================================================
 import { site } from '@/data/site';
+import { url } from '@/utils/url';
 ---
 
 <aside class="mascota" data-mascota data-estado="idle" aria-label="Mascota de SCATUR">
@@ -22,6 +23,6 @@ import { site } from '@/data/site';
     <a data-mascota-enlace href="#" target="_blank" rel="noopener" hidden></a>
   </div>
   <button type="button" class="mascota-btn" data-mascota-btn aria-label="Hablar con la mascota">
-    <img src={site.mascotaSrc} alt="Mascota de SCATUR" draggable="false" />
+    <img src={url(site.mascotaSrc)} alt="Mascota de SCATUR" draggable="false" />
   </button>
 </aside>

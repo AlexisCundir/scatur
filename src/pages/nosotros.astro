@@ -21,6 +21,7 @@ import { bloquesNosotros } from '@/data/nosotros';
 import { pilaresNosotros } from '@/data/pilares';
 import { estadisticasNosotros } from '@/data/estadisticas';
 import { equipo } from '@/data/equipo';
+import { url } from '@/utils/url';
 ---
 
 <Layout
@@ -37,7 +38,7 @@ import { equipo } from '@/data/equipo';
       <Icon name="whatsapp" class="w-4 h-4" />
       WhatsApp
     </a>
-    <a href="/contacto" class="btn-ghost">Contáctanos</a>
+    <a href={url("/contacto")} class="btn-ghost">Contáctanos</a>
   </PageHero>
 
   <Breadcrumb items={[{ texto: 'Sobre Nosotros' }]} />
