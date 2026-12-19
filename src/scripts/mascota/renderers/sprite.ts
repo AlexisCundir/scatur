@@ -3,7 +3,7 @@
  *
  * Usa el <img> que ya está en Mascota.astro. Si en data/mascota.ts defines
  * `spritesPorEstado`, cambia de imagen según el estado (idle, walking…).
- * Voltea la imagen con scaleX según la dirección. Los efectos de
+ * Si `voltearAlCaminar` está activo, voltea la imagen con scaleX según la dirección. Los efectos de
  * flotar / caminar / agarrada se hacen por CSS con [data-estado] (mascota.css).
  */
 import { gsap } from '@/scripts/gsap';
@@ -15,6 +15,10 @@ export class RendererSprite implements MascotaRenderer {
 
   montar(contenedor: HTMLElement): void {
     this.img = contenedor.querySelector('img');
+    // Precarga todas las poses para que el cambio de estado no parpadee
+    Object.values(mascotaConfig.spritesPorEstado).forEach((src) => {
+      if (src) new Image().src = src;
+    });
   }
 
   setEstado(estado: MascotaEstado): void {
@@ -24,7 +28,7 @@ export class RendererSprite implements MascotaRenderer {
 
   setDireccion(direccion: Direccion): void {
     // La imagen base mira a la derecha
-    if (this.img) gsap.set(this.img, { scaleX: direccion === 'right' ? 1 : -1 });
+    if (this.img && mascotaConfig.voltearAlCaminar) gsap.set(this.img, { scaleX: direccion === 'right' ? 1 : -1 });
   }
 
   destruir(): void {

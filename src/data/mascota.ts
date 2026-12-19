@@ -22,10 +22,21 @@ export const mascotaConfig = {
   /** Imagen/sprite mostrado por defecto (en /public/mascota/). */
   imagen: site.mascotaSrc,
   /**
-   * Imágenes por estado (opcional). Ej.: { walking: '/mascota/camina.svg' }.
-   * Lo que no se indique usa `imagen`.
+   * Imagen de cada estado (en /public/mascota/). Lo que no se indique usa `imagen`.
+   * Para cambiar una pose, solo cambia la ruta. Hay dos poses extra sin usar:
+   *   /mascota/scaturito-mapa.webp (con mapa)  y  /mascota/scaturito-pensando.webp
    */
-  spritesPorEstado: {} as Partial<Record<'idle' | 'walking' | 'dragging' | 'talking', string>>,
+  spritesPorEstado: {
+    idle: '/mascota/scaturito-reposo.webp',
+    walking: '/mascota/scaturito-camina.webp',
+    dragging: '/mascota/scaturito-agarrado.webp',
+    talking: '/mascota/scaturito-habla.webp',
+  } as Partial<Record<'idle' | 'walking' | 'dragging' | 'talking', string>>,
+  /**
+   * ¿Voltear la imagen según hacia dónde camina? Déjalo en false mientras las poses
+   * sean de frente: al espejarlas, la mochila y la bandera quedarían del lado contrario.
+   */
+  voltearAlCaminar: true,
   /**
    * Ruta a un modelo 3D (.glb) exportado de Blender. Si se rellena, la mascota
    * usa el renderer 3D en lugar de la imagen (ver scripts/mascota/renderers/model3d.ts).
