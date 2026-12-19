@@ -27,7 +27,7 @@ export const site = {
   },
 
   // Imagen de la mascota (se coloca en /public/mascota/). Cambiar el nombre si el archivo es otro.
-  mascotaSrc: '/mascota/mascota.svg',
+  mascotaSrc: '/mascota/scaturito.gif',
 };
 
 // Enlace directo a WhatsApp con un mensaje opcional ya escrito
