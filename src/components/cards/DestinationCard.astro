@@ -1,24 +1,33 @@
 ---
 // =====================================================================
-// DestinationCard.astro — Tarjeta de destino con foto e insignia
-// Props: destino (ver src/data/destinos.ts), delay (ms)
+// DestinationCard.astro — Tarjeta de destino frecuente (carrusel de inicio)
+// Props: paquete (de src/data/paquetes.ts), insignia (texto rojo sobre la foto).
+// Foto: la del paquete (src/assets/destinos/) o, si falta, la ilustración de marca.
 // =====================================================================
-import type { DestinoFrecuente } from '@/data/types';
+import ImagenPaquete from '@/components/ui/ImagenPaquete.astro';
+import { etiquetaDuracion, REGIONES, type Paquete } from '@/data/paquetes';
+import { url } from '@/utils/url';
 
 interface Props {
-  destino: DestinoFrecuente;
-  delay?: number;
+  paquete: Paquete;
+  insignia?: string;
 }
-const { destino, delay = 0 } = Astro.props;
+const { paquete, insignia } = Astro.props;
+const regiones = paquete.regiones.map((r) => REGIONES[r]).join(' · ');
 ---
 
-<article class="dest-card min-w-70 flex-1" data-reveal="up" data-reveal-delay={delay}>
-  <div class="dest-card-img relative">
-    <img src={destino.imagen} alt={destino.alt} />
-    {destino.insignia && <span class="badge-destacado">{destino.insignia}</span>}
-  </div>
-  <div class="p-5">
-    <h3 class="text-base font-extrabold mb-2 text-primary">{destino.titulo}</h3>
-    <p class="text-sm text-gray-500 leading-relaxed">{destino.descripcion}</p>
-  </div>
+<article class="dest-card">
+  <a href={url(`/paquetes/${paquete.slug}`)} class="block" draggable="false">
+    <div class="dest-card-img relative">
+      <ImagenPaquete paquete={paquete} sizes="340px" />
+      <span class="dest-dur">{etiquetaDuracion(paquete)}</span>
+      {insignia && <span class="badge-destacado">{insignia}</span>}
+    </div>
+    <div class="p-5">
+      <p class="text-[10px] font-semibold tracking-[0.18em] uppercase mb-1" style="color:var(--gold)">{regiones}</p>
+      <h3 class="text-base font-extrabold mb-2 text-primary">{paquete.titulo}</h3>
+      <p class="text-sm text-gray-500 leading-relaxed mb-4">{paquete.resumen}</p>
+      <span class="btn-outline-primary">Ver paquete →</span>
+    </div>
+  </a>
 </article>

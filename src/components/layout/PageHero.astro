@@ -1,11 +1,14 @@
 ---
 // =====================================================================
 // PageHero.astro — Banner superior de las páginas internas
-// Props: eyebrow (texto pequeño), titulo, subtitulo, imagen (URL de fondo).
+// Props: eyebrow (texto pequeño), titulo, subtitulo, imagen (si se omite usa imagenes.paginas.defecto de data/imagenes.ts).
 // Slot: aquí se colocan los botones del banner (opcional).
 // Animación: src/scripts/animations.ts anima las piezas marcadas con
 //            data-hero-item y aplica el parallax al fondo (data-parallax).
 // =====================================================================
+import { imagenes } from '@/data/imagenes';
+import { img } from '@/utils/img';
+
 interface Props {
   eyebrow: string;
   titulo: string;
@@ -13,7 +16,7 @@ interface Props {
   imagen?: string;
   alto?: boolean;
 }
-const { eyebrow, titulo, subtitulo, imagen, alto = false } = Astro.props;
+const { eyebrow, titulo, subtitulo, imagen = imagenes.paginas.defecto, alto = false } = Astro.props;
 ---
 
 <!-- ============================================================
@@ -23,7 +26,7 @@ const { eyebrow, titulo, subtitulo, imagen, alto = false } = Astro.props;
   <div
     class="page-hero-bg"
     data-parallax="30"
-    style={imagen ? `background-image:url('${imagen}')` : undefined}
+    style={`background-image:url('${img(imagen)}')`}
   ></div>
   <div class="page-hero-overlay"></div>
 

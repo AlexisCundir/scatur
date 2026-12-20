@@ -1,51 +1,47 @@
 ---
 // =====================================================================
-// Carousel.astro — Carrusel genérico: pista + botones anterior/siguiente
-// Las tarjetas se pasan por el <slot />. La lógica está en src/scripts/carousel.ts
-// y se activa sola por los atributos data-carousel*.
+// Carousel.astro — Carrusel giratorio: la tarjeta del centro grande y las
+// laterales más pequeñas y atenuadas. Gira suavemente y sin fin.
+// Las tarjetas se pasan por el <slot />: cada hijo directo es una tarjeta.
+// La lógica está en src/scripts/carousel.ts (se activa sola con data-carousel).
+// Interacción: flechas, puntos, clic en una tarjeta lateral, arrastrar/deslizar,
+//              teclado (← →) y avance automático que se pausa al tocarlo.
 // Props:
-//   autoplay        ms entre avances automáticos (0 = desactivado). Por defecto 6000.
-//   botonesAfuera   true = botones 20 px más separados de las tarjetas.
-// Uso:
-//   <Carousel>{items.map((i) => <MiTarjeta ... />)}</Carousel>
+//   autoplay   ms entre avances automáticos (0 = desactivado). Por defecto 5500.
+//   ancho      ancho de la tarjeta central en px (en móvil se limita al 78 % de la pantalla).
+//   etiqueta   texto para lectores de pantalla.
+// Sin JavaScript se ve como una fila con scroll horizontal.
 // =====================================================================
 import Icon from '@/components/Icon.astro';
 
 interface Props {
   autoplay?: number;
-  botonesAfuera?: boolean;
+  ancho?: number;
+  etiqueta?: string;
 }
-const { autoplay = 6000, botonesAfuera = false } = Astro.props;
+const { autoplay = 5500, ancho = 320, etiqueta = 'Carrusel' } = Astro.props;
 ---
 
-<div class="relative" data-carousel data-autoplay={autoplay}>
-  <button
-    type="button"
-    data-carousel-prev
-    aria-label="Anterior"
-    class:list={[
-      'carousel-btn absolute top-1/2 -translate-y-1/2 -translate-x-6 z-10 hidden md:flex',
-      botonesAfuera ? '-left-5' : 'left-0',
-    ]}
-  >
-    <Icon name="chevron-right" class="w-4 h-4 rotate-180 text-white" />
-  </button>
-
-  <div class="overflow-hidden">
-    <div class="carousel-track" data-carousel-track>
-      <slot />
-    </div>
+<div
+  class="cf-root"
+  data-carousel
+  data-autoplay={autoplay}
+  style={`--cf-w:min(${ancho}px,78vw)`}
+  role="region"
+  aria-roledescription="carrusel"
+  aria-label={etiqueta}
+  data-reveal="up"
+>
+  <div class="cf-stage" data-cf-stage tabindex="0">
+    <slot />
   </div>
 
-  <button
-    type="button"
-    data-carousel-next
-    aria-label="Siguiente"
-    class:list={[
-      'carousel-btn cbtn absolute top-1/2 -translate-y-1/2 translate-x-6 z-10 hidden md:flex',
-      botonesAfuera ? '-right-5' : 'right-0',
-    ]}
-  >
+  <button type="button" data-carousel-prev aria-label="Anterior" class="carousel-btn cf-btn cf-prev">
+    <Icon name="chevron-right" class="w-4 h-4 rotate-180 text-white" />
+  </button>
+  <button type="button" data-carousel-next aria-label="Siguiente" class="carousel-btn cf-btn cf-next">
     <Icon name="chevron-right" class="w-4 h-4 text-white" />
   </button>
+
+  <div class="cf-dots" data-cf-dots></div>
 </div>

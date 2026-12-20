@@ -1,7 +1,7 @@
 ---
 // =====================================================================
 // ServiceCard.astro — Tarjeta de servicio (carrusel "Todo lo que necesitas")
-// Props: servicio (de src/data/site.ts), delay (ms, para la entrada escalonada)
+// Props: servicio (de src/data/site.ts). El tamaño y la posición los controla el carrusel.
 // =====================================================================
 import Icon from '@/components/Icon.astro';
 import type { Servicio } from '@/data/site';
@@ -9,16 +9,11 @@ import { url } from '@/utils/url';
 
 interface Props {
   servicio: Servicio;
-  delay?: number;
 }
-const { servicio, delay = 0 } = Astro.props;
+const { servicio } = Astro.props;
 ---
 
-<article
-  class="service-card p-8 flex flex-col items-center text-center min-w-70 flex-1"
-  data-reveal="up"
-  data-reveal-delay={delay}
->
+<article class="service-card p-8 flex flex-col items-center text-center">
   <div class="icon-circle mb-6">
     {servicio.imagen ? (
       <img src={url(`/iconos/${servicio.imagen}`)} alt="" width="88" height="88" loading="lazy" class="w-[88px] h-[88px]" />

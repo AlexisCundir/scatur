@@ -7,6 +7,7 @@
 // Header, footer y newsletter los pone el Layout.
 // =====================================================================
 import Layout from '@/layouts/Layout.astro';
+import { imagenes } from "@/data/imagenes";
 import PageHero from '@/components/layout/PageHero.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import ContentBlock from '@/components/sections/ContentBlock.astro';
@@ -29,6 +30,7 @@ import { url } from '@/utils/url';
   descripcion="Conoce a SCATUR: empresa de viajes y turismo fundada en 2004 en La Paz, Bolivia."
 >
   <PageHero
+    imagen={imagenes.paginas.nosotros}
     eyebrow="Conoce nuestro equipo"
     titulo="Sobre Nosotros"
     subtitulo="Conecta con nuestros operadores"

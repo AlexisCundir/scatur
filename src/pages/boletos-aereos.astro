@@ -7,6 +7,7 @@
 //   cantidad de pasajeros, fecha de ida y de retorno, nombre y contacto.
 // =====================================================================
 import Layout from "@/layouts/Layout.astro";
+import { imagenes } from "@/data/imagenes";
 import PageHero from "@/components/layout/PageHero.astro";
 import Breadcrumb from "@/components/layout/Breadcrumb.astro";
 import FormularioWhatsApp from "@/components/FormularioWhatsApp.astro";
@@ -91,7 +92,7 @@ const campos: Campo[] = [
     eyebrow="Vuelos nacionales e internacionales"
     titulo="Boletos Aéreos"
     subtitulo="Cuéntanos tu viaje y te respondemos por WhatsApp"
-    imagen="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800&q=85"
+    imagen={imagenes.paginas.boletos}
     alto
   />
   <Breadcrumb items={[{ texto: "Servicios" }, { texto: "Boletos Aéreos" }]} />

@@ -6,6 +6,7 @@
 //   servicios → data/site.ts        aliados      → data/aliados.ts
 //   pilares   → data/pilares.ts     destinos     → data/destinos.ts
 //   testimonios → data/testimonios.ts   cifras   → data/estadisticas.ts
+//   imágenes (hero, banner del footer…) → data/imagenes.ts
 // Header, footer y newsletter los pone el Layout.
 // Animaciones y carruseles: src/scripts/ (se cargan desde el Layout).
 // =====================================================================
@@ -25,11 +26,18 @@ import { aliados } from '@/data/aliados';
 import { estadisticasInicio } from '@/data/estadisticas';
 import { porQueElegirnos } from '@/data/pilares';
 import { destinosFrecuentes } from '@/data/destinos';
-import { testimonios } from '@/data/testimonios';
+import { testimoniosInicio } from '@/data/testimonios';
+import { porSlug } from '@/data/paquetes';
 
 // "Por qué elegirnos" se dibuja en dos filas: 3 arriba y el resto abajo, centradas.
 const pilaresFilaSuperior = porQueElegirnos.slice(0, 3);
 const pilaresFilaInferior = porQueElegirnos.slice(3);
+
+// Destinos frecuentes: cada uno apunta a un paquete del catálogo (data/destinos.ts)
+const destacados = destinosFrecuentes.flatMap((d) => {
+  const paquete = porSlug(d.slug);
+  return paquete ? [{ paquete, insignia: d.insignia }] : [];
+});
 ---
 
 <Layout titulo="Scatur – Experiencias y Destinos">
@@ -41,8 +49,8 @@ const pilaresFilaInferior = porQueElegirnos.slice(3);
   <section id="servicios" class="py-24 px-4">
     <div class="max-w-6xl mx-auto">
       <SectionHeader etiqueta="Nuestros Servicios" titulo="Todo lo que necesitas" destacado="para tu viaje" />
-      <Carousel botonesAfuera>
-        {servicios.map((servicio, i) => <ServiceCard servicio={servicio} delay={(i % 3) * 100} />)}
+      <Carousel ancho={310} etiqueta="Nuestros servicios">
+        {servicios.map((servicio) => <ServiceCard servicio={servicio} />)}
       </Carousel>
     </div>
   </section>
@@ -69,10 +77,8 @@ const pilaresFilaInferior = porQueElegirnos.slice(3);
   <section class="py-24 px-4">
     <div class="max-w-6xl mx-auto">
       <SectionHeader etiqueta="Explora Bolivia" titulo="Destinos" destacado="Frecuentes" />
-      <Carousel>
-        {destinosFrecuentes.map((destino, i) => (
-          <DestinationCard destino={destino} delay={Math.min(i, 2) * 100} />
-        ))}
+      <Carousel ancho={340} etiqueta="Destinos frecuentes">
+        {destacados.map((d) => <DestinationCard paquete={d.paquete} insignia={d.insignia} />)}
       </Carousel>
     </div>
   </section>
@@ -82,7 +88,7 @@ const pilaresFilaInferior = porQueElegirnos.slice(3);
     <div class="max-w-5xl mx-auto">
       <SectionHeader etiqueta="Testimonios" titulo="Experiencias de" destacado="Nuestros Viajeros" />
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {testimonios.map((testimonio, i) => <TestimonialCard testimonio={testimonio} delay={i * 130} />)}
+        {testimoniosInicio.map((testimonio, i) => <TestimonialCard testimonio={testimonio} delay={i * 130} />)}
       </div>
     </div>
   </section>

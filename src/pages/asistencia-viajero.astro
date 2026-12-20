@@ -7,6 +7,7 @@
 //   los pasajeros, nombre y número de contacto.
 // =====================================================================
 import Layout from "@/layouts/Layout.astro";
+import { imagenes } from "@/data/imagenes";
 import PageHero from "@/components/layout/PageHero.astro";
 import Breadcrumb from "@/components/layout/Breadcrumb.astro";
 import FormularioWhatsApp from "@/components/FormularioWhatsApp.astro";
@@ -77,7 +78,7 @@ const campos: Campo[] = [
     eyebrow="Viaja con tranquilidad"
     titulo="Asistencia al Viajero"
     subtitulo="Cotiza tu cobertura y te respondemos por WhatsApp"
-    imagen="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800&q=85"
+    imagen={imagenes.paginas.asistencia}
     alto
   />
   <Breadcrumb

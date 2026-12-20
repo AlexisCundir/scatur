@@ -3,6 +3,7 @@
 // TestimonialCard.astro — Opinión de un viajero con estrellas e iniciales
 // Props: testimonio (ver src/data/testimonios.ts), delay (ms)
 // =====================================================================
+import Icon from '@/components/Icon.astro';
 import type { Testimonio } from '@/data/types';
 
 interface Props {
@@ -11,6 +12,9 @@ interface Props {
 }
 const { testimonio, delay = 0 } = Astro.props;
 
+const ICONO_FUENTE = { facebook: 'facebook', instagram: 'instagram', whatsapp: 'whatsapp', google: 'globe', otra: 'globe' } as const;
+const NOMBRE_FUENTE = { facebook: 'Facebook', instagram: 'Instagram', whatsapp: 'WhatsApp', google: 'Google', otra: 'la publicación' } as const;
+const fuente = testimonio.fuente;
 const estrellas = '★'.repeat(testimonio.estrellas) + '☆'.repeat(5 - testimonio.estrellas);
 // "Jorge Escobar" → "JE"
 const iniciales = testimonio.nombre
@@ -31,4 +35,14 @@ const iniciales = testimonio.nombre
     <span class="font-semibold text-sm text-primary">{testimonio.nombre}</span>
     <span class="text-[11px] text-gray-400 uppercase tracking-wide mt-0.5">{testimonio.lugar}</span>
   </div>
+  {fuente && (
+    <p class="mt-4 text-[11px] text-gray-400 flex items-center justify-center gap-1.5">
+      <Icon name={ICONO_FUENTE[fuente]} class="w-3.5 h-3.5" />
+      {testimonio.enlace ? (
+        <a href={testimonio.enlace} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-primary">Ver publicación en {NOMBRE_FUENTE[fuente]}</a>
+      ) : (
+        <span>Opinión desde {NOMBRE_FUENTE[fuente]}</span>
+      )}
+    </p>
+  )}
 </article>

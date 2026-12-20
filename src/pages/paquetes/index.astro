@@ -7,6 +7,7 @@
 // Filtros y buscador: src/scripts/paquetes.ts.  Cotizador: MiViaje.astro.
 // =====================================================================
 import Layout from "@/layouts/Layout.astro";
+import { imagenes } from "@/data/imagenes";
 import PageHero from "@/components/layout/PageHero.astro";
 import Breadcrumb from "@/components/layout/Breadcrumb.astro";
 import PaqueteCard from "@/components/cards/PaqueteCard.astro";
@@ -31,7 +32,7 @@ const duraciones = ["1dia", "1-3dias", "3mas"].filter((d) => paquetes.some((p) =
     eyebrow="Descubre Bolivia"
     titulo="Paquetes Turísticos"
     subtitulo="Elige un programa completo o combina escapadas nacionales"
-    imagen="https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=1800&q=85"
+    imagen={imagenes.paginas.paquetes}
     alto
   />
   <Breadcrumb items={[{ texto: "Paquetes Turísticos" }]} />

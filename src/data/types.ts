@@ -31,15 +31,16 @@ export interface Pilar {
   imagen?: string;
 }
 
-/** Tarjeta de destino frecuente (carrusel de inicio). */
+/** Destino frecuente (carrusel de inicio): apunta a un paquete de data/paquetes.ts. */
 export interface DestinoFrecuente {
-  titulo: string;
-  descripcion: string;
-  imagen: string;
-  alt: string;
+  /** slug del paquete (ej. "sb001", "uyuni-express"). */
+  slug: string;
   /** Texto de la insignia sobre la foto. Omitir para no mostrarla. */
   insignia?: string;
 }
+
+/** Dónde se publicó originalmente la opinión (decide el icono del enlace). */
+export type FuenteTestimonio = 'facebook' | 'instagram' | 'whatsapp' | 'google' | 'otra';
 
 /** Opinión de un viajero. */
 export interface Testimonio {
@@ -48,6 +49,12 @@ export interface Testimonio {
   texto: string;
   /** Estrellas llenas, de 1 a 5. */
   estrellas: 1 | 2 | 3 | 4 | 5;
+  /** Dónde la dejó (opcional). */
+  fuente?: FuenteTestimonio;
+  /** Enlace a la publicación original (opcional): da credibilidad. */
+  enlace?: string;
+  /** Poner false para guardarla sin mostrarla en inicio. */
+  destacado?: boolean;
 }
 
 /** Integrante del equipo (página Nosotros). */
@@ -56,6 +63,7 @@ export interface MiembroEquipo {
   cargo: string;
   ubicacion: string;
   descripcion: string;
+  /** URL completa o nombre de archivo dentro de public/img/ (ej. 'equipo/maria.jpg'). */
   foto: string;
 }
 
