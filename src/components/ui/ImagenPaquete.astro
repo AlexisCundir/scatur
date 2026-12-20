@@ -1,0 +1,34 @@
+---
+// =====================================================================
+// ImagenPaquete.astro — Imagen de un paquete: foto real o ilustración.
+// Props: paquete, sizes (para el <img> responsive), eager (carga inmediata).
+// Si existe la foto en src/assets/destinos/ (ver utils/imagenes.ts) Astro
+// la optimiza (WebP + varios tamaños); si no, dibuja EscenaIlustrada.
+// =====================================================================
+import { Image } from 'astro:assets';
+import EscenaIlustrada from '@/components/ui/EscenaIlustrada.astro';
+import { fotoDePaquete } from '@/utils/imagenes';
+import type { Paquete } from '@/data/paquetes';
+
+interface Props {
+  paquete: Pick<Paquete, 'slug' | 'escena' | 'titulo'>;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { paquete, sizes = '(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw', eager = false, class: clase = '' } = Astro.props;
+const foto = fotoDePaquete(paquete);
+---
+
+{foto ? (
+  <Image
+    src={foto}
+    alt={paquete.titulo}
+    widths={[400, 640, 960]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    class={clase}
+  />
+) : (
+  <EscenaIlustrada escena={paquete.escena} class={clase} />
+)}

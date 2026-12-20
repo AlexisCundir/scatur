@@ -28,6 +28,8 @@ export const site = {
 
   // Imagen de la mascota (se coloca en /public/mascota/). Cambiar el nombre si el archivo es otro.
   mascotaSrc: '/mascota/scaturito.gif',
+
+  cotizadorEndpoint: '',
 };
 
 // Enlace directo a WhatsApp con un mensaje opcional ya escrito
