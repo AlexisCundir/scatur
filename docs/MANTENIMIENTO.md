@@ -165,7 +165,15 @@ Reglas:
 | Enlaces rotos solo en línea | Falta `url('…')` en un enlace interno. |
 | La página carga lenta | Fotos muy pesadas: comprimir a ~300 KB. |
 
-## 12. Contacto técnico y respaldo
+## 12. Hacer cambios con ayuda de una IA
+
+En la raíz del repositorio están `AGENTS.md` y `CLAUDE.md`: son el "manifiesto" del proyecto para asistentes de IA (Claude Code, Cursor, Copilot, Codex…). Explican el stack, las reglas (rutas con `url()`, contenido en `src/data/`, no inventar datos) y dónde está cada cosa.
+- **Claude Code** lee `CLAUDE.md` automáticamente (que importa `AGENTS.md`). Otras herramientas leen `AGENTS.md`.
+- Con otra IA (ej. un chat), pegar el contenido de `AGENTS.md` al inicio de la conversación.
+- Si cambia algo importante del proyecto (una regla, una carpeta, un archivo de datos), actualizar `AGENTS.md` en el mismo commit.
+- Toda IA debe terminar su trabajo con `npm run check` y `npm run build` sin errores, y una persona debe revisar el cambio antes del merge a `main`.
+
+## 13. Contacto técnico y respaldo
 
 - Repositorio: `github.com/AlexisCundir/scatur` (rama `main` publica el sitio).
 - Antes de cambios grandes, crear una rama: `git switch -c cambio-nombre`.
