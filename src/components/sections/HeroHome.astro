@@ -1,16 +1,36 @@
 ---
 // =====================================================================
 // HeroHome.astro — Banner principal de la página de inicio
+// Diapositivas: src/data/imagenes.ts · Cambio de diapositiva: src/scripts/hero.ts
 // Animación: src/scripts/animations.ts (data-hero-item = entrada escalonada,
 //            data-parallax = el fondo se mueve más lento al bajar).
 // =====================================================================
 import Icon from '@/components/Icon.astro';
+import EscenaIlustrada from '@/components/ui/EscenaIlustrada.astro';
 import { enlaceWhatsApp } from '@/data/site';
+import { imagenes } from '@/data/imagenes';
+import { img } from '@/utils/img';
 import { url } from '@/utils/url';
+
+// Las diapositivas se editan en src/data/imagenes.ts (heroInicio).
+const slides = imagenes.heroInicio;
 ---
 
 <section class="hero-section">
-  <div class="hero-bg" data-parallax="70"></div>
+  <div class="hero-bg" data-parallax="70" data-hero-slider>
+    {slides.map((s, i) => (
+      <div
+        class:list={['hero-slide', { 'is-active': i === 0 }]}
+        data-hero-slide
+        data-lugar={s.lugar}
+        role="img"
+        aria-label={s.alt}
+        style={s.src ? `background-image:url('${img(s.src)}');background-position:${s.posicion ?? 'center'}` : undefined}
+      >
+        {!s.src && s.escena && <EscenaIlustrada escena={s.escena} />}
+      </div>
+    ))}
+  </div>
   <div class="hero-overlay"></div>
   <div class="hero-vignette"></div>
 
@@ -38,7 +58,7 @@ import { url } from '@/utils/url';
       class="flex items-center justify-center gap-2 text-white/65 text-xs tracking-widest uppercase mb-10 opacity-0"
     >
       <Icon name="pin" class="w-3.5 h-3.5 text-white opacity-65" />
-      Tiwanaku, Bolivia &ensp;·&ensp; Kalasasaya
+      <span data-hero-lugar>{slides[0].lugar}</span>
     </div>
 
     <div data-hero-item data-hero-y="18" class="flex items-center justify-center gap-4 flex-wrap opacity-0">
@@ -50,14 +70,14 @@ import { url } from '@/utils/url';
     </div>
   </div>
 
-  <!-- Puntos decorativos -->
-  <div class="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-2.5 z-10" aria-hidden="true">
-    <div class="hero-dot"></div>
-    <div class="hero-dot"></div>
-    <div class="hero-dot active"></div>
-    <div class="hero-dot"></div>
-    <div class="hero-dot"></div>
-  </div>
+  <!-- Puntos del carrusel (solo si hay más de una diapositiva) -->
+  {slides.length > 1 && (
+    <div class="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-2.5 z-10">
+      {slides.map((s, i) => (
+        <button type="button" class:list={['hero-dot', { active: i === 0 }]} data-hero-dot aria-label={`Ver ${s.alt}`}></button>
+      ))}
+    </div>
+  )}
 
   <!-- Indicación de scroll -->
   <div class="scroll-indicator">

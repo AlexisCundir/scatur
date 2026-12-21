@@ -5,12 +5,15 @@
 // Dónde se usa: el Layout la pone antes del footer en todas las páginas.
 // Nota: el formulario aún es visual (no guarda correos); falta conectarlo.
 // =====================================================================
+import { imagenes } from '@/data/imagenes';
+import { img } from '@/utils/img';
+// La foto de fondo se cambia en src/data/imagenes.ts (bannerFooter).
 ---
 
 <!-- ============================================================
      Start: Newsletter / CTA Section
 ============================================================ -->
-<section class="newsletter-section px-4">
+<section class="newsletter-section px-4" style={`background-image:url('${img(imagenes.bannerFooter)}')`}>
   <!-- Texto izquierdo (solo escritorio) -->
   <div class="relative z-10 hidden lg:block max-w-xs ml-16 xl:ml-24 px-4" data-reveal="from-left">
     <h2 class="text-white text-4xl font-semibold leading-tight mb-3" >

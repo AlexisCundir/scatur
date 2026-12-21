@@ -10,11 +10,13 @@ import { initAnimations } from '@/scripts/animations';
 import { initCarousels } from '@/scripts/carousel';
 import { initMobileMenu, initNavbarScroll } from '@/scripts/navbar';
 import { initMascota } from '@/scripts/mascota';
+import { initHeroSlider } from '@/scripts/hero';
 
 function init(): void {
   try {
     initNavbarScroll();
     initMobileMenu();
+    initHeroSlider();
     initCarousels();
     initAnimations();
     initMascota();

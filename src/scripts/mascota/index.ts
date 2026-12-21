@@ -19,7 +19,7 @@ import { bienvenida, mascotaConfig, type Dialogo } from '@/data/mascota';
 import { MaquinaEstados } from './state-machine';
 import { Movimiento } from './movement';
 import { habilitarArrastre } from './drag';
-import { Globo, elegirDialogo, registrarTips } from './dialogs';
+import { Globo, elegirDialogo, registrarLugares, registrarTips } from './dialogs';
 import { RendererSprite } from './renderers/sprite';
 import { RendererModelo3D } from './renderers/model3d';
 import type { Direccion, MascotaEstado, MascotaRenderer } from './types';
@@ -34,6 +34,8 @@ class Mascota {
   private proximoPaseo: gsap.core.Tween | null = null;
   private ultimoDialogo: Dialogo | null = null;
   private direccion: Direccion = 'left';
+  private proximaCharla: gsap.core.Tween | null = null;
+  private charlas = 0;
 
   constructor(
     private readonly raiz: HTMLElement,
@@ -56,6 +58,7 @@ class Mascota {
     // El globo se cerró → la mascota vuelve a reposo
     this.globo.alOcultar = () => {
       if (this.estado === 'talking') this.setMascotaState('idle');
+      this.programarCharla();
     };
     this.globo.alCerrarUsuario = () => sessionStorage.setItem(CLAVE_BIENVENIDA, '1');
 
@@ -71,9 +74,11 @@ class Mascota {
     );
 
     registrarTips((texto) => this.decir({ texto }));
+    registrarLugares((texto) => this.decir({ texto }));
     window.addEventListener('resize', () => this.movimiento.ajustarAVentana(), { passive: true });
 
     this.programarBienvenida();
+    this.programarCharla();
   }
 
   get estado(): MascotaEstado {
@@ -170,6 +175,21 @@ class Mascota {
   private alHacerClic(): void {
     if (this.globo.visible) this.globo.ocultar();
     else this.decir(elegirDialogo(location.pathname, this.ultimoDialogo));
+  }
+
+  /**
+   * Charla espontánea: cada `charlaCadaMs` (desde que se cierra el último mensaje) dice algo de
+   * la ruta actual. No interrumpe si está arrastrándose, si ya habla o si la pestaña está oculta.
+   */
+  private programarCharla(): void {
+    this.proximaCharla?.kill();
+    const { charlaCadaMs, charlaMaxPorVisita } = mascotaConfig.dialogo;
+    if (charlaCadaMs <= 0 || (charlaMaxPorVisita > 0 && this.charlas >= charlaMaxPorVisita)) return;
+    this.proximaCharla = gsap.delayedCall(charlaCadaMs / 1000, () => {
+      if (this.estado === 'dragging' || this.globo.visible || document.hidden) return this.programarCharla();
+      this.charlas++;
+      this.decir(elegirDialogo(location.pathname, this.ultimoDialogo));
+    });
   }
 
   /** Bienvenida con enlace a WhatsApp: una vez por visita. */

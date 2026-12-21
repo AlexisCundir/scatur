@@ -63,6 +63,14 @@ export const mascotaConfig = {
     duracionMinMs: 4500,
     /** Espera antes de repetir un mensaje disparado por hover (ms). */
     enfriamientoTipMs: 6000,
+    /**
+     * Charla espontánea: Scaturito dice algo solo cada cierto tiempo (ms). 0 = desactivada.
+     * El tiempo cuenta desde que se cierra el mensaje anterior. Los mensajes salen de
+     * `dialogosPorRuta` y `dialogosGenerales` (más abajo).
+     */
+    charlaCadaMs: 10000,
+    /** Máximo de mensajes espontáneos por visita (para no cansar). 0 = sin límite. */
+    charlaMaxPorVisita: 15,
     /** Segundos tras cargar la página antes de mostrar la bienvenida. */
     bienvenidaRetrasoMs: 4000,
   },
@@ -96,7 +104,9 @@ export const dialogosPorRuta: Record<string, Dialogo[]> = {
       enlace: { texto: 'Hablar por WhatsApp', href: enlaceWhatsApp('Hola SCATUR, quisiera cotizar un paquete.') },
     },
   ],
-  '/boletos-aereos': [{ texto: 'Cotizamos vuelos nacionales e internacionales. ¡Completa el formulario!' }],
+  '/boletos-aereos': [{ texto: 'Cotizamos vuelos nacionales e internacionales. ¡Responde mis preguntas y listo!' }],
+  '/cruceros': [{ texto: 'Caribe, Mediterráneo, Alaska… ¿por dónde quieres navegar? 🚢' }],
+  '/visa': [{ texto: 'Te orientamos con requisitos, costos y tiempos de tu visa.' }],
   '/asistencia-viajero': [{ texto: 'Viaja tranquilo: te ayudamos a elegir tu asistencia.' }],
   '/contacto': [{ texto: 'Escríbenos, respondemos a la brevedad.' }],
   '/nosotros': [{ texto: 'Más de 20 años creando viajes inolvidables en Bolivia.' }],

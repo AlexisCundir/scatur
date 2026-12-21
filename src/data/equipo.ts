@@ -1,6 +1,8 @@
 // =====================================================================
 // equipo.ts — Integrantes del equipo (página Nosotros)
 // TODO(SCATUR): reemplazar nombres y fotos de ejemplo por los reales.
+// FOTO: pega una URL, o copia la imagen a public/img/equipo/ y escribe 'equipo/nombre.jpg'.
+// Recomendado: cuadrada, ~400×400 px.
 // =====================================================================
 import type { MiembroEquipo } from '@/data/types';
 

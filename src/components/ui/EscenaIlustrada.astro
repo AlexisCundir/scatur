@@ -1,0 +1,261 @@
+---
+// =====================================================================
+// EscenaIlustrada.astro — Ilustración de respaldo (sin fotos, sin licencias)
+// Qué hace: dibuja un paisaje en SVG con la paleta de SCATUR según la
+//           "escena" del paquete. Se usa SOLO cuando no hay foto real en
+//           src/assets/destinos/ (lo decide ImagenPaquete.astro).
+// Props: escena (ver tipo Escena en data/paquetes.ts), class.
+// El cielo es un degradado CSS; el SVG solo dibuja formas (por eso no
+// necesita ids y puede repetirse varias veces en la misma página).
+// =====================================================================
+import type { Escena } from '@/data/paquetes';
+
+interface Props {
+  escena: Escena;
+  class?: string;
+}
+const { escena, class: clase = '' } = Astro.props;
+
+// Cielo (arriba → abajo)
+const CIELO: Record<Escena, [string, string, string]> = {
+  altiplano: ['#1a3a5c', '#7a5c8a', '#f4a261'],
+  salar: ['#4f9fe0', '#bfe0f5', '#ffffff'],
+  lagunas: ['#2b4a6f', '#e8905a', '#ffd9a0'],
+  titicaca: ['#1a3a5c', '#e76f51', '#ffd166'],
+  ciudad: ['#274c77', '#8d6a9f', '#f4a261'],
+  arqueologia: ['#4a90c2', '#a9d3ea', '#fbe9c6'],
+  selva: ['#0f5132', '#2e8b57', '#bde0a3'],
+  pampa: ['#ff9966', '#ffcf86', '#fff1c9'],
+  roca: ['#3a7ca5', '#9ccbe3', '#fde8c8'],
+  misiones: ['#5ba3d0', '#bfe3f4', '#fff3d6'],
+  vinedo: ['#4f8fc0', '#f3c58b', '#ffe8c2'],
+};
+const [c1, c2, c3] = CIELO[escena];
+
+// Edificios de La Paz (altura y color "aleatorios" pero fijos)
+const colores = ['#e76f51', '#f4a261', '#e9c46a', '#c1664a', '#b5543a'];
+const casas = Array.from({ length: 26 }, (_, i) => {
+  const alto = 16 + ((i * 37) % 22);
+  const ladera = Math.abs(i - 13) * 4.2;
+  return { x: i * 15.5 - 2, y: 250 - alto - ladera, w: 13, h: alto + ladera + 12, c: colores[(i * 3) % colores.length] };
+});
+// Hileras de viñedo (convergen en el horizonte)
+const hileras = Array.from({ length: 13 }, (_, i) => i - 6);
+---
+
+<div
+  class={`escena ${clase}`}
+  style={`background:linear-gradient(180deg, ${c1} 0%, ${c2} 55%, ${c3} 100%)`}
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    {escena === 'altiplano' && (
+      <>
+        <circle cx="310" cy="92" r="26" fill="#ffe3a3" opacity=".9" />
+        <polygon points="0,170 60,95 95,130 150,70 210,140 260,100 330,150 400,110 400,260 0,260" fill="#e8eef7" opacity=".55" />
+        <polygon points="0,190 70,130 110,160 170,105 230,165 290,125 360,175 400,150 400,260 0,260" fill="#2a4d75" />
+        <polygon points="170,105 158,126 166,121 171,129 178,121 184,125" fill="#fff" opacity=".9" />
+        <polygon points="290,125 279,144 286,140 291,147 297,140 303,143" fill="#fff" opacity=".9" />
+        <ellipse cx="140" cy="232" rx="78" ry="9" fill="#8fd3e8" opacity=".6" />
+        <path d="M0 215 Q100 195 200 212 T400 205 V260 H0Z" fill="#17304d" opacity=".85" />
+      </>
+    )}
+
+    {escena === 'salar' && (
+      <>
+        <circle cx="305" cy="62" r="22" fill="#fff6d6" />
+        <ellipse cx="95" cy="55" rx="38" ry="9" fill="#fff" opacity=".85" />
+        <ellipse cx="125" cy="48" rx="26" ry="8" fill="#fff" opacity=".85" />
+        <rect y="150" width="400" height="110" fill="#f7fbff" />
+        <polygon points="0,150 40,128 80,142 130,120 190,148 250,125 310,145 360,130 400,150" fill="#7f95b5" />
+        <polygon points="0,150 40,172 80,158 130,180 190,152 250,175 310,155 360,170 400,150" fill="#7f95b5" opacity=".22" />
+        <g stroke="#c9d8e8" stroke-width="1.2" fill="none">
+          {[-200, -120, -60, 0, 60, 120, 200, 280, 360, 440, 520, 600].map((x) => <path d={`M200 150 L${x} 260`} />)}
+          <path d="M0 172H400M0 196H400M0 228H400" />
+        </g>
+      </>
+    )}
+
+    {escena === 'lagunas' && (
+      <>
+        <polygon points="0,178 70,138 130,178 190,150 400,178 400,260 0,260" fill="#a4577b" opacity=".6" />
+        <polygon points="120,178 215,68 310,178" fill="#7b4b6a" />
+        <polygon points="190,97 215,68 240,97 228,92 215,103 203,92" fill="#fff" opacity=".92" />
+        <ellipse cx="200" cy="208" rx="195" ry="38" fill="#35b8b0" />
+        <ellipse cx="245" cy="212" rx="110" ry="20" fill="#f0a9bd" opacity=".75" />
+        <path d="M0 260 V228 Q100 205 200 224 T400 218 V260Z" fill="#c9733f" />
+        <g fill="#ff8fa3" stroke="#ff8fa3" stroke-width="1.6" stroke-linecap="round">
+          {[[150, 0], [172, 5], [262, -2], [286, 4]].map(([x, y]) => (
+            <g transform={`translate(${x} ${y})`}>
+              <ellipse cx="0" cy="205" rx="6" ry="3.6" stroke="none" />
+              <path d="M0 208V217M5 203Q10 193 15 197" fill="none" />
+            </g>
+          ))}
+        </g>
+      </>
+    )}
+
+    {escena === 'titicaca' && (
+      <>
+        <circle cx="200" cy="132" r="70" fill="#ffd166" opacity=".25" />
+        <circle cx="200" cy="132" r="46" fill="#ffe08a" />
+        <rect y="150" width="400" height="110" fill="#1d4a73" />
+        <path d="M0 150 Q60 105 140 150Z" fill="#2c3e50" />
+        <path d="M255 150 Q330 114 400 150Z" fill="#33475b" />
+        <g stroke="#ffd98a" stroke-width="3" stroke-linecap="round" opacity=".6">
+          <path d="M150 160H250M165 172H235M176 184H224M186 196H214" />
+        </g>
+        <path d="M40 220 Q110 242 195 218 Q190 232 112 240 Q62 240 40 220Z" fill="#c9a84c" />
+        <path d="M118 218V168L152 218Z" fill="#f4e4b0" />
+        <path d="M118 218V176L100 218Z" fill="#e6d08a" />
+      </>
+    )}
+
+    {escena === 'ciudad' && (
+      <>
+        <polygon points="0,150 120,64 200,112 285,46 400,140 400,260 0,260" fill="#d6e0ef" opacity=".75" />
+        <polygon points="285,46 262,88 276,82 286,94 298,82 312,90" fill="#fff" />
+        <polygon points="120,64 100,98 112,92 121,102 131,92 142,98" fill="#fff" opacity=".9" />
+        <rect y="238" width="400" height="22" fill="#7a3b2a" />
+        {casas.map((c) => <rect x={c.x} y={c.y} width={c.w} height={c.h} fill={c.c} rx="1.5" />)}
+        <g fill="#fff3d0" opacity=".85">
+          {casas.filter((_, i) => i % 3 === 0).map((c) => <rect x={c.x + 4} y={c.y + 5} width="3" height="3" />)}
+        </g>
+        <path d="M0 112 L400 168" stroke="#fff" stroke-width="1.3" opacity=".9" />
+        <g transform="translate(212 131)">
+          <path d="M7 0V-6" stroke="#fff" stroke-width="1.2" />
+          <rect x="0" y="0" width="14" height="10" rx="2.5" fill="#e63946" />
+          <rect x="2.5" y="2.5" width="9" height="3.5" rx="1" fill="#fff" opacity=".8" />
+        </g>
+      </>
+    )}
+
+    {escena === 'arqueologia' && (
+      <>
+        <circle cx="318" cy="66" r="24" fill="#fff4cf" opacity=".95" />
+        <polygon points="0,200 60,150 120,180 210,130 300,176 360,150 400,175 400,260 0,260" fill="#9fb7c9" opacity=".6" />
+        <rect y="204" width="400" height="56" fill="#b98a4e" />
+        <g fill="#8f7a58">
+          {[34, 58, 82, 296, 320, 344].map((x) => <rect x={x} y="168" width="9" height="40" />)}
+        </g>
+        <polygon points="40,208 70,184 330,184 360,208" fill="#8a6a3d" />
+        <path d="M138 204V112H262V204H236V152Q200 128 164 152V204Z" fill="#6f6a60" />
+        <rect x="148" y="120" width="104" height="9" fill="#8a8479" />
+        <g stroke="#b3ac9d" stroke-width="1.5" fill="none">
+          <path d="M156 124H170M180 124H194M206 124H220M230 124H244" />
+          <path d="M200 134V146" />
+        </g>
+      </>
+    )}
+
+    {escena === 'selva' && (
+      <>
+        <g fill="#0b4a2b" opacity=".6">
+          <ellipse cx="60" cy="170" rx="90" ry="70" />
+          <ellipse cx="190" cy="150" rx="100" ry="80" />
+          <ellipse cx="330" cy="165" rx="95" ry="75" />
+        </g>
+        <path d="M0 260 Q30 130 170 88 Q80 150 46 260Z" fill="#1b6b3a" />
+        <path d="M0 260 Q70 150 120 130 Q60 170 70 260Z" fill="#26874a" />
+        <path d="M400 260 Q380 120 240 84 Q330 150 358 260Z" fill="#1b6b3a" />
+        <path d="M400 260 Q330 150 285 128 Q340 175 330 260Z" fill="#26874a" />
+        <path d="M0 242 Q120 216 200 236 T400 226 V260 H0Z" fill="#2a9d8f" opacity=".85" />
+        <g opacity=".1" fill="#fff">
+          <polygon points="150,0 190,0 230,260 150,260" />
+          <polygon points="250,0 270,0 330,260 280,260" />
+        </g>
+        <ellipse cx="232" cy="120" rx="7" ry="5" fill="#e63946" />
+        <path d="M239 119l8-3" stroke="#f4a261" stroke-width="2" />
+        <path d="M226 124q-8 8-14 14" stroke="#1d6fb8" stroke-width="3" fill="none" stroke-linecap="round" />
+      </>
+    )}
+
+    {escena === 'pampa' && (
+      <>
+        <circle cx="210" cy="148" r="52" fill="#ffd166" opacity=".35" />
+        <circle cx="210" cy="148" r="34" fill="#ff8a3d" />
+        <rect y="160" width="400" height="100" fill="#e0793f" opacity=".92" />
+        <g stroke="#ffd7a0" stroke-width="2.5" opacity=".6" stroke-linecap="round">
+          <path d="M165 172H255M178 184H242M190 196H230" />
+        </g>
+        <g fill="#2f3a1e" opacity=".85">
+          <path d="M0 160Q30 130 70 160Z" />
+          <path d="M310 160Q350 126 400 160Z" />
+        </g>
+        <g stroke="#3d5a1f" stroke-width="2" stroke-linecap="round">
+          {Array.from({ length: 22 }, (_, i) => i).map((i) => (
+            <path d={`M${i * 19 + 4} 260 V${222 - ((i * 13) % 26)}`} />
+          ))}
+        </g>
+        <g fill="none" stroke="#2f3a1e" stroke-width="1.8" stroke-linecap="round">
+          <path d="M100 80q6-7 12 0q6-7 12 0M150 58q5-6 10 0q5-6 10 0M300 90q5-6 10 0q5-6 10 0" />
+        </g>
+      </>
+    )}
+
+    {escena === 'roca' && (
+      <>
+        <path d="M0 260V120L40 100L90 122L122 58L192 58L212 100L262 88L302 142L400 118V260Z" fill="#a6482a" />
+        <path d="M0 260V170L70 150L130 175L210 140L290 180L360 160L400 175V260Z" fill="#d0693a" />
+        <g stroke="#7d3219" stroke-width="1.2" opacity=".35" fill="none">
+          <path d="M20 110H80M130 75H190M130 95H200M270 105H300M60 160H120M220 155H280" />
+        </g>
+        <g fill="#2f7d3a">
+          <ellipse cx="60" cy="238" rx="80" ry="26" />
+          <ellipse cx="190" cy="246" rx="100" ry="24" />
+          <ellipse cx="330" cy="236" rx="90" ry="28" />
+        </g>
+        <g fill="#256a30">
+          <ellipse cx="120" cy="226" rx="28" ry="18" />
+          <ellipse cx="280" cy="224" rx="30" ry="18" />
+        </g>
+      </>
+    )}
+
+    {escena === 'misiones' && (
+      <>
+        <circle cx="330" cy="62" r="22" fill="#fff2c4" />
+        <rect y="206" width="400" height="54" fill="#c0603a" />
+        <rect x="126" y="112" width="148" height="98" fill="#f1e3c4" />
+        <polygon points="120,114 200,66 280,114" fill="#e6d3a6" />
+        <rect x="195" y="46" width="10" height="22" fill="#6b4a2a" />
+        <rect x="188" y="52" width="24" height="5" fill="#6b4a2a" />
+        <circle cx="200" cy="96" r="8" fill="#6b4a2a" />
+        <path d="M182 210V166Q200 146 218 166V210Z" fill="#5a3a22" />
+        <rect x="140" y="132" width="14" height="30" rx="7" fill="#8a6a42" />
+        <rect x="246" y="132" width="14" height="30" rx="7" fill="#8a6a42" />
+        <g fill="#6b4a2a">
+          {[134, 158, 242, 266].map((x) => <rect x={x} y="168" width="6" height="42" />)}
+          <rect x="130" y="162" width="144" height="8" />
+        </g>
+        <g fill="#2f7d3a" stroke="#2f7d3a" stroke-width="3" stroke-linecap="round">
+          <path d="M50 210V150M50 150Q30 148 22 160M50 150Q70 146 80 158M50 150Q50 134 58 128M350 210V158M350 158Q330 156 322 168M350 158Q370 154 380 166" fill="none" />
+        </g>
+      </>
+    )}
+
+    {escena === 'vinedo' && (
+      <>
+        <circle cx="320" cy="66" r="26" fill="#fff0c2" opacity=".95" />
+        <polygon points="0,150 70,104 140,140 210,98 290,140 360,112 400,134 400,260 0,260" fill="#6f90b8" opacity=".55" />
+        <path d="M0 160Q100 120 200 152T400 132V260H0Z" fill="#7aa35a" />
+        <path d="M0 190Q120 160 230 184T400 172V260H0Z" fill="#8dbb62" />
+        <g stroke="#3f6b2e" stroke-width="3" stroke-linecap="round" fill="none">
+          {hileras.map((i) => <path d={`M${200 + i * 8} 188 L${200 + i * 62} 260`} />)}
+        </g>
+        <g fill="#6a3a8c">
+          {[60, 118, 176, 236, 292, 340].map((x, k) => <circle cx={x} cy={236 + (k % 2) * 8} r="4" />)}
+        </g>
+      </>
+    )}
+  </svg>
+</div>
+
+<style>
+  .escena,
+  .escena svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

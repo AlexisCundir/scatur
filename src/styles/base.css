@@ -7,10 +7,12 @@
     scroll-behavior: smooth;
     overflow-x: hidden;
     font-family: var(--font-secondary);
+    font-size: var(--font-size-base);
   }
 
   body {
     font-family: var(--font-secondary);
+    color: var(--color-text);
   }
 
   /* Títulos con la tipografía primaria; el resto del texto usa la secundaria */

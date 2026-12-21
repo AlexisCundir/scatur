@@ -1,37 +1,85 @@
 /* =====================================================================
-   carousel.css — Carrusel
-   Pista y botones. Lo controla src/scripts/carousel.ts.
+   carousel.css — Carrusel coverflow (lo controla src/scripts/carousel.ts)
+   Sin JS: fila con scroll horizontal. Con JS (.cf-ready): tarjetas apiladas
+   en el centro que el script desplaza y escala.
    ===================================================================== */
+.cf-root { position: relative; padding-bottom: 8px; }
 
-/* ---------- Carousel ---------- */
-.carousel-track {
-    display: flex;
-    gap: 24px;
-    transition: transform .5s cubic-bezier(.4, 0, .2, 1);
+/* Resplandor de fondo que da profundidad */
+.cf-root::before {
+    content: '';
+    position: absolute;
+    inset: 4% 8% 14%;
+    background:
+        radial-gradient(45% 55% at 30% 50%, rgba(201, 168, 76, .16), transparent 70%),
+        radial-gradient(50% 60% at 72% 45%, rgba(26, 58, 92, .14), transparent 70%);
+    filter: blur(28px);
+    pointer-events: none;
 }
 
-.carousel-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 9999px;
-    background: var(--primary);
-    color: white;
-    border: none;
+/* --- Antes de que cargue el JS / sin JS --- */
+.cf-stage {
+    position: relative;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 4px 28px;
+    scroll-snap-type: x mandatory;
+    outline: none;
+}
+.cf-stage > * { flex: 0 0 var(--cf-w); scroll-snap-align: center; }
+.js .cf-root:not(.cf-ready) .cf-stage { visibility: hidden; }
+
+/* --- Con JS --- */
+.cf-ready .cf-stage {
+    display: block;
+    position: relative;
+    z-index: 1; /* contiene los z-index de las tarjetas para que flechas y puntos queden encima */
+    overflow: visible;
+    padding: 0;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.cf-ready .cf-stage:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 24px; }
+
+.cf-card {
+    position: absolute !important;
+    left: 50%;
+    margin-left: calc(var(--cf-w) / -2);
+    top: 20px;
+    width: var(--cf-w);
     cursor: pointer;
-    flex-shrink: 0;
+    transition: box-shadow .4s;
+    will-change: transform, opacity;
+}
+.cf-card[data-activo="true"] {
+    cursor: default;
+    box-shadow: 0 30px 70px rgba(26, 58, 92, .22);
+}
+
+/* Botones */
+.carousel-btn {
+    width: 44px; height: 44px; border-radius: 9999px;
+    background: var(--primary); color: white; border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
     box-shadow: 0 4px 20px rgba(26, 58, 92, 0.3);
     transition: background .2s, transform .2s;
 }
+.carousel-btn:hover { background: var(--primary-dark); transform: scale(1.12); }
+.cf-btn { position: absolute; top: calc(50% - 20px); z-index: 30; display: none; }
+.cf-ready .cf-btn { display: flex; }
+.cf-prev { left: 0; }
+.cf-next { right: 0; }
+@media (max-width: 767px) { .cf-btn { display: none !important; } }
 
-.carousel-btn:hover {
-    background: var(--primary-dark);
-    transform: scale(1.2);
+/* Puntos */
+.cf-dots { display: none; justify-content: center; gap: 8px; margin-top: 14px; position: relative; z-index: 30; }
+.cf-ready .cf-dots { display: flex; }
+.cf-dot {
+    width: 8px; height: 8px; border-radius: 9999px; border: 0; padding: 0; cursor: pointer;
+    background: rgba(26, 58, 92, .22);
+    transition: width .3s, background .3s;
 }
-
-.cbtn:hover {
-    background: var(--primary-dark);
-    transform: scale(1.2);
-}
+.cf-dot.active { width: 26px; background: var(--gold); }

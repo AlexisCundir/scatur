@@ -21,11 +21,13 @@
 @import "./components/carousel.css" layer(components);
 @import "./components/cards.css" layer(components);
 @import "./components/forms.css" layer(components);
+@import "./components/asistente.css" layer(components);
 @import "./components/contact.css" layer(components);
 @import "./components/newsletter.css" layer(components);
 @import "./components/footer.css" layer(components);
 @import "./components/ui.css" layer(components);
 @import "./components/mascota.css" layer(components);
+@import "./components/mi-viaje.css" layer(components);
 
 @import "./pages/paquetes.css" layer(components);
 @import "./pages/paquete-detalle.css" layer(components);

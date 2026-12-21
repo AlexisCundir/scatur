@@ -1,0 +1,61 @@
+---
+// =====================================================================
+// visa.astro — Página de Asesoramiento en Visa
+// Qué hace: explica el servicio y muestra el asistente paso a paso con Scaturito.
+// Las preguntas se editan en src/data/consultas.ts (consulta "visa").
+// =====================================================================
+import Layout from "@/layouts/Layout.astro";
+import { imagenes } from "@/data/imagenes";
+import PageHero from "@/components/layout/PageHero.astro";
+import Breadcrumb from "@/components/layout/Breadcrumb.astro";
+import AsistenteConsulta from "@/components/ui/AsistenteConsulta.astro";
+---
+
+<Layout
+  titulo="Asesoramiento en Visa – Scatur"
+  descripcion="Te guiamos en el trámite de tu visa con SCATUR. Responde unas preguntas y te atendemos por WhatsApp."
+>
+  <PageHero
+    eyebrow="Sin contratiempos"
+    titulo="Asesoramiento en Visa"
+    subtitulo="Cuéntanos a dónde viajas y te orientamos por WhatsApp"
+    imagen={imagenes.paginas.visa}
+    alto
+  />
+  <Breadcrumb items={[{ texto: "Servicios" }, { texto: "Asesoramiento en Visa" }]} />
+
+  <section class="py-16 px-5 bg-white">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+      <div class="lg:col-span-2" data-reveal="from-left">
+        <p class="section-label mb-4">Cómo funciona</p>
+        <h2 class="heading-display text-3xl md:text-4xl font-semibold mb-8">
+          Tu visa en <strong class="font-bold">3 pasos</strong>
+        </h2>
+        <div class="space-y-6">
+          <div class="paso-item">
+            <span class="paso-num">1</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">
+              Dinos el país de destino y el motivo del viaje.
+            </p>
+          </div>
+          <div class="paso-item">
+            <span class="paso-num">2</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">
+              Se abre WhatsApp con tu consulta ya redactada; solo presiona “Enviar”.
+            </p>
+          </div>
+          <div class="paso-item">
+            <span class="paso-num">3</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">
+              Un asesor de SCATUR te explica requisitos, costos y tiempos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3" data-reveal="from-right">
+        <AsistenteConsulta consulta="visa" />
+      </div>
+    </div>
+  </section>
+</Layout>

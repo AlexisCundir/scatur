@@ -1,0 +1,85 @@
+---
+// =====================================================================
+// PaqueteCard.astro — Ficha de un paquete en /paquetes
+// Props: p (Paquete), indice (para el retraso de la animación de entrada).
+// Atributos data-*: los usan scripts/paquetes.ts (filtros) y
+//   scripts/viaje/ (cotizador "Mi viaje": botón Agregar y arrastrar).
+// =====================================================================
+import Icon from '@/components/Icon.astro';
+import ImagenPaquete from '@/components/ui/ImagenPaquete.astro';
+import { url } from '@/utils/url';
+import { normalizar } from '@/utils/texto';
+import { REGIONES, etiquetaDuracion, grupoDuracion, type Paquete } from '@/data/paquetes';
+
+interface Props {
+  p: Paquete;
+  indice?: number;
+}
+const { p, indice = 0 } = Astro.props;
+
+const regionesTexto = p.regiones.map((r) => REGIONES[r]).join(' · ');
+const MAX_DESTINOS = 4;
+const destinos = p.destinos.slice(0, MAX_DESTINOS);
+const restantes = p.destinos.length - destinos.length;
+// Texto que usa el buscador (sin tildes ni mayúsculas)
+const buscable = normalizar(
+  [p.titulo, p.codigo ?? '', p.resumen, ...p.destinos, ...p.temas, regionesTexto].join(' '),
+);
+---
+
+<article
+  class="pkg-card"
+  data-paquete-card
+  data-mascota-lugares={p.destinos.join('|')}
+  data-mascota-regiones={p.regiones.join(',')}
+  data-slug={p.slug}
+  data-linea={p.linea}
+  data-regiones={p.regiones.join(',')}
+  data-duracion={grupoDuracion(p)}
+  data-q={buscable}
+  data-reveal="up"
+  data-reveal-delay={(indice % 3) * 80}
+>
+  <div class="pkg-card-img">
+    <ImagenPaquete paquete={p} />
+    <span class="duration-badge">{etiquetaDuracion(p)}</span>
+    <span class={`linea-badge linea-${p.linea}`}>{p.codigo ?? 'Nacional'}</span>
+    <span class="drag-hint" data-arrastrar aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>
+      Arrastra
+    </span>
+  </div>
+
+  <div class="pkg-card-body">
+    <p class="pkg-card-code">{regionesTexto}</p>
+    <h3 class="pkg-card-title">
+      <a href={url(`/paquetes/${p.slug}`)}>{p.titulo}</a>
+    </h3>
+    <p class="text-sm text-gray-500 leading-relaxed mb-3">{p.resumen}</p>
+
+    <div class="dest-pills">
+      {destinos.map((d) => (
+        <span class="dest-pill">
+          <Icon name="pin-solid" class="w-2.5 h-2.5 text-(--gold)" />
+          {d}
+        </span>
+      ))}
+      {restantes > 0 && <span class="dest-pill">+{restantes}</span>}
+    </div>
+
+    <div class="incl-chips">
+      {p.temas.slice(0, 3).map((t) => <span class="incl-chip">{t}</span>)}
+    </div>
+
+    <div class="pkg-card-footer">
+      <a href={url(`/paquetes/${p.slug}`)} class="btn-ver-mas">
+        Ver más
+        <Icon name="chevron-right" class="w-3.5 h-3.5" />
+      </a>
+      <button type="button" class="btn-agregar" data-agregar data-slug={p.slug} aria-pressed="false">
+        <span class="btn-agregar-ico" aria-hidden="true">+</span>
+        <span class="btn-agregar-txt">Agregar</span>
+      </button>
+    </div>
+  </div>
+</article>

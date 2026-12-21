@@ -16,8 +16,7 @@
 .page-hero-bg {
     position: absolute;
     inset: -10% -5%;
-    background:
-        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800&q=85') center/cover no-repeat;
+    background: #0f2540 center/cover no-repeat; /* la imagen viene de data/imagenes.ts */
     will-change: transform;
 }
 

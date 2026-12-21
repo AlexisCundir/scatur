@@ -1,0 +1,81 @@
+---
+// =====================================================================
+// MiViaje.astro — Cotizador "Mi viaje" (pestaña lateral + panel + zona de soltar)
+// Dónde va: en /paquetes y /paquetes/[slug] (una sola vez por página).
+// Qué hace: solo dibuja el HTML. La lógica vive en src/scripts/viaje/.
+//   · Pestaña fija al borde derecho con el contador.
+//   · Panel lateral con la lista, el resumen y el botón de WhatsApp.
+//   · Zona de soltar: aparece al arrastrar una tarjeta de paquete.
+// Datos: emite un JSON mínimo con TODOS los paquetes (el script no importa
+//        el catálogo completo, así el JS del navegador pesa muy poco).
+// =====================================================================
+import { paquetes } from '@/data/paquetes';
+import { enlaceWhatsApp, site } from '@/data/site';
+import { url } from '@/utils/url';
+
+const indice = paquetes.map(({ slug, titulo, codigo, linea, dias, noches }) => ({
+  slug, titulo, codigo, linea, dias, noches,
+}));
+---
+
+<div
+  id="mi-viaje"
+  data-base-detalle={url('/paquetes')}
+  data-wa={enlaceWhatsApp()}
+  data-endpoint={site.cotizadorEndpoint}
+>
+  <button type="button" class="mv-tab" aria-expanded="false" aria-controls="mv-panel" data-mv-abrir>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><rect x="3" y="7" width="18" height="13" rx="3" /><path d="M3 13h18M10 13v2h4v-2" />
+    </svg>
+    <span class="mv-tab-label">Mi viaje</span>
+    <span class="mv-count" data-mv-count aria-live="polite" aria-label="paquetes en mi viaje">0</span>
+  </button>
+
+  <div class="mv-drop" data-mv-zona aria-hidden="true">
+    <div class="mv-drop-caja">
+      <img src={url('/mascota/scaturito-mapa.webp')} alt="" width="110" height="110" draggable="false" />
+      <strong>Suéltalo aquí</strong>
+      <span>y se suma a Mi viaje</span>
+    </div>
+  </div>
+
+  <div class="mv-backdrop" data-mv-cerrar></div>
+
+  <aside class="mv-panel" id="mv-panel" role="dialog" aria-label="Mi viaje" inert>
+    <header class="mv-head">
+      <div>
+        <p class="mv-eyebrow">Tu cotización</p>
+        <h2>Mi viaje</h2>
+      </div>
+      <button type="button" class="mv-cerrar" data-mv-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </header>
+
+    <p class="mv-regla">
+      Elige <b>un programa Bolivia SB</b> (viaje completo) o <b>combina varios paquetes nacionales</b>.
+    </p>
+
+    <div class="mv-cuerpo">
+      <p class="mv-vacio" data-mv-vacio>
+        Aún no has agregado nada. Arrastra una tarjeta hasta aquí o usa el botón <b>Agregar</b>.
+      </p>
+      <ul class="mv-lista" data-mv-lista></ul>
+    </div>
+
+    <div class="mv-pie" data-mv-pie hidden>
+      <p class="mv-resumen" data-mv-resumen></p>
+      <a class="mv-wa" data-mv-wa href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      <button type="button" class="mv-vaciar" data-mv-vaciar>Vaciar mi viaje</button>
+      <p class="mv-nota">Es una solicitud de cotización: un asesor te responde con precio y disponibilidad.</p>
+    </div>
+  </aside>
+
+  <div class="mv-toast" data-mv-toast role="status" aria-live="polite">
+    <span data-mv-toast-txt></span>
+    <button type="button" data-mv-toast-accion hidden></button>
+  </div>
+
+  <script type="application/json" id="mv-indice" set:html={JSON.stringify(indice)} />
+</div>

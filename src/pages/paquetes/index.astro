@@ -1,293 +1,125 @@
 ---
 // =====================================================================
-// paquetes/index.astro — Página /paquetes (listado con filtros)
-// Qué hace: lee el catálogo de src/data/paquetes.ts, dibuja una ficha por
-//           paquete y los filtros (duración, tipo, destino) que SOLO
-//           muestran opciones que existen en el catálogo.
-// Flujo de datos: paquetes.ts → (este archivo) → HTML con data-attributes
-//                 → el script del final oculta/muestra fichas al filtrar.
+// paquetes/index.astro — Página /paquetes
+// Qué hace: lee src/data/paquetes.ts y dibuja DOS secciones:
+//   1) Programas Bolivia SB (se elige uno)
+//   2) Paquetes Nacionales agrupados por región (se combinan)
+// Filtros y buscador: src/scripts/paquetes.ts.  Cotizador: MiViaje.astro.
 // =====================================================================
 import Layout from "@/layouts/Layout.astro";
+import { imagenes } from "@/data/imagenes";
 import PageHero from "@/components/layout/PageHero.astro";
 import Breadcrumb from "@/components/layout/Breadcrumb.astro";
+import PaqueteCard from "@/components/cards/PaqueteCard.astro";
+import MiViaje from "@/components/ui/MiViaje.astro";
 import Icon from "@/components/Icon.astro";
-import { url } from "@/utils/url";
+import { paquetes, LINEAS, REGIONES, NOMBRES_DURACION, grupoDuracion, type RegionId } from "@/data/paquetes";
 
-import {
-  paquetes,
-  TIPOS,
-  NOMBRES_DURACION,
-  etiquetaDuracion,
-  grupoDuracion,
-  idDestino,
-} from "@/data/paquetes";
-import { enlaceWhatsApp } from "@/data/site";
-
-// 1) Opciones de filtro calculadas desde los datos (sin repetir)
-const duraciones = ["1dia", "1-3dias", "3mas"].filter((d) =>
-  paquetes.some((p) => grupoDuracion(p) === d),
-);
-const tipos = (Object.keys(TIPOS) as (keyof typeof TIPOS)[]).filter((t) =>
-  paquetes.some((p) => p.tipo === t),
-);
-const destinos = [...new Set(paquetes.flatMap((p) => p.destinos))];
+const sb = paquetes.filter((p) => p.linea === "sb");
+const nacionales = paquetes.filter((p) => p.linea === "nacional");
+const regionesNac = (Object.keys(REGIONES) as RegionId[])
+  .map((id) => ({ id, nombre: REGIONES[id], items: nacionales.filter((p) => p.regiones[0] === id) }))
+  .filter((r) => r.items.length);
+const regionesFiltro = (Object.keys(REGIONES) as RegionId[]).filter((id) => paquetes.some((p) => p.regiones.includes(id)));
+const duraciones = ["1dia", "1-3dias", "3mas"].filter((d) => paquetes.some((p) => grupoDuracion(p) === d));
 ---
 
 <Layout
   titulo="Paquetes Turísticos – Scatur"
-  descripcion="Paquetes turísticos por Bolivia: Uyuni, La Paz, Copacabana, Rurrenabaque y más. Filtra por duración, tipo de viaje y destino."
+  descripcion="Programas Bolivia SB y paquetes nacionales: La Paz, Uyuni, Titicaca, Amazonía, Santa Cruz y Tarija. Arma tu viaje y pide tu cotización."
 >
   <PageHero
-    eyebrow="Descubre Bolivia y el mundo"
+    eyebrow="Descubre Bolivia"
     titulo="Paquetes Turísticos"
-    subtitulo="Experiencias diseñadas para cada tipo de viajero"
-    imagen="https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=1800&q=85"
+    subtitulo="Elige un programa completo o combina escapadas nacionales"
+    imagen={imagenes.paginas.paquetes}
     alto
   />
   <Breadcrumb items={[{ texto: "Paquetes Turísticos" }]} />
 
-  <!-- ============================================================
-       Start: Filter Bar (sticky)
-  ============================================================ -->
   <div class="filter-bar-wrap" id="filter-bar">
-    <div class="max-w-6xl mx-auto">
-      <!-- Fila 1: duración + tipo -->
-      <div class="flex flex-wrap items-center gap-3 mb-3">
-        <span class="filter-group-label">Duración</span>
-        <button
-          class="filter-pill active"
-          data-filter="duracion"
-          data-value="todos"
-          onclick="setFilter('duracion','todos',this)"
-        >
-          Todos
-        </button>
-        {duraciones.map((d) => (
-          <button
-            class="filter-pill"
-            data-filter="duracion"
-            data-value={d}
-            onclick={`setFilter('duracion','${d}',this)`}
-          >
-            {NOMBRES_DURACION[d]}
-          </button>
-        ))}
-
-        <div class="w-px h-5 bg-gray-200 hidden md:block mx-1"></div>
-
-        <span class="filter-group-label">Tipo</span>
-        {tipos.map((t) => (
-          <button
-            class={`filter-pill ${TIPOS[t].pill}`}
-            data-filter="tipo"
-            data-value={t}
-            onclick={`toggleType('${t}',this)`}
-          >
-            <span
-              style={`width:8px;height:8px;border-radius:9999px;background:${TIPOS[t].punto};display:inline-block;flex-shrink:0;`}
-            ></span>
-            {TIPOS[t].label}
-          </button>
-        ))}
-
+    <div class="max-w-6xl mx-auto filter-stack">
+      <div class="filter-row">
+        <label class="search-box">
+          <Icon name="search" class="w-4 h-4 text-(--muted)" />
+          <input id="buscar" type="search" placeholder="Buscar destino, paquete o código…" autocomplete="off" />
+        </label>
+        <span class="filter-group-label">Línea</span>
+        <button class="filter-pill active" data-filtro="linea" data-valor="todos">Todos</button>
+        <button class="filter-pill" data-filtro="linea" data-valor="sb">{LINEAS.sb.corto}</button>
+        <button class="filter-pill" data-filtro="linea" data-valor="nacional">{LINEAS.nacional.corto}</button>
         <div class="flex items-center gap-3 ml-auto">
-          <button
-            class="clear-btn hidden"
-            id="clear-btn"
-            onclick="clearFilters()"
-          >
-            ✕ Limpiar
-          </button>
-          <span class="results-count">
-            Mostrando <span id="count-shown">{paquetes.length}</span> paquetes
-          </span>
+          <button class="clear-btn hidden" id="clear-btn">✕ Limpiar</button>
+          <span class="results-count">Mostrando <span id="count-shown">{paquetes.length}</span> paquetes</span>
         </div>
       </div>
-
-      <!-- Fila 2: destino -->
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="filter-group-label">Destino</span>
-        {destinos.map((d) => (
-          <button
-            class="filter-pill"
-            data-filter="destino"
-            data-value={idDestino(d)}
-            onclick={`toggleDestino('${idDestino(d)}',this)`}
-          >
-            {d}
-          </button>
-        ))}
+      <div class="filter-row filter-scroll">
+        <span class="filter-group-label">Región</span>
+        {regionesFiltro.map((id) => <button class="filter-pill" data-filtro="region" data-valor={id}>{REGIONES[id]}</button>)}
+        <span class="filter-sep"></span>
+        <span class="filter-group-label">Duración</span>
+        <button class="filter-pill active" data-filtro="duracion" data-valor="todos">Todas</button>
+        {duraciones.map((d) => <button class="filter-pill" data-filtro="duracion" data-valor={d}>{NOMBRES_DURACION[d]}</button>)}
       </div>
     </div>
   </div>
-  <!-- End: Filter Bar -->
 
-  <!-- ============================================================
-       Start: Packages Grid
-  ============================================================ -->
-  <section class="py-14 px-5 bg-white">
+  <section class="pt-10 px-5 bg-white">
     <div class="max-w-6xl mx-auto">
-      <div
-        id="cards-grid"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"
-      >
-        <!-- Sin resultados (oculto por defecto) -->
-        <div class="empty-state" id="empty-state">
-          <div class="empty-icon">
-            <Icon name="search" class="w-7 h-7 text-(--muted)" />
-          </div>
-          <h3
-            class="text-primary font-semibold text-base mb-1"
-           
-          >
-            Sin resultados
-          </h3>
-          <p class="text-sm text-gray-400 mb-4">
-            No hay paquetes que coincidan con los filtros seleccionados.
-          </p>
-          <button
-            onclick="clearFilters()"
-            class="text-primary text-sm font-medium underline underline-offset-4"
-           
-          >
-            Limpiar filtros
-          </button>
-        </div>
-
-        <!-- Una ficha por paquete -->
-        {paquetes.map((p, i) => (
-          <article
-            class="pkg-card"
-            data-duracion={grupoDuracion(p)}
-            data-tipo={p.tipo}
-            data-destinos={p.destinos.map(idDestino).join(",")}
-            data-reveal="up"
-            data-reveal-delay={(i % 3) * 80}
-          >
-            <div class="pkg-card-img">
-              <img src={p.imagen} alt={p.titulo} loading="lazy" />
-              <span class="duration-badge">{etiquetaDuracion(p)}</span>
-              <span class={`type-badge ${TIPOS[p.tipo].badge}`}>
-                {TIPOS[p.tipo].label}
-              </span>
-            </div>
-            <div class="pkg-card-body">
-              {p.codigo && <p class="pkg-card-code">{p.codigo}</p>}
-              <h2 class="pkg-card-title">{p.titulo}</h2>
-              <p class="text-sm text-gray-500 leading-relaxed mb-3">
-                {p.resumen}
-              </p>
-              <div class="dest-pills">
-                {p.destinos.map((d) => (
-                  <span class="dest-pill">
-                    <Icon name="pin-solid" class="w-2.5 h-2.5 text-(--gold)" />
-                    {d}
-                  </span>
-                ))}
-              </div>
-              {p.incluyeChips && (
-                <div class="incl-chips">
-                  {p.incluyeChips.map((c) => (
-                    <span class="incl-chip">{c}</span>
-                  ))}
-                </div>
-              )}
-              <div class="pkg-card-footer">
-                <a href={url(`/paquetes/${p.slug}`)} class="btn-ver-mas">
-                  Ver más
-                  <Icon name="chevron-right" class="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={enlaceWhatsApp(
-                    `Hola! Me interesa el paquete: ${p.titulo}. ¿Podrían darme más información?`,
-                  )}
-                  target="_blank"
-                  rel="noopener"
-                  class="btn-wa-card"
-                >
-                  <Icon name="whatsapp" class="w-4 h-4 opacity-60" />
-                  Consultar
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+      <div class="mv-intro" data-reveal="up">
+        <strong>Arma tu viaje.</strong> Arrastra las tarjetas hasta la pestaña <b>Mi viaje</b> (o usa «Agregar») y pide tu cotización por WhatsApp.
       </div>
     </div>
   </section>
+
+  <section class="py-12 px-5 bg-white" data-grupo>
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-8" data-reveal="from-left">
+        <p class="section-label mb-3">Viajes completos</p>
+        <h2 class="heading-display text-3xl md:text-4xl font-semibold">Programas <strong class="font-bold">Bolivia SB</strong></h2>
+        <p class="text-sm text-gray-500 mt-2 max-w-2xl">{LINEAS.sb.descripcion}</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        {sb.map((p, i) => <PaqueteCard p={p} indice={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 px-5" style="background:var(--off-white);" data-grupo>
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-8" data-reveal="from-left">
+        <p class="section-label mb-3">Escapadas por región</p>
+        <h2 class="heading-display text-3xl md:text-4xl font-semibold">Paquetes <strong class="font-bold">Nacionales</strong></h2>
+        <p class="text-sm text-gray-500 mt-2 max-w-2xl">{LINEAS.nacional.descripcion}</p>
+      </div>
+      {regionesNac.map((r) => (
+        <div class="mb-10" data-grupo>
+          <h3 class="region-titulo">{r.nombre}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            {r.items.map((p, i) => <PaqueteCard p={p} indice={i} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-5 pb-16 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon"><Icon name="search" class="w-7 h-7 text-(--muted)" /></div>
+        <h3 class="text-primary font-semibold text-base mb-1">Sin resultados</h3>
+        <p class="text-sm text-gray-400 mb-4">No hay paquetes que coincidan con tu búsqueda.</p>
+        <button id="empty-clear" class="text-primary text-sm font-medium underline underline-offset-4">Limpiar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <MiViaje />
 </Layout>
 
-<script is:inline>
-  // ---- Estado de los filtros ----
-  let activeDuracion = "todos"; // una sola opción
-  let activeTypes = new Set(); // varias opciones
-  let activeDestinos = new Set(); // varias opciones
-
-  // Muestra solo las fichas que cumplen TODOS los grupos de filtros
-  function updateCards() {
-    let shown = 0;
-    document.querySelectorAll(".pkg-card").forEach((card) => {
-      const destinos = card.dataset.destinos.split(",");
-      const okDur =
-        activeDuracion === "todos" || card.dataset.duracion === activeDuracion;
-      const okTipo =
-        activeTypes.size === 0 || activeTypes.has(card.dataset.tipo);
-      const okDest =
-        activeDestinos.size === 0 ||
-        destinos.some((d) => activeDestinos.has(d));
-      const visible = okDur && okTipo && okDest;
-      card.style.display = visible ? "" : "none";
-      if (visible) shown++;
-    });
-    document.getElementById("count-shown").textContent = shown;
-    document
-      .getElementById("empty-state")
-      .classList.toggle("show", shown === 0);
-    const hayFiltros =
-      activeDuracion !== "todos" ||
-      activeTypes.size > 0 ||
-      activeDestinos.size > 0;
-    document
-      .getElementById("clear-btn")
-      .classList.toggle("hidden", !hayFiltros);
-  }
-
-  function setFilter(group, value, btn) {
-    activeDuracion = value;
-    document
-      .querySelectorAll('[data-filter="duracion"]')
-      .forEach((p) => p.classList.remove("active"));
-    btn.classList.add("active");
-    updateCards();
-  }
-
-  function toggleIn(conjunto, value, btn) {
-    conjunto.has(value) ? conjunto.delete(value) : conjunto.add(value);
-    btn.classList.toggle("active", conjunto.has(value));
-    updateCards();
-  }
-  const toggleType = (value, btn) => toggleIn(activeTypes, value, btn);
-  const toggleDestino = (value, btn) => toggleIn(activeDestinos, value, btn);
-
-  function clearFilters() {
-    activeDuracion = "todos";
-    activeTypes.clear();
-    activeDestinos.clear();
-    document
-      .querySelectorAll(".filter-pill")
-      .forEach((p) => p.classList.remove("active"));
-    document.querySelector('[data-value="todos"]').classList.add("active");
-    updateCards();
-  }
-
-  // Sombra de la barra de filtros cuando queda pegada arriba
-  window.addEventListener(
-    "scroll",
-    () => {
-      document
-        .getElementById("filter-bar")
-        .classList.toggle("stuck", window.scrollY > 200);
-    },
-    { passive: true },
-  );
+<script>
+  import { initPaquetes } from "@/scripts/paquetes";
+  import { initMiViaje } from "@/scripts/viaje";
+  initPaquetes();
+  initMiViaje();
 </script>

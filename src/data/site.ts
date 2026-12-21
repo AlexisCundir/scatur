@@ -27,7 +27,11 @@ export const site = {
   },
 
   // Imagen de la mascota (se coloca en /public/mascota/). Cambiar el nombre si el archivo es otro.
-  mascotaSrc: '/mascota/scaturito.gif',
+  // Cotizador "Mi viaje": URL del sistema (Nest/Next) que recibirá la cotización en JSON (POST).
+  // Vacío = solo se abre WhatsApp. Ejemplo: 'https://api.scatur.com/cotizaciones'
+  cotizadorEndpoint: '',
+
+  mascotaSrc: '/mascota/mascota.svg',
 };
 
 // Enlace directo a WhatsApp con un mensaje opcional ya escrito
@@ -37,13 +41,13 @@ export function enlaceWhatsApp(mensaje = ''): string {
 }
 
 // Servicios: menú "Servicios" (Header), lista del Footer y tarjetas del carrusel de inicio.
-// Cruceros y Visa aún no tienen página propia: por ahora van a /contacto.
 export interface Servicio {
   nombre: string;
   href: string;
   icono: IconName;
   /** Texto corto de la tarjeta de inicio. */
   descripcion: string;
+  /** Icono de colores (archivo de /public/iconos/) para la tarjeta de inicio. El menú sigue usando `icono`. */
   imagen?: string;
 }
 
@@ -52,36 +56,36 @@ export const servicios: Servicio[] = [
     nombre: 'Paquetes Turísticos',
     href: '/paquetes',
     icono: 'package',
-    descripcion: 'Experiencias personalizadas desde un día hasta circuitos internacionales.',
     imagen: 'agencia-de-viajes-y-turismo.svg',
+    descripcion: 'Experiencias personalizadas desde un día hasta circuitos internacionales.',
   },
   {
     nombre: 'Boletos Aéreos',
     href: '/boletos-aereos',
     icono: 'plane',
-    descripcion: 'Vuelos nacionales e internacionales a las mejores tarifas del mercado.',
     imagen: 'companias-aereas.svg',
+    descripcion: 'Vuelos nacionales e internacionales a las mejores tarifas del mercado.',
   },
   {
     nombre: 'Cruceros',
-    href: '/contacto',
+    href: '/cruceros',
     icono: 'ship',
-    descripcion: 'Reserva todo tipo de cruceros en el destino que prefieras.',
     imagen: 'crucero.svg',
+    descripcion: 'Reserva todo tipo de cruceros en el destino que prefieras.',
   },
   {
     nombre: 'Asistencia al Viajero',
     href: '/asistencia-viajero',
     icono: 'shield',
-    descripcion: 'Cobertura y soporte integral para viajar con total tranquilidad.',
     imagen: 'seguro-de-asistencia-al-viajero.svg',
+    descripcion: 'Cobertura y soporte integral para viajar con total tranquilidad.',
   },
   {
     nombre: 'Asesoramiento en Visa',
-    href: '/contacto',
+    href: '/visa',
     icono: 'credit-card',
-    descripcion: 'Te guiamos en el proceso de visas para que no tengas contratiempos.',
     imagen: 'embajadas.svg',
+    descripcion: 'Te guiamos en el proceso de visas para que no tengas contratiempos.',
   },
 ];
 
