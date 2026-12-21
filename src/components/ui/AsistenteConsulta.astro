@@ -1,0 +1,55 @@
+---
+// =====================================================================
+// AsistenteConsulta.astro — Consulta paso a paso con Scaturito
+// Qué hace: una pregunta por pantalla con opciones tocables, barra de progreso
+//           y resumen final que abre WhatsApp con el mensaje ya redactado.
+// Las preguntas se editan en src/data/consultas.ts (no aquí).
+// Uso: <AsistenteConsulta consulta="boletos" />
+// El comportamiento está en src/scripts/consulta.ts
+// =====================================================================
+import { consultas, type ConsultaId } from "@/data/consultas";
+import { mascotaConfig } from "@/data/mascota";
+import { site, enlaceWhatsApp } from "@/data/site";
+import { url } from "@/utils/url";
+
+interface Props { consulta: ConsultaId }
+const { consulta } = Astro.props;
+const datos = consultas[consulta];
+const avatar = url(mascotaConfig.spritesPorEstado.talking ?? mascotaConfig.spritesPorEstado.idle ?? site.mascotaSrc);
+const config = { ...datos, numero: site.whatsappNumero };
+---
+
+<div class="asist form-card" data-asistente={consulta}>
+  <script type="application/json" data-asist-config set:html={JSON.stringify(config)} />
+
+  <div class="asist-barra" aria-hidden="true"><span data-asist-progreso></span></div>
+  <p class="asist-contador" data-asist-contador></p>
+
+  <div class="asist-cabeza">
+    <img class="asist-avatar" src={avatar} alt="" width="64" height="64" />
+    <div class="asist-globo" aria-live="polite">
+      <h3 data-asist-pregunta></h3>
+      <p data-asist-ayuda></p>
+    </div>
+  </div>
+
+  <div class="asist-cuerpo" data-asist-cuerpo></div>
+
+  <div class="asist-pie">
+    <button type="button" class="asist-atras" data-asist-atras hidden>← Atrás</button>
+    <button type="button" class="asist-omitir" data-asist-omitir hidden>Omitir</button>
+    <button type="button" class="asist-seguir" data-asist-seguir hidden>Continuar</button>
+  </div>
+
+  <noscript>
+    <p class="text-sm text-gray-600">
+      Activa JavaScript para usar el asistente o escríbenos directo por
+      <a href={enlaceWhatsApp(datos.saludo)} class="underline">WhatsApp</a>.
+    </p>
+  </noscript>
+</div>
+
+<script>
+  import { initConsultas } from "@/scripts/consulta";
+  initConsultas();
+</script>

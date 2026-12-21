@@ -49,6 +49,8 @@ export const imagenes = {
     nosotros: AVION,
     boletos: AVION,
     asistencia: AVION,
+    cruceros: SALAR,       // TODO(SCATUR): foto de crucero
+    visa: AVION,           // TODO(SCATUR): foto para visa
     paquetes: SALAR,
   },
 

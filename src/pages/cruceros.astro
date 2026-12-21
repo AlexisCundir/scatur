@@ -1,0 +1,61 @@
+---
+// =====================================================================
+// cruceros.astro — Página de Cruceros
+// Qué hace: explica el servicio y muestra el asistente paso a paso con Scaturito.
+// Las preguntas se editan en src/data/consultas.ts (consulta "cruceros").
+// =====================================================================
+import Layout from "@/layouts/Layout.astro";
+import { imagenes } from "@/data/imagenes";
+import PageHero from "@/components/layout/PageHero.astro";
+import Breadcrumb from "@/components/layout/Breadcrumb.astro";
+import AsistenteConsulta from "@/components/ui/AsistenteConsulta.astro";
+---
+
+<Layout
+  titulo="Cruceros – Scatur"
+  descripcion="Reserva cruceros por el Caribe, el Mediterráneo, Alaska y más con SCATUR. Responde unas preguntas y te atendemos por WhatsApp."
+>
+  <PageHero
+    eyebrow="Navega el mundo"
+    titulo="Cruceros"
+    subtitulo="Elige tu ruta tocando unas opciones y te respondemos por WhatsApp"
+    imagen={imagenes.paginas.cruceros}
+    alto
+  />
+  <Breadcrumb items={[{ texto: "Servicios" }, { texto: "Cruceros" }]} />
+
+  <section class="py-16 px-5 bg-white">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+      <div class="lg:col-span-2" data-reveal="from-left">
+        <p class="section-label mb-4">Cómo funciona</p>
+        <h2 class="heading-display text-3xl md:text-4xl font-semibold mb-8">
+          Tu crucero en <strong class="font-bold">3 pasos</strong>
+        </h2>
+        <div class="space-y-6">
+          <div class="paso-item">
+            <span class="paso-num">1</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">
+              Elige la zona, la duración y una fecha aproximada.
+            </p>
+          </div>
+          <div class="paso-item">
+            <span class="paso-num">2</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">
+              Se abre WhatsApp con tu consulta ya redactada; solo presiona “Enviar”.
+            </p>
+          </div>
+          <div class="paso-item">
+            <span class="paso-num">3</span>
+            <p class="text-sm text-gray-600 leading-relaxed pt-1">
+              Un asesor de SCATUR te propone navieras, itinerarios y tarifas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3" data-reveal="from-right">
+        <AsistenteConsulta consulta="cruceros" />
+      </div>
+    </div>
+  </section>
+</Layout>
