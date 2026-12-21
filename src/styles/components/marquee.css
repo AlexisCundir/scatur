@@ -31,9 +31,10 @@
 
 .marquee-track {
     display: flex;
-    gap: 52px;
     align-items: center;
-    animation: marquee 20s linear infinite;
+    --separacion: 52px;
+    gap: var(--separacion);
+    animation: marquee 30s linear infinite;
     width: max-content;
 }
 
@@ -46,12 +47,16 @@
         transform: translateX(0);
     }
 
+    /* Recorrido = exactamente UNA copia de la lista (ancho de la cinta + 1 separación) / nº de copias.
+       Así el reinicio es idéntico al punto de partida y no se nota el salto. */
     to {
-        transform: translateX(-60.5%);
+        transform: translateX(calc(-1 * (100% + var(--separacion)) / var(--copias, 4)));
     }
 }
 
 .partner-logo {
+    width: 150px;
+    height: 64px;
     filter: grayscale(40%) opacity(0.72);
     transition: filter .35s, transform .35s;
 }
@@ -59,4 +64,10 @@
 .partner-logo:hover {
     filter: grayscale(0%) opacity(1);
     transform: scale(1.07);
+}
+
+.partner-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
 }

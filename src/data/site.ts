@@ -31,7 +31,7 @@ export const site = {
   // Vacío = solo se abre WhatsApp. Ejemplo: 'https://api.scatur.com/cotizaciones'
   cotizadorEndpoint: '',
 
-  mascotaSrc: '/mascota/mascota.svg',
+  mascotaSrc: '/mascota/scaturito-reposo.webp',
 };
 
 // Enlace directo a WhatsApp con un mensaje opcional ya escrito

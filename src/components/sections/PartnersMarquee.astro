@@ -2,8 +2,8 @@
 // =====================================================================
 // PartnersMarquee.astro — Cinta infinita de logos de aliados
 // Props: aliados (ver src/data/aliados.ts), titulo (texto sobre la cinta)
-// La lista se dibuja 3 veces para que la animación CSS (marquee.css) no tenga
-// saltos; las copias son decorativas (aria-hidden). No requiere JavaScript.
+// La lista se dibuja varias veces (COPIAS) para que la animación CSS (marquee.css) no tenga
+// saltos ni huecos en pantallas anchas; las copias son decorativas (aria-hidden). No requiere JavaScript.
 // =====================================================================
 import type { Aliado } from '@/data/types';
 import { url } from '@/utils/url';
@@ -13,17 +13,18 @@ interface Props {
   titulo?: string;
 }
 const { aliados, titulo = 'Empresas que confían en nosotros' } = Astro.props;
-const copias = [0, 1, 2];
+const COPIAS = 4; // el CSS recibe este número en --copias para calcular el recorrido exacto
+const copias = Array.from({ length: COPIAS }, (_, i) => i);
 ---
 
 <section class="py-12 px-4 border-b border-gray-100">
   <p class="text-center text-[11px] uppercase tracking-[0.25em] text-gray-400 mb-8">{titulo}</p>
   <div class="marquee-wrapper">
-    <div class="marquee-track">
+    <div class="marquee-track" style={`--copias:${COPIAS}`}>
       {copias.map((copia) =>
         aliados.map((a) => (
           <div
-            class="partner-logo flex items-center gap-2 shrink-0 w-1/12 h-full p-2"
+            class="partner-logo flex items-center shrink-0 p-2"
             aria-hidden={copia > 0 ? 'true' : undefined}
           >
             <img src={url(a.logo)} alt={copia === 0 ? `Logo de ${a.nombre}` : ''} />
