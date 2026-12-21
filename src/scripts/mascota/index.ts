@@ -51,6 +51,7 @@ class Mascota {
   async iniciar(): Promise<void> {
     await this.renderer.montar(this.boton);
     this.movimiento.colocarEnSuelo();
+    this.raiz.classList.add('lista');   // ya está en su sitio: se muestra
     this.renderer.setDireccion(this.direccion);
     this.aplicarEstado('idle');
     this.entrar('idle');

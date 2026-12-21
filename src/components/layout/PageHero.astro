@@ -7,7 +7,7 @@
 //            data-hero-item y aplica el parallax al fondo (data-parallax).
 // =====================================================================
 import { imagenes } from '@/data/imagenes';
-import { img } from '@/utils/img';
+import { img, imgMovil } from '@/utils/img';
 
 interface Props {
   eyebrow: string;
@@ -26,7 +26,7 @@ const { eyebrow, titulo, subtitulo, imagen = imagenes.paginas.defecto, alto = fa
   <div
     class="page-hero-bg"
     data-parallax="30"
-    style={`background-image:url('${img(imagen)}')`}
+    style={`--bg:url('${img(imagen)}');--bg-m:url('${imgMovil(imagen)}')`}
   ></div>
   <div class="page-hero-overlay"></div>
 

@@ -28,8 +28,8 @@ const DEFAULT_AUTOPLAY_MS = 5500;
 /** Cuántas tarjetas se ven a la vez (conviene impar: 3, 5, 7). ES LA ÚNICA PERILLA DEL ANILLO:
  *  el script calcula solo el tamaño del anillo (repite tarjetas si hacen falta) y desde qué punto se ocultan
  *  las de atrás. Si agregas o quitas tarjetas en data/, no hay que tocar nada. */
-const TARJETAS_VISIBLES = 3;
-const SEPARACION = 32;        // px entre la tarjeta central y la vecina
+const TARJETAS_VISIBLES = 5;
+const SEPARACION = 22;        // px entre la tarjeta central y la vecina
 const SALTO_MIN_PX = 50;      // arrastre mínimo para cambiar de tarjeta
 const DURACION_S = 0.95;      // duración del giro
 const ESCALA_FONDO = 0.6;     // escala de una tarjeta en la parte de atrás del anillo
@@ -38,7 +38,7 @@ const INCLINACION = 24;       // grados de giro 3D de las tarjetas laterales
  *  OCULTAR_DESDE: null = automático (a partir de TARJETAS_VISIBLES). Un número (0–1) lo fuerza a mano:
  *  t <= valor → invisible. OPACIDAD_CURVA: menor = más opacas las laterales. */
 const OCULTAR_DESDE: number | null = null;
-const OPACIDAD_CURVA = 0.1;
+const OPACIDAD_CURVA = 0.6;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -233,6 +233,18 @@ class Anillo {
 
     (['mouseenter', 'focusin', 'touchstart'] as const).forEach((ev) => r.addEventListener(ev, () => (this.pausado = true), { passive: true }));
     (['mouseleave', 'focusout', 'touchend'] as const).forEach((ev) => r.addEventListener(ev, () => (this.pausado = false), { passive: true }));
+
+    // Carga y decodifica TODAS las fotos (incluidas las de los clones) un poco antes de que el carrusel
+    // aparezca; si no, cada tarjeta nueva carga su foto justo al girar y el giro se entrecorta.
+    const precarga = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      precarga.disconnect();
+      r.querySelectorAll<HTMLImageElement>('img').forEach((im) => {
+        im.loading = 'eager';
+        im.decode?.().catch(() => {});
+      });
+    }, { rootMargin: '900px 0px' });
+    precarga.observe(r);
 
     // No gira (ni gasta batería) mientras el carrusel no está en pantalla
     new IntersectionObserver(([en]) => (this.enPantalla = en.isIntersecting)).observe(r);

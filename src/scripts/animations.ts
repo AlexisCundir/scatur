@@ -12,7 +12,7 @@
  * Los elementos con data-reveal quedan ocultos por CSS (html.js [data-reveal])
  * hasta que se animan; sin JavaScript se ven normales.
  */
-import { gsap, ScrollTrigger, prefersReducedMotion } from '@/scripts/gsap';
+import { gsap, ScrollTrigger, prefersReducedMotion, esMovil } from '@/scripts/gsap';
 
 type RevealDir = 'up' | 'from-left' | 'from-right';
 
@@ -73,7 +73,8 @@ export function initHeroIntro(): void {
 
 /** Parallax del fondo de los banners: se mueve mientras la sección sale de pantalla. */
 export function initParallax(): void {
-  if (prefersReducedMotion()) return;
+  // El parallax con scroll en el celular se siente trabado (el scroll táctil va por otro hilo que JS): solo en escritorio.
+  if (prefersReducedMotion() || esMovil()) return;
 
   document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
     gsap.to(el, {

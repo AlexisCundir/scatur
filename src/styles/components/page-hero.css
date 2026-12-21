@@ -16,7 +16,8 @@
 .page-hero-bg {
     position: absolute;
     inset: -10% -5%;
-    background: #0f2540 center/cover no-repeat; /* la imagen viene de data/imagenes.ts */
+    background: #0f2540 center/cover no-repeat;
+    background-image: var(--bg); /* la imagen viene de data/imagenes.ts */
     will-change: transform;
 }
 

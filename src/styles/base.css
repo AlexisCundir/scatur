@@ -40,6 +40,5 @@
      Ocultos solo si hay JavaScript (la clase `js` la pone el <head> del Layout). */
   .js [data-reveal] {
     opacity: 0;
-    will-change: transform, opacity;
   }
 }

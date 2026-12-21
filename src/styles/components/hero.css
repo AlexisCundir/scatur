@@ -7,6 +7,7 @@
 .hero-section {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh; /* altura estable en el celular (no cambia al ocultarse la barra del navegador) */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -75,6 +76,7 @@
 .hero-slide {
     position: absolute;
     inset: 0;
+    background-image: var(--bg); /* --bg y --bg-m las pone HeroHome.astro desde data/imagenes.ts */
     background-size: cover;
     background-repeat: no-repeat;
     opacity: 0;

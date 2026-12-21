@@ -31,3 +31,4 @@
 
 @import "./pages/paquetes.css" layer(components);
 @import "./pages/paquete-detalle.css" layer(components);
+@import "./components/rendimiento.css" layer(components); /* SIEMPRE al final */

@@ -9,7 +9,7 @@ import Icon from '@/components/Icon.astro';
 import EscenaIlustrada from '@/components/ui/EscenaIlustrada.astro';
 import { enlaceWhatsApp } from '@/data/site';
 import { imagenes } from '@/data/imagenes';
-import { img } from '@/utils/img';
+import { img, imgMovil } from '@/utils/img';
 import { url } from '@/utils/url';
 
 // Las diapositivas se editan en src/data/imagenes.ts (heroInicio).
@@ -25,7 +25,7 @@ const slides = imagenes.heroInicio;
         data-lugar={s.lugar}
         role="img"
         aria-label={s.alt}
-        style={s.src ? `background-image:url('${img(s.src)}');background-position:${s.posicion ?? 'center'}` : undefined}
+        style={s.src ? `--bg:url('${img(s.src)}');--bg-m:url('${imgMovil(s.src)}');background-position:${s.posicion ?? 'center'}` : undefined}
       >
         {!s.src && s.escena && <EscenaIlustrada escena={s.escena} />}
       </div>

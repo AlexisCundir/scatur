@@ -15,6 +15,14 @@
     height: var(--mascota-tamano);
     pointer-events: none;
     will-change: transform;
+    /* Antes del JS: ya nace a la derecha y oculta */
+    transform: translateX(calc(100vw - var(--mascota-tamano) - 18px));
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.mascota.lista {
+    opacity: 1;
 }
 
 .mascota>* {

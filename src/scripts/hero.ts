@@ -7,7 +7,7 @@
  * pestaña no está visible y se reinicia al pulsar un punto.
  * Si hay una sola diapositiva no hace nada.
  */
-import { gsap, prefersReducedMotion } from '@/scripts/gsap';
+import { gsap, prefersReducedMotion, esMovil } from '@/scripts/gsap';
 
 const AUTOPLAY_MS = 6500;
 
@@ -31,7 +31,7 @@ export function initHeroSlider(): void {
     gsap.set(sale, { zIndex: 1 });
     gsap.fromTo(entra, { opacity: 0 }, { opacity: 1, duration: d, ease: 'power2.out' });
     gsap.to(sale, { opacity: 0, duration: d, ease: 'power2.inOut' });
-    if (!quieto) gsap.fromTo(entra, { scale: 1.12 }, { scale: 1, duration: 7, ease: 'power1.out' });
+    if (!quieto && !esMovil()) gsap.fromTo(entra, { scale: 1.12 }, { scale: 1, duration: 7, ease: 'power1.out' });
 
     dots.forEach((p, i) => p.classList.toggle('active', i === destino));
     if (lugar) {
