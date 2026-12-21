@@ -16,7 +16,7 @@ const { paquete, insignia } = Astro.props;
 const regiones = paquete.regiones.map((r) => REGIONES[r]).join(' · ');
 ---
 
-<article class="dest-card">
+<article class="dest-card" data-mascota-lugares={paquete.destinos.join('|')} data-mascota-regiones={paquete.regiones.join(',')}>
   <a href={url(`/paquetes/${paquete.slug}`)} class="block" draggable="false">
     <div class="dest-card-img relative">
       <ImagenPaquete paquete={paquete} sizes="340px" />

@@ -30,6 +30,8 @@ const buscable = normalizar(
 <article
   class="pkg-card"
   data-paquete-card
+  data-mascota-lugares={p.destinos.join('|')}
+  data-mascota-regiones={p.regiones.join(',')}
   data-slug={p.slug}
   data-linea={p.linea}
   data-regiones={p.regiones.join(',')}

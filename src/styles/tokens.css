@@ -36,7 +36,8 @@
 
 :root {
   /* Texto base del sitio */
-  --font-size-base: 16px;   /* todo lo que usa rem (text-sm, text-lg…) escala con este valor */
+  --font-size-base: 16px;
+  /* todo lo que usa rem (text-sm, text-lg…) escala con este valor */
   --color-text: #000000;
 
   --primary: var(--color-primary);
