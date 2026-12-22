@@ -69,6 +69,8 @@ export interface MiembroEquipo {
 
 /** Bloque de texto de la sección oscura de Nosotros (¿Quiénes somos?, Misión…). */
 export interface BloqueTexto {
+  /** Icono de colores de public/iconos/ (ej. 'nuestra-mision.svg'). */
+  imagen?: string;
   titulo: string;
   texto: string;
 }

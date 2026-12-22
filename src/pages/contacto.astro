@@ -5,6 +5,7 @@
 //           a ningún lado) y mapa de Google Maps.
 // Migrado desde contacto.html. El script del formulario va al final.
 // =====================================================================
+import { url } from "@/utils/url";
 import Layout from "@/layouts/Layout.astro";
 import { site, redesSociales } from "@/data/site";
 import Breadcrumb from "@/components/layout/Breadcrumb.astro";
@@ -51,7 +52,7 @@ import Icon from "@/components/Icon.astro";
             class="contact-info-card group"
           >
             <div class="contact-icon-wrap">
-              <Icon name="phone" class="w-5 h-5 text-(--primary)" />
+              <img src={url("/iconos/llamanos.svg")} alt="" width="56" height="56" class="w-14 h-14" />
             </div>
             <div>
               <p
@@ -66,7 +67,7 @@ import Icon from "@/components/Icon.astro";
 
           <div class="contact-info-card">
             <div class="contact-icon-wrap">
-              <Icon name="pin" class="w-5 h-5 text-(--primary)" />
+              <img src={url("/iconos/ubicacion.svg")} alt="" width="56" height="56" class="w-14 h-14" />
             </div>
             <div>
               <p
@@ -83,7 +84,7 @@ import Icon from "@/components/Icon.astro";
 
           <a href={`mailto:${site.email}`} class="contact-info-card group">
             <div class="contact-icon-wrap">
-              <Icon name="mail" class="w-5 h-5 text-(--primary)" />
+              <img src={url("/iconos/dejanos-un-mensaje.svg")} alt="" width="56" height="56" class="w-14 h-14" />
             </div>
 
             <div>

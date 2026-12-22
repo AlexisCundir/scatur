@@ -48,9 +48,13 @@ const claseIcono = pilar.claseIcono ?? 'w-7 h-7';
   </div>
 ) : (
   <div class="value-card" data-reveal="up" data-reveal-delay={delay}>
-    <div class="value-icon">
-      <Icon name={pilar.icono} class={`${claseIcono} text-primary`} />
-    </div>
+    {pilar.imagen ? (
+      <img src={url(`/iconos/${pilar.imagen}`)} alt="" width="80" height="80" loading="lazy" class="w-20 h-20 mb-4" />
+    ) : (
+      <div class="value-icon">
+        <Icon name={pilar.icono} class={`${claseIcono} text-primary`} />
+      </div>
+    )}
     <h3 class="font-bold text-base mb-2 text-primary">{pilar.titulo}</h3>
     <p class="text-sm text-gray-500 leading-relaxed">{pilar.descripcion}</p>
   </div>
