@@ -31,7 +31,7 @@ export function initHeroSlider(): void {
     gsap.set(sale, { zIndex: 1 });
     gsap.fromTo(entra, { opacity: 0 }, { opacity: 1, duration: d, ease: 'power2.out' });
     gsap.to(sale, { opacity: 0, duration: d, ease: 'power2.inOut' });
-    if (!quieto && !esMovil()) gsap.fromTo(entra, { scale: 1.12 }, { scale: 1, duration: 7, ease: 'power1.out' });
+    if (!quieto && !esMovil()) gsap.fromTo(entra, { scale: 1.05 }, { scale: 1, duration: 7, ease: 'power1.out' });
 
     dots.forEach((p, i) => p.classList.toggle('active', i === destino));
     if (lugar) {

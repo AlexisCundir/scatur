@@ -44,7 +44,7 @@ const relacionados = paquetes
     <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-10 items-start">
       <div class="flex-1 min-w-0">
         <div class="det-hero" data-reveal="up">
-          <ImagenPaquete paquete={p} eager sizes="(min-width:1024px) 760px, 100vw" />
+          <ImagenPaquete paquete={p} eager animar sizes="(min-width:1024px) 760px, 100vw" />
           <span class="duration-badge">{etiquetaDuracion(p)}</span>
           <span class={`linea-badge linea-${p.linea}`}>{p.codigo ?? "Nacional"}</span>
         </div>

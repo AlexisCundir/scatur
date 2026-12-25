@@ -28,17 +28,20 @@ export interface DiapositivaHero {
   posicion?: string;
 }
 
-// Fotos de ejemplo (Unsplash). TODO(SCATUR): reemplazar por fotos propias.
-const SALAR = 'https://images.unsplash.com/photo-1531968455001-5c5272a41129?w=1800&q=85';
+// Fotos propias de SCATUR: las genera `npm run fotos` (herramientas/optimizar-fotos.mjs) en public/img/.
+// Cada foto tiene su par para celular (<nombre>-m.jpg): lo elige el sitio solo.
+
+// Fotos de ejemplo (Unsplash) para lo que aún no tiene foto propia. TODO(SCATUR): reemplazar.
 const AVION = 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800&q=85';
-const MONTANAS = 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1600&q=80';
+const CRUCERO = 'https://images.unsplash.com/photo-1548574505-5e239809ee19?w=1800&q=85';
 
 /** Portada: agrega o quita diapositivas libremente (con 1 sola no hay carrusel). */
 const heroInicio: DiapositivaHero[] = [
-  { src: SALAR, alt: 'Salar de Uyuni', lugar: 'Salar de Uyuni, Bolivia' },
-  // TODO(SCATUR): cambiar las ilustraciones por fotos reales (poner `src: '…'` en vez de `escena`).
-  { escena: 'titicaca', alt: 'Lago Titicaca', lugar: 'Lago Titicaca, Bolivia' },
-  { escena: 'altiplano', alt: 'Cordillera Real', lugar: 'Cordillera Real, Bolivia' },
+  { src: 'inicio/uyuni-espejo.jpg', alt: 'Salar de Uyuni al atardecer', lugar: 'Salar de Uyuni, Bolivia' },
+  { src: 'inicio/copacabana.jpg', alt: 'Cerro Calvario y el Lago Titicaca en Copacabana', lugar: 'Copacabana, Lago Titicaca', posicion: 'center 60%' },
+  { src: 'inicio/chacaltaya.jpg', alt: 'Montañas nevadas de Chacaltaya', lugar: 'Chacaltaya, La Paz' },
+  { src: 'inicio/tiwanaku.jpg', alt: 'Kalasasaya, Tiwanaku', lugar: 'Tiwanaku, La Paz' },
+  { src: 'inicio/sucre.jpg', alt: 'Vista de Sucre', lugar: 'Sucre, Chuquisaca' },
 ];
 
 export const imagenes = {
@@ -46,13 +49,13 @@ export const imagenes = {
 
   paginas: {
     defecto: AVION,        // se usa si una página no indica imagen
-    nosotros: AVION,
+    nosotros: 'paginas/nosotros.jpg',
     boletos: AVION,
     asistencia: AVION,
-    cruceros: SALAR,       // TODO(SCATUR): foto de crucero
+    cruceros: CRUCERO,     // TODO(SCATUR): foto de crucero propia
     visa: AVION,           // TODO(SCATUR): foto para visa
-    paquetes: SALAR,
+    paquetes: 'paginas/paquetes.jpg',
   },
 
-  bannerFooter: MONTANAS,
+  bannerFooter: 'paginas/footer.jpg',
 };

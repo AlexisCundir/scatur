@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "fotos": "node herramientas/optimizar-fotos.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

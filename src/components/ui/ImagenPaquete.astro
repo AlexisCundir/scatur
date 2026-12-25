@@ -1,28 +1,48 @@
 ---
 // =====================================================================
-// ImagenPaquete.astro — Imagen de un paquete: foto real o ilustración.
-// Props: paquete, sizes (para el <img> responsive), eager (carga inmediata).
-// Si existe la foto en src/assets/destinos/ (ver utils/imagenes.ts) Astro
-// la optimiza (WebP + varios tamaños); si no, dibuja EscenaIlustrada.
+// ImagenPaquete.astro — Imagen de un paquete: foto(s) real(es) o ilustración.
+// Props: paquete, sizes, eager (carga inmediata), animar (si hay varias fotos,
+//        van pasando solas como un mini hero; lo mueve scripts/minihero.ts).
+// Las fotos salen de src/assets/destinos/ (ver utils/imagenes.ts y data/galerias.ts).
 // =====================================================================
 import { Image } from 'astro:assets';
 import EscenaIlustrada from '@/components/ui/EscenaIlustrada.astro';
-import { fotoDePaquete } from '@/utils/imagenes';
+import { fotosDePaquete } from '@/utils/imagenes';
 import type { Paquete } from '@/data/paquetes';
 
 interface Props {
   paquete: Pick<Paquete, 'slug' | 'escena' | 'titulo'>;
   sizes?: string;
   eager?: boolean;
+  animar?: boolean;
   class?: string;
 }
-const { paquete, sizes = '(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw', eager = false, class: clase = '' } = Astro.props;
-const foto = fotoDePaquete(paquete);
+const { paquete, sizes = '(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw', eager = false, animar = false, class: clase = '' } = Astro.props;
+const fotos = fotosDePaquete(paquete);
+// Sin animación solo se muestra la primera foto
+const lista = animar ? fotos : fotos.slice(0, 1);
 ---
 
-{foto ? (
+{lista.length > 1 ? (
+  <div class="minihero" data-minihero>
+    {lista.map((foto, i) => (
+      <Image
+        src={foto}
+        alt={i === 0 ? paquete.titulo : ''}
+        widths={[400, 640, 960]}
+        sizes={sizes}
+        loading={eager && i === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+        class:list={['minihero-slide', { activa: i === 0 }, clase]}
+      />
+    ))}
+    <span class="minihero-dots" aria-hidden="true">
+      {lista.map((_, i) => <i class:list={{ activa: i === 0 }}></i>)}
+    </span>
+  </div>
+) : lista.length === 1 ? (
   <Image
-    src={foto}
+    src={lista[0]}
     alt={paquete.titulo}
     widths={[400, 640, 960]}
     sizes={sizes}

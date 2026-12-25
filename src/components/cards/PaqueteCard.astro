@@ -41,7 +41,7 @@ const buscable = normalizar(
   data-reveal-delay={(indice % 3) * 80}
 >
   <div class="pkg-card-img">
-    <ImagenPaquete paquete={p} />
+    <ImagenPaquete paquete={p} animar />
     <span class="duration-badge">{etiquetaDuracion(p)}</span>
     <span class={`linea-badge linea-${p.linea}`}>{p.codigo ?? 'Nacional'}</span>
     <span class="drag-hint" data-arrastrar aria-hidden="true">

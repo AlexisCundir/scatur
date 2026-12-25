@@ -11,6 +11,7 @@ import { initCarousels } from '@/scripts/carousel';
 import { initMobileMenu, initNavbarScroll } from '@/scripts/navbar';
 import { initMascota } from '@/scripts/mascota';
 import { initHeroSlider } from '@/scripts/hero';
+import { initMiniHeros } from '@/scripts/minihero';
 
 function init(): void {
   try {
@@ -18,6 +19,7 @@ function init(): void {
     initMobileMenu();
     initHeroSlider();
     initCarousels();
+    initMiniHeros();
     initAnimations();
     initMascota();
   } catch (error) {

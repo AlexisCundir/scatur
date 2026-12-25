@@ -11,10 +11,14 @@ export function img(ruta: string): string {
 }
 
 /**
- * Versión liviana de una foto para el celular. Solo cambia fotos de Unsplash (parámetro `w=`);
- * los archivos propios se usan tal cual: comprímelos antes de subirlos (~300 KB máx.).
+ * Versión liviana de una foto para el celular.
+ *  - Fotos de Unsplash: pide menos ancho (`w=`).
+ *  - Archivos propios de public/img/: usa el par `<nombre>-m.jpg` que crea `npm run fotos`.
+ *    (Si pones a mano un .jpg en public/img/ y quieres versión móvil, crea también su -m.jpg.)
  */
 export function imgMovil(ruta: string, ancho = 900): string {
   const u = img(ruta);
-  return /images\.unsplash\.com/.test(u) ? u.replace(/([?&])w=\d+/, `$1w=${ancho}`).replace(/q=\d+/, 'q=70') : u;
+  if (/images\.unsplash\.com/.test(u)) return u.replace(/([?&])w=\d+/, `$1w=${ancho}`).replace(/q=\d+/, 'q=70');
+  if (/^(https?:)?\/\//.test(ruta)) return u;
+  return u.replace(/\.jpg$/i, '-m.jpg');
 }
